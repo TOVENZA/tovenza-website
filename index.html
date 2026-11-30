@@ -201,7 +201,6 @@
       will-change: transform, opacity;
     }
 
-    /* Nudged off the central 35%-65% skylight corridor */
     .o1 { top: 24%; left: 24%; width: 190px; height: 190px; opacity: .28; filter: blur(4px); }
     .o2 { top: 64%; left: 30%; width: 92px;  height: 92px;  opacity: .38; filter: blur(2px); }
     .o3 { top: 26%; left: 69%; width: 210px; height: 210px; opacity: .20; filter: blur(6px); }
@@ -322,7 +321,7 @@
     }
 
     /* ========================================================================
-       ROUTE VIEWS CONTAINER (LAYER 10 ABOVE LIVE BACKGROUND)
+       ROUTE VIEWS CONTAINER
        ======================================================================== */
     .route-shell {
       position: relative;
@@ -330,9 +329,6 @@
       min-height: 100vh;
     }
 
-    /* ========================================================================
-       PAGE 1: HERO ENTRANCE (/)
-       ======================================================================== */
     .hero-content {
       display: flex;
       justify-content: space-between;
@@ -530,9 +526,6 @@
       text-shadow: 0 2px 12px rgba(8, 9, 9, 0.9);
     }
 
-    /* ========================================================================
-       PAGE 2: THE FIVE HORIZONS (/horizons) — REUSING EXACT LIVE BACKGROUND
-       ======================================================================== */
     .horizons-gateway {
       min-height: 100vh;
       padding: 6.75rem 4% 3.5rem;
@@ -595,7 +588,6 @@
       text-shadow: 0 4px 18px rgba(8, 9, 9, 0.9);
     }
 
-    /* Five Selectable Horizon Tabs (Horizontal 5-Column Row on Desktop) */
     .five-horizons-grid {
       width: 100%;
       max-width: 1360px;
@@ -688,9 +680,6 @@
       font-size: 0.8rem;
     }
 
-    /* ========================================================================
-       DESTINATION ROUTE SHELLS (/horizons/* & /foundations)
-       ======================================================================== */
     .destination-shell {
       min-height: 100vh;
       padding: 7.5rem 4% 4rem;
@@ -744,9 +733,6 @@
       border: 1px solid rgba(209, 185, 138, 0.24);
     }
 
-    /* ========================================================================
-       MODALS (7-DAY FOUNDING PASS & HONEST INSTITUTIONAL LOGIN GATEWAY)
-       ======================================================================== */
     .pass-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -825,9 +811,6 @@
       color: var(--ivory);
     }
 
-    /* ========================================================================
-       RESPONSIVE BREAKPOINTS (DESKTOP, TABLET, MOBILE)
-       ======================================================================== */
     @media (max-width: 1180px) {
       .tagline-pill {
         font-size: 8.5px;
@@ -922,9 +905,6 @@
   </style>
 </head>
 <body>
-  <!-- ======================================================================
-       SHARED PERSISTENT LIVE BACKGROUND STAGE (IDENTICAL ON PAGE 1 & PAGE 2)
-       ====================================================================== -->
   <div class="live-bg-stage" aria-hidden="true">
     <canvas id="skylight-fallback-canvas"></canvas>
     <img
@@ -962,9 +942,6 @@
     </div>
   </div>
 
-  <!-- ======================================================================
-       FIXED INSTITUTIONAL HEADER
-       ====================================================================== -->
   <header class="site-header">
     <button type="button" class="brand-lockup" id="brand-top-btn" aria-label="Return to TOVENZA Home">
       <svg width="26" height="32" viewBox="0 0 96 120" fill="none" aria-hidden="true">
@@ -988,11 +965,7 @@
     </div>
   </header>
 
-  <!-- ======================================================================
-       ROUTE SHELL
-       ====================================================================== -->
   <div class="route-shell">
-    <!-- PAGE 1: HOMEPAGE HERO ENTRANCE (/) -->
     <section id="view-home" aria-label="TOVENZA Sovereign Ecosystem Hero">
       <main class="hero-content">
         <div class="hero-left">
@@ -1050,7 +1023,6 @@
       </main>
     </section>
 
-    <!-- PAGE 2: THE FIVE HORIZONS (/horizons) -->
     <section id="view-horizons" class="horizons-gateway" aria-labelledby="five-horizons-heading" hidden>
       <div class="gateway-top-bar">
         <a href="/" data-route="/" class="gateway-back-link">
@@ -1135,7 +1107,6 @@
       </footer>
     </section>
 
-    <!-- DEDICATED HORIZON DESTINATION ROUTE SHELL (/horizons/*) -->
     <section id="view-destination" class="destination-shell" aria-labelledby="dest-heading" hidden>
       <div class="destination-card">
         <span class="mono-label" id="dest-index" style="color: var(--champagne-light);">01 &mdash; HORIZON</span>
@@ -1155,7 +1126,6 @@
       </div>
     </section>
 
-    <!-- PRESERVED FOUR FOUNDATIONS ROUTE (/foundations) -->
     <section id="view-foundations" class="destination-shell" aria-labelledby="foundations-heading" hidden>
       <div class="destination-card">
         <span class="mono-label" style="color: var(--champagne-light);">INSTITUTIONAL ARCHITECTURE</span>
@@ -1191,9 +1161,6 @@
     </section>
   </div>
 
-  <!-- ======================================================================
-       PRE-REGISTRATION 7-DAY FOUNDING PASS DIALOG
-       ====================================================================== -->
   <div class="pass-modal-backdrop" id="pass-modal" role="dialog" aria-modal="true" aria-labelledby="pass-modal-heading">
     <div class="pass-modal-card">
       <div class="pass-modal-head">
@@ -1217,9 +1184,6 @@
     </div>
   </div>
 
-  <!-- ======================================================================
-       HONEST INSTITUTIONAL GATEWAY LOGIN DIALOG
-       ====================================================================== -->
   <div class="pass-modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-heading">
     <div class="pass-modal-card">
       <div class="pass-modal-head">
@@ -1242,567 +1206,553 @@
 
   <script>
     (() => {
-      const FORM_ENDPOINT = 'REPLACE_WITH_MY_ENDPOINT';
+      try {
+        const FORM_ENDPOINT = 'REPLACE_WITH_MY_ENDPOINT';
 
-      const heroVideo = document.getElementById('hero-video');
-      const heroPoster = document.getElementById('hero-poster-fallback');
-      const skylightCanvas = document.getElementById('skylight-fallback-canvas');
-      const dustContainer = document.getElementById('dust-container');
-      const orbsFG = document.querySelector('.orbs-fg');
-      const orbsBG = document.querySelector('.orbs-bg');
-      const orbElements = Array.from(document.querySelectorAll('.orb'));
+        const heroVideo = document.getElementById('hero-video');
+        const heroPoster = document.getElementById('hero-poster-fallback');
+        const skylightCanvas = document.getElementById('skylight-fallback-canvas');
+        const dustContainer = document.getElementById('dust-container');
+        const orbsFG = document.querySelector('.orbs-fg');
+        const orbsBG = document.querySelector('.orbs-bg');
+        const orbElements = Array.from(document.querySelectorAll('.orb'));
 
-      const viewHome = document.getElementById('view-home');
-      const viewHorizons = document.getElementById('view-horizons');
-      const viewDestination = document.getElementById('view-destination');
-      const viewFoundations = document.getElementById('view-foundations');
-      const destIndexEl = document.getElementById('dest-index');
-      const destHeadingEl = document.getElementById('dest-heading');
-      const destTaglineEl = document.getElementById('dest-tagline');
+        const viewHome = document.getElementById('view-home');
+        const viewHorizons = document.getElementById('view-horizons');
+        const viewDestination = document.getElementById('view-destination');
+        const viewFoundations = document.getElementById('view-foundations');
+        const destIndexEl = document.getElementById('dest-index');
+        const destHeadingEl = document.getElementById('dest-heading');
+        const destTaglineEl = document.getElementById('dest-tagline');
 
-      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-      const isSandboxHost = window.location.protocol === 'blob:' || window.location.origin === 'null';
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+        const isSandboxHost = window.location.protocol === 'blob:' || window.location.origin === 'null';
 
-      let isTabVisible = !document.hidden;
-      let rafId = null;
-      let dustIntervalId = null;
-      let useCanvasAtmosphere = false;
+        let isTabVisible = !document.hidden;
+        let rafId = null;
+        let dustIntervalId = null;
+        let useCanvasAtmosphere = true;
 
-      /* ======================================================================
-         1. SKYLIGHT FISH SWARM LIVE BACKGROUND (VIDEO + POSTER + CANVAS BACKUP)
-         ====================================================================== */
-      const VIDEO_CANDIDATES = [
-        'skylight-fish-swarm.mp4',
-        'skylight-fish-swarm/skylight-fish-swarm.mp4'
-      ];
-      const POSTER_CANDIDATES = [
-        'skylight-fish-swarm.webp',
-        'skylight-fish-swarm/skylight-fish-swarm.webp'
-      ];
+        const VIDEO_CANDIDATES = [
+          'skylight-fish-swarm.mp4',
+          'skylight-fish-swarm/skylight-fish-swarm.mp4'
+        ];
+        const POSTER_CANDIDATES = [
+          'skylight-fish-swarm.webp',
+          'skylight-fish-swarm/skylight-fish-swarm.webp'
+        ];
 
-      let videoCandidateIdx = 0;
-      let posterCandidateIdx = 0;
+        let videoCandidateIdx = 0;
+        let posterCandidateIdx = 0;
 
-      if (heroPoster) {
-        heroPoster.addEventListener('error', () => {
-          posterCandidateIdx++;
-          if (posterCandidateIdx < POSTER_CANDIDATES.length) {
-            heroPoster.src = POSTER_CANDIDATES[posterCandidateIdx];
-          } else {
-            heroPoster.style.display = 'none';
-            useCanvasAtmosphere = true;
-          }
-        });
-      }
-
-      function tryLoadNextVideo() {
-        if (!heroVideo || videoCandidateIdx >= VIDEO_CANDIDATES.length) {
-          useCanvasAtmosphere = true;
-          return;
+        if (heroPoster) {
+          heroPoster.addEventListener('load', () => {
+            useCanvasAtmosphere = false;
+          });
+          heroPoster.addEventListener('error', () => {
+            posterCandidateIdx++;
+            if (posterCandidateIdx < POSTER_CANDIDATES.length) {
+              heroPoster.src = POSTER_CANDIDATES[posterCandidateIdx];
+            } else {
+              heroPoster.style.display = 'none';
+              useCanvasAtmosphere = true;
+            }
+          });
         }
-        heroVideo.src = VIDEO_CANDIDATES[videoCandidateIdx];
-        heroVideo.load();
-      }
 
-      if (heroVideo) {
-        heroVideo.addEventListener('loadeddata', () => {
-          heroVideo.classList.add('is-ready');
-          useCanvasAtmosphere = false;
+        function tryLoadNextVideo() {
+          if (!heroVideo || videoCandidateIdx >= VIDEO_CANDIDATES.length) {
+            return;
+          }
+          heroVideo.src = VIDEO_CANDIDATES[videoCandidateIdx];
+          heroVideo.load();
+        }
+
+        if (heroVideo) {
+          heroVideo.addEventListener('loadeddata', () => {
+            heroVideo.classList.add('is-ready');
+            useCanvasAtmosphere = false;
+            syncPlaybackState();
+          });
+
+          heroVideo.addEventListener('error', () => {
+            videoCandidateIdx++;
+            tryLoadNextVideo();
+          });
+
+          tryLoadNextVideo();
+        }
+
+        const ctx = skylightCanvas ? skylightCanvas.getContext('2d') : null;
+        const koiSwarm = Array.from({ length: 34 }, (_, idx) => ({
+          x: 0.34 + ((idx * 37) % 32) / 100,
+          y: 0.24 + ((idx * 53) % 62) / 100,
+          speedX: ((idx % 5) - 2) * 0.00045,
+          speedY: ((idx % 3) - 1) * 0.00025,
+          size: 3.5 + (idx % 5) * 1.4,
+          hue: idx % 3 === 0 ? '#E89B4B' : (idx % 3 === 1 ? '#58B6B0' : '#E8C9D0'),
+          phase: idx * 0.65
+        }));
+
+        function resizeSkylightCanvas() {
+          if (!skylightCanvas) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          skylightCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+          skylightCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+        }
+
+        resizeSkylightCanvas();
+        window.addEventListener('resize', resizeSkylightCanvas, { passive: true });
+
+        function renderSkylightAtmosphere(time) {
+          if (!ctx || !skylightCanvas) return;
+          const w = skylightCanvas.width;
+          const h = skylightCanvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.16, w * 0.04, w * 0.5, h * 0.45, w * 0.72);
+          bgGrad.addColorStop(0, 'rgba(138, 178, 152, 0.32)');
+          bgGrad.addColorStop(0.32, 'rgba(32, 68, 66, 0.30)');
+          bgGrad.addColorStop(0.68, 'rgba(16, 15, 17, 0.94)');
+          bgGrad.addColorStop(1, '#080909');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.save();
+          for (let r = -2; r <= 2; r++) {
+            const sway = Math.sin(time * 0.5 + r) * (w * 0.015);
+            const rayGrad = ctx.createLinearGradient(w * 0.5, h * 0.04, w * 0.5 + r * (w * 0.07) + sway, h * 0.88);
+            rayGrad.addColorStop(0, 'rgba(218, 226, 198, 0.24)');
+            rayGrad.addColorStop(0.45, 'rgba(145, 196, 184, 0.10)');
+            rayGrad.addColorStop(1, 'rgba(8, 9, 9, 0)');
+            ctx.fillStyle = rayGrad;
+            ctx.beginPath();
+            ctx.moveTo(w * (0.43 + r * 0.025), 0);
+            ctx.lineTo(w * (0.57 + r * 0.025), 0);
+            ctx.lineTo(w * (0.66 + r * 0.08) + sway, h * 0.92);
+            ctx.lineTo(w * (0.34 + r * 0.08) + sway, h * 0.92);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(209, 185, 138, 0.42)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(w * 0.38, 0);
+          ctx.lineTo(w * 0.42, h * 0.14);
+          ctx.lineTo(w * 0.58, h * 0.14);
+          ctx.lineTo(w * 0.62, 0);
+          ctx.stroke();
+          ctx.restore();
+
+          for (let i = 0; i < koiSwarm.length; i++) {
+            const f = koiSwarm[i];
+            if (!reducedMotionQuery.matches) {
+              f.x += f.speedX + Math.sin(time * 0.7 + f.phase) * 0.0003;
+              f.y += f.speedY + Math.cos(time * 0.6 + f.phase) * 0.0002;
+              if (f.x < 0.30) f.x = 0.68;
+              if (f.x > 0.70) f.x = 0.32;
+              if (f.y < 0.20) f.y = 0.85;
+              if (f.y > 0.88) f.y = 0.22;
+            }
+            const fx = f.x * w;
+            const fy = f.y * h;
+            const swimAngle = Math.sin(time * 2.2 + f.phase) * 0.25;
+
+            ctx.save();
+            ctx.translate(fx, fy);
+            ctx.rotate(swimAngle);
+            ctx.fillStyle = f.hue;
+            ctx.globalAlpha = 0.78;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, f.size * 1.9, f.size * 0.75, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        const HORIZON_DESTINATIONS = {
+          '/horizons/recruitment': {
+            index: '01 — HORIZON',
+            name: 'RECRUITMENT',
+            tagline: '“Where talent meets the right opportunity.”'
+          },
+          '/horizons/career': {
+            index: '02 — HORIZON',
+            name: 'CAREER',
+            tagline: '“Clarity for every next move.”'
+          },
+          '/horizons/astrology': {
+            index: '03 — HORIZON',
+            name: 'ASTROLOGY',
+            tagline: '“Ancient wisdom. A deeper perspective.”'
+          },
+          '/horizons/fashion': {
+            index: '04 — HORIZON',
+            name: 'FASHION',
+            tagline: '“Personal expression. Considered choices.”'
+          },
+          '/horizons/real-estate': {
+            index: '05 — HORIZON',
+            name: 'REAL ESTATE',
+            tagline: '“See beyond the property.”'
+          }
+        };
+
+        function getNormalizedRoute() {
+          const hashPath = window.location.hash.replace(/^#/, '');
+          const raw = (isSandboxHost && hashPath) ? hashPath : (hashPath.startsWith('/') ? hashPath : window.location.pathname);
+          return raw.replace(/\/+$/, '') || '/';
+        }
+
+        function renderRoute(routePath, pushHistory) {
+          const cleanPath = (routePath || '/').replace(/\/+$/, '') || '/';
+
+          if (pushHistory) {
+            try {
+              if (isSandboxHost) {
+                window.location.hash = cleanPath === '/' ? '' : cleanPath;
+              } else if (window.location.pathname !== cleanPath) {
+                window.history.pushState({}, '', cleanPath);
+              }
+            } catch {}
+          }
+
+          if (viewHome) viewHome.hidden = true;
+          if (viewHorizons) viewHorizons.hidden = true;
+          if (viewDestination) viewDestination.hidden = true;
+          if (viewFoundations) viewFoundations.hidden = true;
+
+          if (cleanPath === '/horizons') {
+            if (viewHorizons) viewHorizons.hidden = false;
+            document.title = 'TOVENZA | The Five Horizons';
+          } else if (HORIZON_DESTINATIONS[cleanPath]) {
+            const dest = HORIZON_DESTINATIONS[cleanPath];
+            if (destIndexEl) destIndexEl.textContent = dest.index;
+            if (destHeadingEl) destHeadingEl.textContent = dest.name;
+            if (destTaglineEl) destTaglineEl.textContent = dest.tagline;
+            if (viewDestination) viewDestination.hidden = false;
+            document.title = 'TOVENZA | ' + dest.name;
+          } else if (cleanPath === '/foundations') {
+            if (viewFoundations) viewFoundations.hidden = false;
+            document.title = 'TOVENZA | Four Foundations';
+          } else {
+            if (viewHome) viewHome.hidden = false;
+            document.title = 'TOVENZA | Sovereign Ecosystem';
+          }
+
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('click', (e) => {
+          const link = e.target.closest('a[data-route]');
+          if (!link) return;
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          renderRoute(link.getAttribute('data-route'), true);
+        });
+
+        const brandTopBtn = document.getElementById('brand-top-btn');
+        if (brandTopBtn) {
+          brandTopBtn.addEventListener('click', () => renderRoute('/', true));
+        }
+
+        window.addEventListener('popstate', () => renderRoute(getNormalizedRoute(), false));
+        window.addEventListener('hashchange', () => renderRoute(getNormalizedRoute(), false));
+
+        const ORB_PERIODS = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10];
+        const orbStates = orbElements.map((el, index) => ({
+          el,
+          rx: 0,
+          ry: 0,
+          angle: (index * 47) % 360,
+          period: ORB_PERIODS[index % ORB_PERIODS.length]
+        }));
+
+        const mouse = { x: 0, y: 0, px: -9999, py: -9999 };
+        const currentMouse = { x: 0, y: 0 };
+        let cachedOrbRects = [];
+        let lastRectCacheTime = 0;
+
+        function refreshOrbRectCache(force) {
+          const now = performance.now();
+          if (!force && cachedOrbRects.length === orbStates.length && (now - lastRectCacheTime) < 250) {
+            return;
+          }
+          const nextRects = new Array(orbStates.length);
+          for (let i = 0; i < orbStates.length; i++) {
+            const rect = orbStates[i].el.getBoundingClientRect();
+            nextRects[i] = {
+              cx: rect.left + rect.width * 0.5,
+              cy: rect.top + rect.height * 0.5
+            };
+          }
+          cachedOrbRects = nextRects;
+          lastRectCacheTime = now;
+        }
+
+        window.addEventListener('resize', () => { cachedOrbRects = []; }, { passive: true });
+
+        window.addEventListener('mousemove', (e) => {
+          mouse.x = (e.clientX / window.innerWidth) - 0.5;
+          mouse.y = (e.clientY / window.innerHeight) - 0.5;
+          mouse.px = e.clientX;
+          mouse.py = e.clientY;
+        }, { passive: true });
+
+        function spawnDust() {
+          if (!dustContainer || reducedMotionQuery.matches || !isTabVisible) return;
+          const dot = document.createElement('div');
+          dot.className = 'gold-dust';
+          const size = (Math.random() * 4 + 2).toFixed(1) + 'px';
+          const opacity = (Math.random() * 0.4 + 0.2).toFixed(2);
+          const duration = (Math.random() * 6 + 4).toFixed(2);
+
+          dot.style.width = size;
+          dot.style.height = size;
+          dot.style.left = (Math.random() * 100).toFixed(2) + '%';
+          dot.style.bottom = '-12px';
+          dot.style.setProperty('--dust-opacity', opacity);
+          dot.style.animation = 'floatUp ' + duration + 's linear forwards';
+
+          dustContainer.appendChild(dot);
+          setTimeout(() => {
+            if (dot.parentNode) dot.parentNode.removeChild(dot);
+          }, parseFloat(duration) * 1000 + 80);
+        }
+
+        function animateFrame() {
+          if (reducedMotionQuery.matches || !isTabVisible) {
+            rafId = null;
+            return;
+          }
+
+          const time = Date.now() * 0.001;
+          const isMobileBreakpoint = window.innerWidth <= 900;
+          const allowRepulsion = !isTouchDevice && !isMobileBreakpoint && mouse.px > -5000;
+
+          if (useCanvasAtmosphere) {
+            renderSkylightAtmosphere(time);
+          }
+
+          if (allowRepulsion) {
+            refreshOrbRectCache(false);
+          }
+
+          if (!isTouchDevice && !isMobileBreakpoint) {
+            currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
+            currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
+          } else {
+            currentMouse.x = Math.sin(time * 0.25) * 0.08;
+            currentMouse.y = Math.cos(time * 0.2) * 0.08;
+          }
+
+          if (orbsFG) {
+            orbsFG.style.transform = 'translate3d(' + (currentMouse.x * 50).toFixed(2) + 'px, ' + (currentMouse.y * 50).toFixed(2) + 'px, 0)';
+          }
+          if (orbsBG) {
+            orbsBG.style.transform = 'translate3d(' + (currentMouse.x * -25).toFixed(2) + 'px, ' + (currentMouse.y * -25).toFixed(2) + 'px, 0)';
+          }
+          if (heroVideo && heroVideo.classList.contains('is-ready')) {
+            heroVideo.style.transform = 'translate3d(' + (currentMouse.x * -12).toFixed(2) + 'px, ' + (currentMouse.y * -8).toFixed(2) + 'px, 0) scale(1.04)';
+          }
+
+          for (let i = 0; i < orbStates.length; i++) {
+            if (isMobileBreakpoint && ![0, 2, 3, 5].includes(i)) continue;
+            const state = orbStates[i];
+
+            let targetRx = 0;
+            let targetRy = 0;
+            let speedMult = 1;
+
+            if (allowRepulsion && cachedOrbRects[i]) {
+              const diffX = mouse.px - cachedOrbRects[i].cx;
+              const diffY = mouse.py - cachedOrbRects[i].cy;
+              const distance = Math.hypot(diffX, diffY);
+
+              if (distance < 380 && distance > 0.001) {
+                const force = (380 - distance) / 380;
+                targetRx = (diffX / distance) * force * -72;
+                targetRy = (diffY / distance) * force * -72;
+                speedMult = 1 + force * 4;
+              }
+            }
+
+            state.rx += (targetRx - state.rx) * 0.1;
+            state.ry += (targetRy - state.ry) * 0.1;
+            state.angle += 0.2 * speedMult;
+
+            const phase = (time + i * 0.7) * ((Math.PI * 2) / state.period);
+            const floatY = Math.sin(phase) * 14;
+            const driftX = (isTouchDevice || isMobileBreakpoint) ? Math.cos(phase * 0.6) * 10 : 0;
+
+            state.el.style.transform =
+              'translate3d(' + (state.rx + driftX).toFixed(2) + 'px, ' + (state.ry + floatY).toFixed(2) + 'px, 0) rotate(' + state.angle.toFixed(2) + 'deg)';
+          }
+
+          rafId = requestAnimationFrame(animateFrame);
+        }
+
+        function syncPlaybackState() {
+          if (!reducedMotionQuery.matches && isTabVisible) {
+            if (heroVideo && heroVideo.readyState >= 2) {
+              heroVideo.play().catch(() => {});
+            }
+            if (dustIntervalId === null) {
+              dustIntervalId = setInterval(spawnDust, 400);
+            }
+            if (rafId === null) {
+              rafId = requestAnimationFrame(animateFrame);
+            }
+          } else {
+            if (heroVideo) heroVideo.pause();
+            if (dustIntervalId !== null) {
+              clearInterval(dustIntervalId);
+              dustIntervalId = null;
+            }
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            renderSkylightAtmosphere(0);
+          }
+        }
+
+        reducedMotionQuery.addEventListener('change', syncPlaybackState);
+        document.addEventListener('visibilitychange', () => {
+          isTabVisible = !document.hidden;
           syncPlaybackState();
         });
 
-        heroVideo.addEventListener('error', () => {
-          videoCandidateIdx++;
-          tryLoadNextVideo();
-        });
+        const passModal = document.getElementById('pass-modal');
+        const loginModal = document.getElementById('login-modal');
+        const heroCtaBtn = document.getElementById('hero-cta-btn');
+        const closePassModalBtn = document.getElementById('close-pass-modal');
+        const headerLoginBtn = document.getElementById('header-login-btn');
+        const closeLoginModalBtn = document.getElementById('close-login-modal');
+        const loginToPassBtn = document.getElementById('login-to-pass-btn');
 
-        tryLoadNextVideo();
-      }
+        const passForm = document.getElementById('pass-form');
+        const passNameInput = document.getElementById('pass-name');
+        const passEmailInput = document.getElementById('pass-email');
+        const passSubmitBtn = document.getElementById('pass-submit-btn');
+        const passConfirmEl = document.getElementById('pass-confirmation');
 
-      /* Animated Skylight Shaft & Fish Swarm Canvas (renders when local video isn't mounted in preview) */
-      const ctx = skylightCanvas ? skylightCanvas.getContext('2d') : null;
-      const koiSwarm = Array.from({ length: 34 }, (_, idx) => ({
-        x: 0.34 + ((idx * 37) % 32) / 100,
-        y: 0.24 + ((idx * 53) % 62) / 100,
-        speedX: ((idx % 5) - 2) * 0.00045,
-        speedY: ((idx % 3) - 1) * 0.00025,
-        size: 3.5 + (idx % 5) * 1.4,
-        hue: idx % 3 === 0 ? '#E89B4B' : (idx % 3 === 1 ? '#58B6B0' : '#E8C9D0'),
-        phase: idx * 0.65
-      }));
+        let lastTriggerEl = null;
 
-      function resizeSkylightCanvas() {
-        if (!skylightCanvas) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        skylightCanvas.width = Math.floor(window.innerWidth * dpr);
-        skylightCanvas.height = Math.floor(window.innerHeight * dpr);
-      }
-
-      resizeSkylightCanvas();
-      window.addEventListener('resize', resizeSkylightCanvas, { passive: true });
-
-      function renderSkylightAtmosphere(time) {
-        if (!ctx || !skylightCanvas) return;
-        const w = skylightCanvas.width;
-        const h = skylightCanvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        /* Deep aquatic chamber gradient */
-        const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.16, w * 0.04, w * 0.5, h * 0.45, w * 0.72);
-        bgGrad.addColorStop(0, 'rgba(138, 178, 152, 0.32)');
-        bgGrad.addColorStop(0.32, 'rgba(32, 68, 66, 0.30)');
-        bgGrad.addColorStop(0.68, 'rgba(16, 15, 17, 0.94)');
-        bgGrad.addColorStop(1, '#080909');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, w, h);
-
-        /* Volumetric sunlight rays streaming from top skylight aperture */
-        ctx.save();
-        for (let r = -2; r <= 2; r++) {
-          const sway = Math.sin(time * 0.5 + r) * (w * 0.015);
-          const rayGrad = ctx.createLinearGradient(w * 0.5, h * 0.04, w * 0.5 + r * (w * 0.07) + sway, h * 0.88);
-          rayGrad.addColorStop(0, 'rgba(218, 226, 198, 0.24)');
-          rayGrad.addColorStop(0.45, 'rgba(145, 196, 184, 0.10)');
-          rayGrad.addColorStop(1, 'rgba(8, 9, 9, 0)');
-          ctx.fillStyle = rayGrad;
-          ctx.beginPath();
-          ctx.moveTo(w * (0.43 + r * 0.025), 0);
-          ctx.lineTo(w * (0.57 + r * 0.025), 0);
-          ctx.lineTo(w * (0.66 + r * 0.08) + sway, h * 0.92);
-          ctx.lineTo(w * (0.34 + r * 0.08) + sway, h * 0.92);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.restore();
-
-        /* Architectural skylight aperture frame at top center */
-        ctx.save();
-        ctx.strokeStyle = 'rgba(209, 185, 138, 0.42)';
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(w * 0.38, 0);
-        ctx.lineTo(w * 0.42, h * 0.14);
-        ctx.lineTo(w * 0.58, h * 0.14);
-        ctx.lineTo(w * 0.62, 0);
-        ctx.stroke();
-        ctx.restore();
-
-        /* Swimming colorful koi/fish motes inside the skylight beam */
-        for (let i = 0; i < koiSwarm.length; i++) {
-          const f = koiSwarm[i];
-          if (!reducedMotionQuery.matches) {
-            f.x += f.speedX + Math.sin(time * 0.7 + f.phase) * 0.0003;
-            f.y += f.speedY + Math.cos(time * 0.6 + f.phase) * 0.0002;
-            if (f.x < 0.30) f.x = 0.68;
-            if (f.x > 0.70) f.x = 0.32;
-            if (f.y < 0.20) f.y = 0.85;
-            if (f.y > 0.88) f.y = 0.22;
-          }
-          const fx = f.x * w;
-          const fy = f.y * h;
-          const swimAngle = Math.sin(time * 2.2 + f.phase) * 0.25;
-
-          ctx.save();
-          ctx.translate(fx, fy);
-          ctx.rotate(swimAngle);
-          ctx.fillStyle = f.hue;
-          ctx.globalAlpha = 0.78;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, f.size * 1.9, f.size * 0.75, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      }
-
-      /* ======================================================================
-         2. CLIENT-SIDE ROUTER (/, /horizons, /horizons/*, /foundations)
-         ====================================================================== */
-      const HORIZON_DESTINATIONS = {
-        '/horizons/recruitment': {
-          index: '01 — HORIZON',
-          name: 'RECRUITMENT',
-          tagline: '“Where talent meets the right opportunity.”'
-        },
-        '/horizons/career': {
-          index: '02 — HORIZON',
-          name: 'CAREER',
-          tagline: '“Clarity for every next move.”'
-        },
-        '/horizons/astrology': {
-          index: '03 — HORIZON',
-          name: 'ASTROLOGY',
-          tagline: '“Ancient wisdom. A deeper perspective.”'
-        },
-        '/horizons/fashion': {
-          index: '04 — HORIZON',
-          name: 'FASHION',
-          tagline: '“Personal expression. Considered choices.”'
-        },
-        '/horizons/real-estate': {
-          index: '05 — HORIZON',
-          name: 'REAL ESTATE',
-          tagline: '“See beyond the property.”'
-        }
-      };
-
-      function getNormalizedRoute() {
-        const hashPath = window.location.hash.replace(/^#/, '');
-        const raw = (isSandboxHost && hashPath) ? hashPath : (hashPath.startsWith('/') ? hashPath : window.location.pathname);
-        return raw.replace(/\/+$/, '') || '/';
-      }
-
-      function renderRoute(routePath, pushHistory) {
-        const cleanPath = (routePath || '/').replace(/\/+$/, '') || '/';
-
-        if (pushHistory) {
-          try {
-            if (isSandboxHost) {
-              window.location.hash = cleanPath === '/' ? '' : cleanPath;
-            } else if (window.location.pathname !== cleanPath) {
-              window.history.pushState({}, '', cleanPath);
+        function setupFocusTrap(modalEl, closeFn) {
+          if (!modalEl) return;
+          modalEl.addEventListener('click', (e) => {
+            if (e.target === modalEl) closeFn();
+          });
+          modalEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              closeFn();
+              return;
             }
-          } catch {}
-        }
-
-        if (viewHome) viewHome.hidden = true;
-        if (viewHorizons) viewHorizons.hidden = true;
-        if (viewDestination) viewDestination.hidden = true;
-        if (viewFoundations) viewFoundations.hidden = true;
-
-        if (cleanPath === '/horizons') {
-          if (viewHorizons) viewHorizons.hidden = false;
-          document.title = 'TOVENZA | The Five Horizons';
-        } else if (HORIZON_DESTINATIONS[cleanPath]) {
-          const dest = HORIZON_DESTINATIONS[cleanPath];
-          if (destIndexEl) destIndexEl.textContent = dest.index;
-          if (destHeadingEl) destHeadingEl.textContent = dest.name;
-          if (destTaglineEl) destTaglineEl.textContent = dest.tagline;
-          if (viewDestination) viewDestination.hidden = false;
-          document.title = 'TOVENZA | ' + dest.name;
-        } else if (cleanPath === '/foundations') {
-          if (viewFoundations) viewFoundations.hidden = false;
-          document.title = 'TOVENZA | Four Foundations';
-        } else {
-          if (viewHome) viewHome.hidden = false;
-          document.title = 'TOVENZA | Sovereign Ecosystem';
-        }
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      document.addEventListener('click', (e) => {
-        const link = e.target.closest('a[data-route]');
-        if (!link) return;
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        renderRoute(link.getAttribute('data-route'), true);
-      });
-
-      const brandTopBtn = document.getElementById('brand-top-btn');
-      if (brandTopBtn) {
-        brandTopBtn.addEventListener('click', () => renderRoute('/', true));
-      }
-
-      window.addEventListener('popstate', () => renderRoute(getNormalizedRoute(), false));
-      window.addEventListener('hashchange', () => renderRoute(getNormalizedRoute(), false));
-
-      /* ======================================================================
-         3. FLOATING ORBS & 250ms BATCHED RECT CACHE
-         ====================================================================== */
-      const ORB_PERIODS = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10];
-      const orbStates = orbElements.map((el, index) => ({
-        el,
-        rx: 0,
-        ry: 0,
-        angle: (index * 47) % 360,
-        period: ORB_PERIODS[index % ORB_PERIODS.length]
-      }));
-
-      const mouse = { x: 0, y: 0, px: -9999, py: -9999 };
-      const currentMouse = { x: 0, y: 0 };
-      let cachedOrbRects = [];
-      let lastRectCacheTime = 0;
-
-      function refreshOrbRectCache(force) {
-        const now = performance.now();
-        if (!force && cachedOrbRects.length === orbStates.length && (now - lastRectCacheTime) < 250) {
-          return;
-        }
-        const nextRects = new Array(orbStates.length);
-        for (let i = 0; i < orbStates.length; i++) {
-          const rect = orbStates[i].el.getBoundingClientRect();
-          nextRects[i] = {
-            cx: rect.left + rect.width * 0.5,
-            cy: rect.top + rect.height * 0.5
-          };
-        }
-        cachedOrbRects = nextRects;
-        lastRectCacheTime = now;
-      }
-
-      window.addEventListener('resize', () => { cachedOrbRects = []; }, { passive: true });
-
-      window.addEventListener('mousemove', (e) => {
-        mouse.x = (e.clientX / window.innerWidth) - 0.5;
-        mouse.y = (e.clientY / window.innerHeight) - 0.5;
-        mouse.px = e.clientX;
-        mouse.py = e.clientY;
-      }, { passive: true });
-
-      function spawnDust() {
-        if (!dustContainer || reducedMotionQuery.matches || !isTabVisible) return;
-        const dot = document.createElement('div');
-        dot.className = 'gold-dust';
-        const size = (Math.random() * 4 + 2).toFixed(1) + 'px';
-        const opacity = (Math.random() * 0.4 + 0.2).toFixed(2);
-        const duration = (Math.random() * 6 + 4).toFixed(2);
-
-        dot.style.width = size;
-        dot.style.height = size;
-        dot.style.left = (Math.random() * 100).toFixed(2) + '%';
-        dot.style.bottom = '-12px';
-        dot.style.setProperty('--dust-opacity', opacity);
-        dot.style.animation = 'floatUp ' + duration + 's linear forwards';
-
-        dustContainer.appendChild(dot);
-        setTimeout(() => {
-          if (dot.parentNode) dot.parentNode.removeChild(dot);
-        }, parseFloat(duration) * 1000 + 80);
-      }
-
-      function animateFrame() {
-        if (reducedMotionQuery.matches || !isTabVisible) {
-          rafId = null;
-          return;
-        }
-
-        const time = Date.now() * 0.001;
-        const isMobileBreakpoint = window.innerWidth <= 900;
-        const allowRepulsion = !isTouchDevice && !isMobileBreakpoint && mouse.px > -5000;
-
-        if (useCanvasAtmosphere) {
-          renderSkylightAtmosphere(time);
-        }
-
-        if (allowRepulsion) {
-          refreshOrbRectCache(false);
-        }
-
-        if (!isTouchDevice && !isMobileBreakpoint) {
-          currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
-          currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
-        } else {
-          currentMouse.x = Math.sin(time * 0.25) * 0.08;
-          currentMouse.y = Math.cos(time * 0.2) * 0.08;
-        }
-
-        if (orbsFG) {
-          orbsFG.style.transform = 'translate3d(' + (currentMouse.x * 50).toFixed(2) + 'px, ' + (currentMouse.y * 50).toFixed(2) + 'px, 0)';
-        }
-        if (orbsBG) {
-          orbsBG.style.transform = 'translate3d(' + (currentMouse.x * -25).toFixed(2) + 'px, ' + (currentMouse.y * -25).toFixed(2) + 'px, 0)';
-        }
-        if (heroVideo && heroVideo.classList.contains('is-ready')) {
-          heroVideo.style.transform = 'translate3d(' + (currentMouse.x * -12).toFixed(2) + 'px, ' + (currentMouse.y * -8).toFixed(2) + 'px, 0) scale(1.04)';
-        }
-
-        for (let i = 0; i < orbStates.length; i++) {
-          if (isMobileBreakpoint && ![0, 2, 3, 5].includes(i)) continue;
-          const state = orbStates[i];
-
-          let targetRx = 0;
-          let targetRy = 0;
-          let speedMult = 1;
-
-          if (allowRepulsion && cachedOrbRects[i]) {
-            const diffX = mouse.px - cachedOrbRects[i].cx;
-            const diffY = mouse.py - cachedOrbRects[i].cy;
-            const distance = Math.hypot(diffX, diffY);
-
-            if (distance < 380 && distance > 0.001) {
-              const force = (380 - distance) / 380;
-              targetRx = (diffX / distance) * force * -72;
-              targetRy = (diffY / distance) * force * -72;
-              speedMult = 1 + force * 4;
+            if (e.key === 'Tab') {
+              const items = Array.from(
+                modalEl.querySelectorAll('button:not([disabled]), input:not([disabled])')
+              );
+              if (!items.length) return;
+              const first = items[0];
+              const last = items[items.length - 1];
+              if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+              } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+              }
             }
-          }
-
-          state.rx += (targetRx - state.rx) * 0.1;
-          state.ry += (targetRy - state.ry) * 0.1;
-          state.angle += 0.2 * speedMult;
-
-          const phase = (time + i * 0.7) * ((Math.PI * 2) / state.period);
-          const floatY = Math.sin(phase) * 14;
-          const driftX = (isTouchDevice || isMobileBreakpoint) ? Math.cos(phase * 0.6) * 10 : 0;
-
-          state.el.style.transform =
-            'translate3d(' + (state.rx + driftX).toFixed(2) + 'px, ' + (state.ry + floatY).toFixed(2) + 'px, 0) rotate(' + state.angle.toFixed(2) + 'deg)';
+          });
         }
 
-        rafId = requestAnimationFrame(animateFrame);
-      }
-
-      function syncPlaybackState() {
-        if (!reducedMotionQuery.matches && isTabVisible) {
-          if (heroVideo && heroVideo.readyState >= 2) {
-            heroVideo.play().catch(() => {});
-          }
-          if (dustIntervalId === null) {
-            dustIntervalId = setInterval(spawnDust, 400);
-          }
-          if (rafId === null) {
-            rafId = requestAnimationFrame(animateFrame);
-          }
-        } else {
-          if (heroVideo) heroVideo.pause();
-          if (dustIntervalId !== null) {
-            clearInterval(dustIntervalId);
-            dustIntervalId = null;
-          }
-          if (rafId !== null) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
-          }
-          renderSkylightAtmosphere(0);
+        function openModal(modalEl, triggerEl, focusTarget) {
+          if (!modalEl) return;
+          lastTriggerEl = triggerEl || document.activeElement;
+          modalEl.classList.add('is-open');
+          if (focusTarget) focusTarget.focus();
         }
-      }
 
-      reducedMotionQuery.addEventListener('change', syncPlaybackState);
-      document.addEventListener('visibilitychange', () => {
-        isTabVisible = !document.hidden;
-        syncPlaybackState();
-      });
+        function closeModal(modalEl) {
+          if (!modalEl) return;
+          modalEl.classList.remove('is-open');
+          if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+            lastTriggerEl.focus();
+          }
+        }
 
-      /* ======================================================================
-         4. FOCUS-TRAPPED MODALS (7-DAY FOUNDING PASS & HONEST LOGIN GATEWAY)
-         ====================================================================== */
-      const passModal = document.getElementById('pass-modal');
-      const loginModal = document.getElementById('login-modal');
-      const heroCtaBtn = document.getElementById('hero-cta-btn');
-      const closePassModalBtn = document.getElementById('close-pass-modal');
-      const headerLoginBtn = document.getElementById('header-login-btn');
-      const closeLoginModalBtn = document.getElementById('close-login-modal');
-      const loginToPassBtn = document.getElementById('login-to-pass-btn');
+        setupFocusTrap(passModal, () => closeModal(passModal));
+        setupFocusTrap(loginModal, () => closeModal(loginModal));
 
-      const passForm = document.getElementById('pass-form');
-      const passNameInput = document.getElementById('pass-name');
-      const passEmailInput = document.getElementById('pass-email');
-      const passSubmitBtn = document.getElementById('pass-submit-btn');
-      const passConfirmEl = document.getElementById('pass-confirmation');
+        if (heroCtaBtn) heroCtaBtn.addEventListener('click', () => openModal(passModal, heroCtaBtn, passNameInput));
+        if (closePassModalBtn) closePassModalBtn.addEventListener('click', () => closeModal(passModal));
 
-      let lastTriggerEl = null;
+        if (headerLoginBtn) headerLoginBtn.addEventListener('click', () => openModal(loginModal, headerLoginBtn, closeLoginModalBtn));
+        if (closeLoginModalBtn) closeLoginModalBtn.addEventListener('click', () => closeModal(loginModal));
+        if (loginToPassBtn) {
+          loginToPassBtn.addEventListener('click', () => {
+            closeModal(loginModal);
+            openModal(passModal, headerLoginBtn, passNameInput);
+          });
+        }
 
-      function setupFocusTrap(modalEl, closeFn) {
-        if (!modalEl) return;
-        modalEl.addEventListener('click', (e) => {
-          if (e.target === modalEl) closeFn();
-        });
-        modalEl.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
+        if (passForm) {
+          passForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            closeFn();
-            return;
-          }
-          if (e.key === 'Tab') {
-            const items = Array.from(
-              modalEl.querySelectorAll('button:not([disabled]), input:not([disabled])')
-            );
-            if (!items.length) return;
-            const first = items[0];
-            const last = items[items.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-              e.preventDefault();
-              last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-              e.preventDefault();
-              first.focus();
+            const rawName = (passNameInput ? passNameInput.value : '').trim();
+            const rawEmail = (passEmailInput ? passEmailInput.value : '').trim();
+            if (!rawName || !rawEmail || !passConfirmEl) return;
+
+            passConfirmEl.style.display = 'block';
+
+            if (!FORM_ENDPOINT || FORM_ENDPOINT === 'REPLACE_WITH_MY_ENDPOINT') {
+              passConfirmEl.textContent = 'Pre-registration opens soon';
+              return;
             }
-          }
-        });
-      }
 
-      function openModal(modalEl, triggerEl, focusTarget) {
-        if (!modalEl) return;
-        lastTriggerEl = triggerEl || document.activeElement;
-        modalEl.classList.add('is-open');
-        if (focusTarget) focusTarget.focus();
-      }
+            if (passSubmitBtn) passSubmitBtn.disabled = true;
+            passConfirmEl.textContent = 'Submitting pre-registration request...';
 
-      function closeModal(modalEl) {
-        if (!modalEl) return;
-        modalEl.classList.remove('is-open');
-        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-          lastTriggerEl.focus();
+            try {
+              const response = await fetch(FORM_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                  name: rawName,
+                  email: rawEmail,
+                  submittedAt: new Date().toISOString()
+                })
+              });
+
+              if (!response.ok) throw new Error('Request failed');
+
+              passConfirmEl.textContent =
+                'Pre-registration request received for ' + rawName + ' (' + rawEmail + ').';
+              passForm.reset();
+            } catch {
+              passConfirmEl.textContent = 'Pre-registration opens soon';
+            } finally {
+              if (passSubmitBtn) passSubmitBtn.disabled = false;
+            }
+          });
         }
+
+        renderSkylightAtmosphere(0);
+        renderRoute(getNormalizedRoute(), false);
+        refreshOrbRectCache(true);
+        syncPlaybackState();
+      } catch (err) {
+        console.error('TOVENZA preview initialization error:', err);
       }
-
-      setupFocusTrap(passModal, () => closeModal(passModal));
-      setupFocusTrap(loginModal, () => closeModal(loginModal));
-
-      if (heroCtaBtn) heroCtaBtn.addEventListener('click', () => openModal(passModal, heroCtaBtn, passNameInput));
-      if (closePassModalBtn) closePassModalBtn.addEventListener('click', () => closeModal(passModal));
-
-      if (headerLoginBtn) headerLoginBtn.addEventListener('click', () => openModal(loginModal, headerLoginBtn, closeLoginModalBtn));
-      if (closeLoginModalBtn) closeLoginModalBtn.addEventListener('click', () => closeModal(loginModal));
-      if (loginToPassBtn) {
-        loginToPassBtn.addEventListener('click', () => {
-          closeModal(loginModal);
-          openModal(passModal, headerLoginBtn, passNameInput);
-        });
-      }
-
-      if (passForm) {
-        passForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const rawName = (passNameInput ? passNameInput.value : '').trim();
-          const rawEmail = (passEmailInput ? passEmailInput.value : '').trim();
-          if (!rawName || !rawEmail || !passConfirmEl) return;
-
-          passConfirmEl.style.display = 'block';
-
-          if (!FORM_ENDPOINT || FORM_ENDPOINT === 'REPLACE_WITH_MY_ENDPOINT') {
-            passConfirmEl.textContent = 'Pre-registration opens soon';
-            return;
-          }
-
-          if (passSubmitBtn) passSubmitBtn.disabled = true;
-          passConfirmEl.textContent = 'Submitting pre-registration request...';
-
-          try {
-            const response = await fetch(FORM_ENDPOINT, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Accept': 'application/json'
-              },
-              body: JSON.stringify({
-                name: rawName,
-                email: rawEmail,
-                submittedAt: new Date().toISOString()
-              })
-            });
-
-            if (!response.ok) throw new Error('Request failed');
-
-            passConfirmEl.textContent =
-              'Pre-registration request received for ' + rawName + ' (' + rawEmail + ').';
-            passForm.reset();
-          } catch {
-            passConfirmEl.textContent = 'Pre-registration opens soon';
-          } finally {
-            if (passSubmitBtn) passSubmitBtn.disabled = false;
-          }
-        });
-      }
-
-      /* ======================================================================
-         5. INITIALIZE ROUTE, ATMOSPHERE & ORB CACHE
-         ====================================================================== */
-      renderSkylightAtmosphere(0);
-      renderRoute(getNormalizedRoute(), false);
-      refreshOrbRectCache(true);
-      syncPlaybackState();
     })();
   </script>
 </body>
