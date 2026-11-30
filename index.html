@@ -7,8 +7,8 @@
   <meta name="description" content="One sovereign ecosystem for the decisions that shape a life. Built on consent, transparent math and quiet craft.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
   <style>
     @property --bg-inner {
       syntax: '<color>';
@@ -62,6 +62,7 @@
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -78,7 +79,6 @@
       outline-offset: 3px;
     }
 
-    /* Micro-label utility */
     .mono-label {
       font-family: var(--font-mono);
       font-weight: 400;
@@ -87,30 +87,71 @@
       text-transform: uppercase;
     }
 
-    /* Hero section with overflow: clip for layout safety */
+    /* ========================================================================
+       PAGE 1: PURE FULL-VIEWPORT HERO ENTRANCE
+       ======================================================================== */
     .hero {
       position: relative;
       min-height: 100vh;
       overflow: clip;
       isolation: isolate;
+      background-color: #080909;
     }
 
-    /* Hero Background Video & Tints */
+    .hero[hidden],
+    .horizons-page[hidden] {
+      display: none !important;
+    }
+
+    /* Layer 1: Background Video + Poster + Architectural Skylight Fallback */
     .hero-media {
       position: absolute;
       inset: 0;
       overflow: hidden;
-      z-index: -2;
-      background: #080909 url('hero-poster.jpg') 50% 60% / cover no-repeat;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 36% 68% at 50% 24%, rgba(209, 185, 138, 0.22) 0%, rgba(75, 15, 31, 0.24) 42%, rgba(8, 9, 9, 0.96) 78%),
+        linear-gradient(180deg, #161113 0%, #080909 100%);
     }
 
-    #hero-video {
+    /* Subtle volumetric skylight rays when local video/webp aren't mounted in preview */
+    .hero-media::before {
+      content: "";
+      position: absolute;
+      inset: -10% 25% 15% 25%;
+      background: conic-gradient(
+        from 168deg at 50% 0%,
+        transparent 0deg,
+        rgba(209, 185, 138, 0.14) 10deg,
+        rgba(255, 252, 250, 0.08) 16deg,
+        transparent 26deg
+      );
+      filter: blur(18px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #hero-poster-fallback {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 60%;
+      object-position: 50% 42%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 42%;
       opacity: 0;
-      transition: opacity 1.5s ease;
+      z-index: 2;
+      transition: opacity 1.2s ease;
       transform: scale(1.04);
       will-change: transform, opacity;
       pointer-events: none;
@@ -120,29 +161,29 @@
       opacity: 1;
     }
 
+    /* Layer 2: Edge Readability Tint & Horizon Palette Wash */
     .video-tint {
       position: absolute;
       inset: 0;
-      z-index: -1;
+      z-index: 2;
       pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(8, 9, 9, .70) 0%, rgba(8, 9, 9, .38) 40%, rgba(8, 9, 9, .20) 100%),
-        linear-gradient(180deg, rgba(8, 9, 9, .35) 0%, transparent 25%, transparent 70%, rgba(8, 9, 9, .55) 100%);
+        linear-gradient(90deg, rgba(8, 9, 9, .74) 0%, rgba(8, 9, 9, .34) 36%, rgba(8, 9, 9, .14) 50%, rgba(8, 9, 9, .36) 66%, rgba(8, 9, 9, .72) 100%),
+        linear-gradient(180deg, rgba(8, 9, 9, .42) 0%, transparent 24%, transparent 72%, rgba(8, 9, 9, .62) 100%);
     }
 
     @media (max-width: 767px) {
       .video-tint {
         background:
-          linear-gradient(90deg, rgba(8, 9, 9, .55) 0%, rgba(8, 9, 9, .38) 40%, rgba(8, 9, 9, .20) 100%),
-          linear-gradient(180deg, rgba(8, 9, 9, .35) 0%, transparent 25%, transparent 70%, rgba(8, 9, 9, .55) 100%);
+          linear-gradient(90deg, rgba(8, 9, 9, .62) 0%, rgba(8, 9, 9, .32) 50%, rgba(8, 9, 9, .62) 100%),
+          linear-gradient(180deg, rgba(8, 9, 9, .45) 0%, transparent 25%, transparent 68%, rgba(8, 9, 9, .75) 100%);
       }
     }
 
-    /* Horizon palette layers over video */
     .tint-color {
       position: absolute;
       inset: 0;
-      z-index: -1;
+      z-index: 2;
       pointer-events: none;
       mix-blend-mode: color;
       opacity: 0;
@@ -152,26 +193,26 @@
     .hero-wash {
       position: absolute;
       inset: 0;
-      z-index: -1;
+      z-index: 2;
       pointer-events: none;
       mix-blend-mode: soft-light;
       opacity: .7;
       background: radial-gradient(circle at 60% 45%, var(--bg-inner) 0%, transparent 75%);
     }
 
-    /* 1. Dust Container */
+    /* Layer 3: Gold Dust & Background Orbs */
     #dust-container {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
+      z-index: 3;
       overflow: hidden;
     }
 
     .gold-dust {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, #D1B98A 0%, rgba(185, 157, 107, 0.2) 70%, transparent 100%);
+      background: radial-gradient(circle, #D1B98A 0%, rgba(185, 157, 107, 0.25) 70%, transparent 100%);
       pointer-events: none;
       will-change: transform, opacity;
     }
@@ -193,17 +234,18 @@
       }
     }
 
-    /* 2. Header */
+    /* Layer 100: Fixed Header */
     .site-header {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       z-index: 100;
-      padding: 2rem 4%;
+      padding: 1.65rem 4%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
 
     .brand-lockup {
@@ -243,38 +285,34 @@
       color: var(--muted);
     }
 
-    /* Centered Nav Pill */
-    .nav-pill {
+    /* Centered Institutional Tagline Pill */
+    .tagline-pill {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: .5rem;
-      padding: .4rem;
+      justify-content: center;
+      padding: 0.68rem 1.65rem;
       border-radius: 100px;
-      background: rgba(255, 255, 255, .08);
-      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(8, 9, 9, 0.46);
+      border: 1px solid rgba(209, 185, 138, 0.32);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-    }
-
-    .nav-link {
-      font-family: var(--font-body);
-      font-size: .85rem;
+      box-shadow: inset 0 1px 0 rgba(255, 252, 250, 0.12);
+      color: var(--champagne-light);
+      font-family: var(--font-mono);
+      font-size: 10px;
       font-weight: 400;
-      color: var(--muted);
-      text-decoration: none;
-      padding: .5rem 1.2rem;
-      border-radius: 100px;
-      transition: background .3s ease, color .3s ease;
+      letter-spacing: .24em;
+      text-transform: uppercase;
       white-space: nowrap;
+      transition: border-color .35s ease, background .35s ease;
     }
 
-    .nav-link:hover,
-    .nav-link.active {
-      background: #D1B98A;
-      color: #1a1110;
+    .tagline-pill:hover {
+      border-color: rgba(209, 185, 138, 0.58);
+      background: rgba(20, 16, 17, 0.62);
     }
 
     .header-actions {
@@ -283,92 +321,60 @@
       gap: 0.75rem;
     }
 
-    .mode-toggle {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.25rem;
-      border-radius: 100px;
-      background: rgba(255, 255, 255, .07);
-      border: 1px solid rgba(255, 255, 255, .18);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-
-    .mode-btn {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: transparent;
-      border: none;
-      padding: 0.42rem 0.78rem;
-      border-radius: 100px;
-      cursor: pointer;
-      transition: background .25s ease, color .25s ease;
-    }
-
-    .mode-btn[aria-pressed="true"] {
-      background: rgba(209, 185, 138, 0.22);
-      color: var(--champagne-light);
-    }
-
-    .pass-pill-btn {
+    .login-pill-btn {
       background: linear-gradient(135deg, #D1B98A, #B99D6B);
       color: #1a1110;
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 400;
-      letter-spacing: .22em;
+      letter-spacing: .24em;
       text-transform: uppercase;
       border: none;
-      padding: 0.76rem 1.35rem;
+      padding: 0.76rem 1.55rem;
       border-radius: 100px;
       cursor: pointer;
       white-space: nowrap;
       transition: transform .3s cubic-bezier(.22, 1, .36, 1), filter .3s ease;
     }
 
-    .pass-pill-btn:hover {
+    .login-pill-btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.05);
+      filter: brightness(1.06);
     }
 
-    /* 3. Hero Layout (1366x768 safe) */
+    /* Layer 4: Hero Editorial Composition (Visible by default — zero opacity trap) */
     .hero-content {
       display: flex;
       justify-content: space-between;
       align-items: stretch;
       min-height: 100vh;
-      padding: 5rem 4% 0;
+      padding: 5.5rem 4% 2.5rem;
       position: relative;
+      z-index: 4;
     }
 
-    /* Left Column */
     .hero-left {
-      z-index: 100;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: clamp(1rem, 2.2vh, 2rem);
-      padding: clamp(2.5rem, 5vh, 5rem) 0;
-      max-width: 46%;
-      opacity: 0;
-      transform: translateY(30px);
+      gap: clamp(1rem, 2.2vh, 1.85rem);
+      padding: clamp(2rem, 4vh, 4rem) 0;
+      max-width: 40%;
+      opacity: 1;
     }
 
     .hero-eyebrow {
       color: var(--champagne-light);
-      text-shadow: 0 2px 12px rgba(8, 9, 9, 0.75);
+      text-shadow: 0 2px 12px rgba(8, 9, 9, 0.85);
     }
 
     .hero-title {
       font-family: var(--font-display);
       font-weight: 500;
-      font-size: clamp(3.2rem, 6.4vw, 8rem);
+      font-size: clamp(3.1rem, 6.1vw, 7.6rem);
       line-height: .92;
       color: var(--ivory);
-      text-shadow: 0 8px 32px rgba(8, 9, 9, 0.65);
+      text-shadow: 0 8px 32px rgba(8, 9, 9, 0.75);
     }
 
     .hero-title .h1-second {
@@ -378,26 +384,34 @@
     }
 
     .hero-copy {
-      max-width: 420px;
+      max-width: 410px;
       font-family: var(--font-body);
       font-weight: 300;
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.6;
-      text-shadow: 0 2px 14px rgba(8, 9, 9, 0.85);
+      color: var(--ivory);
+      opacity: 0.84;
+      font-size: 1.02rem;
+      line-height: 1.62;
+      text-shadow: 0 2px 14px rgba(8, 9, 9, 0.9);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
     }
 
     .hero-cta-btn {
       display: inline-flex;
       align-items: center;
-      gap: 1.25rem;
+      gap: 1.15rem;
       width: fit-content;
-      background: rgba(0, 0, 0, .5);
-      border: 1px solid rgba(255, 255, 255, .14);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(8, 9, 9, .62);
+      border: 1px solid rgba(209, 185, 138, .34);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: 100px;
-      padding: .4rem .4rem .4rem 1.5rem;
+      padding: .4rem .4rem .4rem 1.45rem;
       color: var(--ivory);
       cursor: pointer;
       transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .3s ease, border-color .3s ease;
@@ -405,8 +419,8 @@
 
     .hero-cta-btn:hover {
       transform: translateY(-3px);
-      background: rgba(0, 0, 0, .72);
-      border-color: rgba(209, 185, 138, .45);
+      background: rgba(20, 16, 17, .82);
+      border-color: rgba(209, 185, 138, .68);
     }
 
     .cta-plus-circle {
@@ -421,6 +435,27 @@
       flex-shrink: 0;
     }
 
+    .explore-horizons-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.88rem 1.45rem;
+      border-radius: 100px;
+      background: rgba(75, 15, 31, 0.34);
+      border: 1px solid rgba(209, 185, 138, 0.38);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--champagne-light);
+      cursor: pointer;
+      transition: transform .3s ease, background .3s ease, border-color .3s ease;
+    }
+
+    .explore-horizons-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(75, 15, 31, 0.56);
+      border-color: var(--champagne-light);
+    }
+
     .founding-badge {
       margin-top: auto;
       display: flex;
@@ -429,11 +464,11 @@
     }
 
     .founding-square {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, .06);
-      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(8, 9, 9, .55);
+      border: 1px solid rgba(209, 185, 138, .28);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       display: flex;
@@ -446,7 +481,7 @@
     .founding-meta {
       display: flex;
       flex-direction: column;
-      gap: 0.22rem;
+      gap: 0.2rem;
     }
 
     .founding-meta .mono-label {
@@ -456,149 +491,43 @@
     .founding-status {
       font-family: var(--font-body);
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       letter-spacing: 0.04em;
       color: var(--ivory);
     }
 
-    /* Right Column */
+    /* Right Column — Balanced Editorial Statement (Carousel Removed) */
     .hero-right {
-      width: 450px;
+      max-width: 36%;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: flex-end;
       text-align: right;
-      padding: clamp(2.5rem, 5vh, 5rem) 0;
-      z-index: 100;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(30px);
+      padding: clamp(2rem, 4vh, 4rem) 0;
+      opacity: 1;
     }
 
-    .carousel-shell {
+    .right-editorial-block {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 1.25rem;
-      pointer-events: auto;
-      margin-top: 1.5rem;
+      gap: 1.15rem;
     }
 
-    .carousel-track {
-      display: flex;
-      gap: 1rem;
-    }
-
-    .horizon-card {
-      width: 135px;
-      padding: 5rem 1rem 1rem;
-      border-radius: 28px;
-      background: rgba(8, 9, 9, .45);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, .12);
-      position: relative;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 0.45rem;
-      color: var(--ivory);
-      transition:
-        transform .5s cubic-bezier(.34, 1.56, .64, 1),
-        border-color .35s ease,
-        background .35s ease;
-    }
-
-    .horizon-card.active {
-      border-color: #D1B98A;
-      background: rgba(20, 16, 17, .62);
-    }
-
-    .horizon-card:hover {
-      transform: translateY(-8px);
-      border-color: rgba(209, 185, 138, .75);
-    }
-
-    .horizon-card-icon {
-      position: absolute;
-      top: -24px;
-      left: 50%;
-      width: 56px;
-      height: 56px;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .right-kicker {
       color: var(--champagne-light);
-      filter: drop-shadow(0 12px 24px rgba(8, 9, 9, 0.75));
-      transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
-      pointer-events: none;
-    }
-
-    .horizon-card:hover .horizon-card-icon {
-      transform: translateX(-50%) rotate(-8deg);
-    }
-
-    .horizon-card-name {
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: .75rem;
-      line-height: 1.25;
-      color: var(--ivory);
-    }
-
-    .horizon-card-tag {
-      font-family: var(--font-mono);
-      font-size: 8.5px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .horizon-card.active .horizon-card-tag {
-      color: var(--champagne-light);
-    }
-
-    .carousel-arrows {
-      display: flex;
-      gap: 0.75rem;
-    }
-
-    .arrow-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(8, 9, 9, .48);
-      border: 1px solid rgba(255, 255, 255, .16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--ivory);
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: border-color .3s ease, background .3s ease, color .3s ease;
-    }
-
-    .arrow-btn:hover {
-      border-color: var(--champagne-light);
-      color: var(--champagne-light);
-      background: rgba(20, 16, 17, .72);
+      text-shadow: 0 2px 12px rgba(8, 9, 9, 0.85);
     }
 
     .side-title {
       font-family: var(--font-display);
       font-weight: 500;
-      font-size: clamp(2.72rem, 5.44vw, 6.8rem);
+      font-size: clamp(2.65rem, 5.2vw, 6.4rem);
       line-height: .92;
       color: var(--ivory);
       text-align: right;
-      align-self: flex-end;
-      text-shadow: 0 8px 32px rgba(8, 9, 9, 0.65);
+      text-shadow: 0 8px 32px rgba(8, 9, 9, 0.75);
     }
 
     .side-title .outline-line {
@@ -607,7 +536,15 @@
       -webkit-text-stroke: 1px #E9E4D9;
     }
 
-    /* 4. Floating Gold Orbs */
+    .right-subnote {
+      max-width: 310px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--muted);
+      text-shadow: 0 2px 12px rgba(8, 9, 9, 0.9);
+    }
+
+    /* Floating Gold Orbs (Nudged off central 35%-65% focal corridor) */
     .orbs-bg,
     .orbs-fg {
       position: absolute;
@@ -617,49 +554,363 @@
     }
 
     .orbs-bg {
-      z-index: 0;
+      z-index: 3;
     }
 
     .orbs-fg {
-      z-index: 110;
+      z-index: 5;
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, rgba(209, 185, 138, .9), rgba(185, 157, 107, .35) 45%, transparent 70%);
-      box-shadow: 0 0 40px rgba(185, 157, 107, .25);
+      background: radial-gradient(circle at 35% 30%, rgba(209, 185, 138, .85), rgba(185, 157, 107, .3) 45%, transparent 70%);
+      box-shadow: 0 0 36px rgba(185, 157, 107, .22);
       pointer-events: none;
       will-change: transform, opacity;
     }
 
-    /* Exact sizes, positions (nudged off 44%-56% beam), blur & opacities */
-    .o1 { top: 25%; left: 30%; width: 220px; height: 220px; opacity: .35; filter: blur(4px); }
-    .o2 { top: 60%; left: 41%; width: 100px; height: 100px; opacity: .45; filter: blur(2px); }
-    .o3 { top: 30%; left: 62%; width: 250px; height: 250px; opacity: .20; filter: blur(6px); }
-    .o4 { top: 15%; left: 36%; width: 140px; height: 140px; opacity: .40; filter: blur(3px); }
-    .o5 { top: 75%; left: 20%; width: 120px; height: 120px; opacity: .35; filter: blur(3px); }
-    .o6 { top: 45%; left: 75%; width: 180px; height: 180px; opacity: .25; filter: blur(5px); }
-    .o7 { top: 15%; left: 40%; width: 80px;  height: 80px;  opacity: .50; filter: blur(2px); }
-    .o8 { top: 50%; left: 61%; width: 70px;  height: 70px;  opacity: .40; filter: blur(2px); }
-    .o9 { top: 80%; left: 35%; width: 75px;  height: 75px;  opacity: .45; filter: blur(2px); }
+    .o1 { top: 24%; left: 26%; width: 200px; height: 200px; opacity: .28; filter: blur(4px); }
+    .o2 { top: 64%; left: 32%; width: 95px;  height: 95px;  opacity: .38; filter: blur(2px); }
+    .o3 { top: 26%; left: 68%; width: 220px; height: 220px; opacity: .20; filter: blur(6px); }
+    .o4 { top: 16%; left: 31%; width: 120px; height: 120px; opacity: .32; filter: blur(3px); }
+    .o5 { top: 76%; left: 18%; width: 110px; height: 110px; opacity: .30; filter: blur(3px); }
+    .o6 { top: 48%; left: 77%; width: 165px; height: 165px; opacity: .22; filter: blur(5px); }
+    .o7 { top: 18%; left: 66%; width: 76px;  height: 76px;  opacity: .42; filter: blur(2px); }
+    .o8 { top: 56%; left: 67%; width: 68px;  height: 68px;  opacity: .35; filter: blur(2px); }
+    .o9 { top: 82%; left: 29%; width: 72px;  height: 72px;  opacity: .38; filter: blur(2px); }
 
-    /* Expanding Horizon Switch Pulse Ring */
-    .horizon-pulse-ring {
-      position: fixed;
-      border-radius: 50%;
-      border: 1px solid var(--champagne-light);
-      pointer-events: none;
-      z-index: 95;
-      transform: translate(-50%, -50%);
+    /* ========================================================================
+       PAGE 2: FIVE HORIZONS & SECTION 7 SCROLL SCENES (#horizons)
+       ======================================================================== */
+    .horizons-page {
+      min-height: 100vh;
+      background-color: var(--obsidian);
+      color: var(--ivory);
     }
 
-    /* Pre-Registration Modal */
+    .horizons-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      padding: 1.15rem 4%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(8, 9, 9, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(233, 228, 217, 0.12);
+    }
+
+    .return-entrance-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: transparent;
+      border: 1px solid rgba(209, 185, 138, 0.34);
+      color: var(--champagne-light);
+      padding: 0.55rem 1.1rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: background .25s ease, border-color .25s ease;
+    }
+
+    .return-entrance-btn:hover {
+      background: rgba(209, 185, 138, 0.12);
+      border-color: var(--champagne-light);
+    }
+
+    .horizons-pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0.35rem;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .h-strip-pill {
+      padding: 0.45rem 1.05rem;
+      border-radius: 100px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    .h-strip-pill:hover,
+    .h-strip-pill.active {
+      background: var(--champagne-light);
+      color: #1a1110;
+    }
+
+    /* Scene 2: Porcelain 6-Column Asymmetric Grid */
+    .scene-porcelain {
+      background-color: var(--porcelain);
+      color: #141011;
+      padding: clamp(4.5rem, 8vw, 7.5rem) 4%;
+    }
+
+    .scene-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .scene-header {
+      max-width: 680px;
+      margin-bottom: 3.5rem;
+    }
+
+    .scene-title-dark {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2.5rem, 4.8vw, 4.4rem);
+      line-height: 1.02;
+      color: #141011;
+      margin-top: 0.65rem;
+    }
+
+    .bento-6col {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 248px;
+      padding: 34px;
+      border-radius: 20px;
+      border: 1px solid rgba(122, 63, 86, .22);
+      background: rgba(255, 252, 250, .86);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1), border-color .3s ease, box-shadow .35s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--champagne);
+      box-shadow: 0 24px 48px -24px rgba(75, 15, 31, 0.25);
+    }
+
+    .bento-span-3 { grid-column: span 3; }
+    .bento-span-2 { grid-column: span 2; }
+    .bento-offset { margin-top: 40px; }
+
+    .bento-numeral {
+      position: absolute;
+      top: -18px;
+      right: 18px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 170px;
+      line-height: 0.85;
+      color: rgba(122, 63, 86, .09);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .tag-pilot {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      background: var(--burgundy);
+      color: var(--rose-quartz);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .tag-early {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      border: 1px solid rgba(122, 63, 86, .45);
+      color: var(--wine);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    /* Scene 3: Soft Blush Liquid-Silk Ribbon + Rolling LPA Calculator */
+    .scene-blush {
+      background-color: var(--blush);
+      color: #141011;
+      padding: clamp(4.5rem, 8vw, 7.5rem) 4%;
+      border-top: 1px solid rgba(122, 63, 86, 0.14);
+    }
+
+    .blush-split {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .silk-stage {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fffcfa 0%, #f1e2e4 100%);
+      border: 1px solid rgba(122, 63, 86, 0.18);
+      padding: 1.5rem;
+    }
+
+    @keyframes silkDriftA {
+      0%, 100% { transform: translate3d(0, 0, 0) scaleY(1); }
+      50% { transform: translate3d(14px, -10px, 0) scaleY(1.06); }
+    }
+
+    @keyframes silkDriftB {
+      0%, 100% { transform: translate3d(0, 0, 0) scaleY(1); }
+      50% { transform: translate3d(-16px, 12px, 0) scaleY(0.95); }
+    }
+
+    .silk-path-1 { animation: silkDriftA 9s ease-in-out infinite; transform-origin: center; }
+    .silk-path-2 { animation: silkDriftB 11s ease-in-out infinite; transform-origin: center; }
+    .silk-path-3 { animation: silkDriftA 13s ease-in-out infinite reverse; transform-origin: center; }
+
+    .lpa-readout {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(3.6rem, 7.2vw, 7.2rem);
+      line-height: 0.95;
+      color: var(--burgundy);
+      font-variant-numeric: tabular-nums;
+      margin: 1rem 0;
+    }
+
+    .lpa-slider {
+      width: 100%;
+      accent-color: var(--burgundy);
+      height: 6px;
+      cursor: pointer;
+      margin: 1.1rem 0 0.75rem;
+    }
+
+    /* Scene 4: Obsidian Thesis Quote + 3:4 Gold Etching + 5 Pill Ledger */
+    .scene-thesis {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      padding: clamp(4.5rem, 8vw, 7.5rem) 4%;
+      border-top: 1px solid rgba(233, 228, 217, 0.1);
+    }
+
+    .thesis-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .quote-mark {
+      font-family: var(--font-display);
+      font-size: 5.5rem;
+      line-height: 0.6;
+      color: var(--champagne);
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .thesis-quote {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.85rem, 3.2vw, 3rem);
+      line-height: 1.22;
+      color: var(--ivory);
+    }
+
+    .etching-frame {
+      aspect-ratio: 3 / 4;
+      border-radius: 20px;
+      border: 1px solid rgba(209, 185, 138, 0.34);
+      background: radial-gradient(circle at 50% 45%, rgba(75, 15, 31, 0.32), rgba(8, 9, 9, 0.96) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .ledger-strip {
+      max-width: 1280px;
+      margin: 3.5rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .ledger-item {
+      padding: 1.15rem;
+      border-top: 1px solid rgba(209, 185, 138, 0.28);
+    }
+
+    .ledger-pill {
+      display: inline-block;
+      padding: 0.32rem 0.78rem;
+      border-radius: 100px;
+      border: 1px solid rgba(209, 185, 138, 0.36);
+      color: var(--champagne-light);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    /* Scene 5: Closing Sanctuary & Footer */
+    .scene-closing {
+      background: radial-gradient(circle at 50% 35%, rgba(75, 15, 31, 0.38) 0%, #080909 70%);
+      padding: clamp(5rem, 9vw, 8rem) 4% 3rem;
+      text-align: center;
+      border-top: 1px solid rgba(233, 228, 217, 0.1);
+    }
+
+    .closing-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(3rem, 6.5vw, 6.2rem);
+      line-height: 0.96;
+      color: var(--ivory);
+      margin: 1rem 0 2rem;
+    }
+
+    .closing-title em {
+      font-style: italic;
+      color: var(--champagne-light);
+    }
+
+    .closing-footer {
+      margin-top: 4.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(233, 228, 217, 0.1);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* Modals (Founding Pass & Honest Institutional Login Gateway) */
     .pass-modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(8, 9, 9, 0.82);
+      background: rgba(8, 9, 9, 0.84);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       display: none;
@@ -675,14 +926,14 @@
     .pass-modal-card {
       width: 100%;
       max-width: 440px;
-      padding: 2.5rem;
+      padding: 2.35rem;
       border-radius: 24px;
-      background: linear-gradient(180deg, rgba(32, 35, 33, 0.65) 0%, rgba(12, 10, 11, 0.94) 100%);
-      border: 1px solid rgba(209, 185, 138, 0.36);
-      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.75);
+      background: linear-gradient(180deg, rgba(32, 35, 33, 0.72) 0%, rgba(12, 10, 11, 0.96) 100%);
+      border: 1px solid rgba(209, 185, 138, 0.38);
+      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.78);
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
 
     .pass-modal-head {
@@ -693,7 +944,7 @@
 
     .pass-close-btn {
       background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: var(--muted);
       width: 32px;
       height: 32px;
@@ -707,8 +958,8 @@
     .pass-modal-title {
       font-family: var(--font-display);
       font-weight: 500;
-      font-size: 2.1rem;
-      line-height: 1.05;
+      font-size: 2.05rem;
+      line-height: 1.06;
       color: var(--ivory);
     }
 
@@ -716,8 +967,8 @@
       width: 100%;
       padding: 0.85rem 1rem;
       border-radius: 12px;
-      background: rgba(8, 9, 9, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(8, 9, 9, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--ivory);
       font-family: var(--font-body);
       font-size: 0.95rem;
@@ -726,59 +977,87 @@
     .pass-confirmation {
       padding: 1rem;
       border-radius: 14px;
-      background: rgba(75, 15, 31, 0.3);
-      border: 1px solid rgba(209, 185, 138, 0.35);
+      background: rgba(75, 15, 31, 0.34);
+      border: 1px solid rgba(209, 185, 138, 0.38);
       font-size: 0.88rem;
       line-height: 1.55;
       color: var(--ivory);
     }
 
-    /* 8. Breakpoint 900px */
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .tagline-pill {
+        font-size: 8.5px;
+        letter-spacing: .16em;
+        padding: 0.55rem 1.15rem;
+      }
+    }
+
     @media (max-width: 900px) {
-      .nav-pill,
-      .mode-toggle {
-        display: none;
+      .site-header {
+        flex-wrap: wrap;
+        padding: 1.2rem 4%;
+      }
+
+      .tagline-pill {
+        position: static;
+        transform: none;
+        order: 3;
+        width: 100%;
+        font-size: 8.5px;
+        letter-spacing: .16em;
+        padding: 0.52rem 0.9rem;
+        white-space: normal;
+        text-align: center;
       }
 
       .hero-content {
         flex-direction: column;
         min-height: 100vh;
-        padding: 6.5rem 5% 3rem;
-        gap: 2.5rem;
+        padding: 9rem 5% 3rem;
+        gap: 2.25rem;
       }
 
-      .hero-left {
-        max-width: 100%;
-        padding: 1rem 0 0;
-        gap: 1.5rem;
-      }
-
-      .hero-title {
-        font-size: clamp(3rem, 12vw, 5rem);
-      }
-
+      .hero-left,
       .hero-right {
+        max-width: 100%;
         width: 100%;
-        align-items: center;
-        text-align: center;
-        padding: 0.5rem 0 1.5rem;
-        gap: 2rem;
+        padding: 0.5rem 0;
       }
 
-      .carousel-shell {
-        align-items: center;
-        margin-top: 1.5rem;
+      .hero-right,
+      .right-editorial-block {
+        align-items: flex-start;
+        text-align: left;
       }
 
       .side-title {
-        align-self: center;
-        text-align: center;
-        font-size: clamp(2.55rem, 10.2vw, 4.25rem);
+        text-align: left;
+        font-size: clamp(2.4rem, 10vw, 4rem);
       }
 
-      /* Show only the 4 largest orbs (o3: 250, o1: 220, o6: 180, o4: 140) */
+      .hero-title {
+        font-size: clamp(2.85rem, 11.5vw, 4.8rem);
+      }
+
       .o2, .o5, .o7, .o8, .o9 {
         display: none;
+      }
+
+      .bento-6col,
+      .blush-split,
+      .thesis-grid,
+      .ledger-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-span-3,
+      .bento-span-2 {
+        grid-column: span 1;
+      }
+
+      .bento-offset {
+        margin-top: 0;
       }
     }
 
@@ -795,21 +1074,45 @@
   </style>
 </head>
 <body>
+  <!-- ======================================================================
+       PAGE 1: PURE FULL-VIEWPORT HERO ENTRANCE (#home)
+       ====================================================================== -->
   <section class="hero" id="hero-section" aria-label="TOVENZA Sovereign Ecosystem Hero">
-    <!-- Hero Background Video & Tint Overlays -->
+    <!-- Layer 1: Skylight Fish Swarm Video + Poster + Volumetric Fallback -->
     <div class="hero-media">
-      <video id="hero-video" muted loop playsinline autoplay preload="auto" poster="hero-poster.jpg"></video>
+      <img
+        id="hero-poster-fallback"
+        src="skylight-fish-swarm.webp"
+        alt=""
+        aria-hidden="true"
+      >
+      <video
+        id="hero-video"
+        muted
+        loop
+        playsinline
+        autoplay
+        preload="auto"
+        poster="skylight-fish-swarm.webp"
+      ></video>
     </div>
+
+    <!-- Layer 2: Edge Readability Tint & Horizon Palette Wash -->
     <div class="video-tint" aria-hidden="true"></div>
     <div class="tint-color" id="tint-color" aria-hidden="true"></div>
     <div class="hero-wash" aria-hidden="true"></div>
 
-    <!-- 1. Gold Dust Container -->
+    <!-- Layer 3: Gold Dust & Background Orbs -->
     <div id="dust-container" aria-hidden="true"></div>
+    <div class="orbs-bg" aria-hidden="true">
+      <div class="orb o7" data-orb="6"></div>
+      <div class="orb o8" data-orb="7"></div>
+      <div class="orb o9" data-orb="8"></div>
+    </div>
 
-    <!-- 2. Fixed Header -->
+    <!-- Fixed Institutional Header -->
     <header class="site-header">
-      <button type="button" class="brand-lockup" id="brand-top-btn" aria-label="Scroll to top">
+      <button type="button" class="brand-lockup" id="brand-top-btn" aria-label="Return to top of TOVENZA">
         <svg width="26" height="32" viewBox="0 0 96 120" fill="none" aria-hidden="true">
           <rect x="12" y="10" width="72" height="100" stroke="#B99D6B" stroke-width="1.4"/>
           <line x1="48" y1="24" x2="48" y2="96" stroke="#B99D6B" stroke-width="1.6"/>
@@ -822,53 +1125,56 @@
         </span>
       </button>
 
-      <nav class="nav-pill" aria-label="Five Horizons Navigation">
-        <a href="#career" class="nav-link active" data-horizon="career">Career</a>
-        <a href="#astrology" class="nav-link" data-horizon="astrology">Astrology</a>
-        <a href="#fashion" class="nav-link" data-horizon="fashion">Fashion</a>
-        <a href="#recruitment" class="nav-link" data-horizon="recruitment">Recruitment</a>
-        <a href="#realestate" class="nav-link" data-horizon="realestate">Real Estate</a>
-      </nav>
+      <!-- Top Centre Institutional Tagline Pill -->
+      <div class="tagline-pill" role="note" aria-label="TOVENZA Institutional Signature">
+        BEYOND BUSINESS. BUILT TO ENDURE.
+      </div>
 
+      <!-- Top Right LOGIN Gateway -->
       <div class="header-actions">
-        <div class="mode-toggle" role="group" aria-label="Atmosphere Motion Mode">
-          <button type="button" class="mode-btn" id="btn-still" aria-pressed="false">Still</button>
-          <button type="button" class="mode-btn" id="btn-cinematic" aria-pressed="true">Cinematic</button>
-        </div>
-        <button type="button" class="pass-pill-btn" id="header-pass-btn">7-Day Pass</button>
+        <button type="button" class="login-pill-btn" id="header-login-btn">LOGIN</button>
       </div>
     </header>
 
-    <!-- 3. Main Hero Content -->
-    <main class="hero-content">
-      <!-- Background Orbs (o7 to o9) -->
-      <div class="orbs-bg" aria-hidden="true">
-        <div class="orb o7" data-orb="6"></div>
-        <div class="orb o8" data-orb="7"></div>
-        <div class="orb o9" data-orb="8"></div>
-      </div>
+    <!-- Foreground Orbs (off central beam) -->
+    <div class="orbs-fg" aria-hidden="true">
+      <div class="orb o1" data-orb="0"></div>
+      <div class="orb o2" data-orb="1"></div>
+      <div class="orb o3" data-orb="2"></div>
+      <div class="orb o4" data-orb="3"></div>
+      <div class="orb o5" data-orb="4"></div>
+      <div class="orb o6" data-orb="5"></div>
+    </div>
 
-      <!-- Left Column -->
+    <!-- Main Hero Composition -->
+    <main class="hero-content">
+      <!-- Left Editorial Column -->
       <div class="hero-left" id="hero-left">
-        <p class="mono-label hero-eyebrow">INSTITUTIONAL ARCHITECTURE &bull; <span id="idx">01</span> / 05</p>
+        <p class="mono-label hero-eyebrow">INSTITUTIONAL ARCHITECTURE &bull; 01 / 05</p>
 
         <h1 class="hero-title">
           Beyond Business.
-          <span class="h1-second" id="h1-second">Built to Endure.</span>
+          <span class="h1-second">Built to Endure.</span>
         </h1>
 
-        <p class="hero-copy" id="hero-copy">
+        <p class="hero-copy">
           One sovereign ecosystem for the decisions that shape a life. Built on consent, transparent math and quiet craft.
         </p>
 
-        <button type="button" class="hero-cta-btn" id="hero-cta-btn">
-          <span class="mono-label">GET 7-DAY FREE PASS</span>
-          <span class="cta-plus-circle" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M7 1.5V12.5M1.5 7H12.5" stroke="#1a1110" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-        </button>
+        <div class="hero-cta-row">
+          <button type="button" class="hero-cta-btn" id="hero-cta-btn">
+            <span class="mono-label">GET 7-DAY FREE PASS</span>
+            <span class="cta-plus-circle" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1.5V12.5M1.5 7H12.5" stroke="#1a1110" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </button>
+
+          <button type="button" class="explore-horizons-btn" id="explore-horizons-btn">
+            <span class="mono-label">EXPLORE 5 HORIZONS &rarr;</span>
+          </button>
+        </div>
 
         <div class="founding-badge">
           <div class="founding-square" aria-hidden="true">
@@ -883,35 +1189,219 @@
         </div>
       </div>
 
-      <!-- Foreground Orbs (o1 to o6) -->
-      <div class="orbs-fg" aria-hidden="true">
-        <div class="orb o1" data-orb="0"></div>
-        <div class="orb o2" data-orb="1"></div>
-        <div class="orb o3" data-orb="2"></div>
-        <div class="orb o4" data-orb="3"></div>
-        <div class="orb o5" data-orb="4"></div>
-        <div class="orb o6" data-orb="5"></div>
-      </div>
-
-      <!-- Right Column -->
+      <!-- Right Balanced Editorial Statement (Central 25% Skylight Corridor Kept Open) -->
       <div class="hero-right" id="hero-right">
-        <div class="carousel-shell">
-          <div class="carousel-track" id="carousel-track"></div>
-          <div class="carousel-arrows">
-            <button type="button" class="arrow-btn" id="prev-horizon" aria-label="Previous Horizon">&lsaquo;</button>
-            <button type="button" class="arrow-btn" id="next-horizon" aria-label="Next Horizon">&rsaquo;</button>
-          </div>
+        <div class="right-editorial-block">
+          <span class="mono-label right-kicker">UNIFIED ARCHITECTURE</span>
+          <h2 class="side-title">
+            <span class="outline-line">Five Horizons.</span>
+            One Standard.
+          </h2>
+          <p class="right-subnote">
+            Career, Astrology, Fashion &amp; Jewellery, Recruitment, and Real Estate—engineered under a single quiet standard.
+          </p>
         </div>
-
-        <h2 class="side-title">
-          <span class="outline-line">Five Horizons.</span>
-          One Standard.
-        </h2>
       </div>
     </main>
   </section>
 
-  <!-- Quiet-Luxury 7-Day Founding Pass Dialog -->
+  <!-- ======================================================================
+       PAGE 2: FIVE HORIZONS & SECTION 7 SCROLL SCENES (#horizons)
+       ====================================================================== -->
+  <div class="horizons-page" id="horizons-page" hidden>
+    <div class="horizons-topbar">
+      <button type="button" class="return-entrance-btn" id="return-entrance-btn">
+        <span class="mono-label">&larr; Return to Entrance</span>
+      </button>
+
+      <nav class="horizons-pill-strip" aria-label="Five Horizons Selector">
+        <button type="button" class="h-strip-pill active" data-target="scene-horizons">Career</button>
+        <button type="button" class="h-strip-pill" data-target="scene-horizons">Astrology</button>
+        <button type="button" class="h-strip-pill" data-target="scene-horizons">Fashion</button>
+        <button type="button" class="h-strip-pill" data-target="scene-horizons">Recruitment</button>
+        <button type="button" class="h-strip-pill" data-target="scene-horizons">Real Estate</button>
+      </nav>
+
+      <button type="button" class="login-pill-btn" id="page2-pass-btn">7-DAY PASS</button>
+    </div>
+
+    <!-- Scene 2 on Porcelain #FFFCFA -->
+    <section class="scene-porcelain" id="scene-horizons" aria-labelledby="horizons-heading">
+      <div class="scene-inner">
+        <div class="scene-header">
+          <span class="mono-label" style="color: var(--wine);">THE ECOSYSTEM ARCHITECTURE</span>
+          <h2 class="scene-title-dark" id="horizons-heading">Five Horizons. One Standard.</h2>
+        </div>
+
+        <div class="bento-6col">
+          <article class="bento-card bento-span-3">
+            <span class="bento-numeral" aria-hidden="true">01</span>
+            <div>
+              <span class="tag-pilot">Active Pilot</span>
+              <h3 style="font-family: var(--font-display); font-size: 2rem; margin: 0.9rem 0 0.5rem;">TOVENZA Career</h3>
+              <p style="font-size: 0.95rem; line-height: 1.65; color: #3f383a;">
+                Offers decoded. Salaries made legible. Your next move, mapped with clear take-home arithmetic and zero recruiter spam.
+              </p>
+            </div>
+            <span class="mono-label" style="color: var(--wine);">PILLAR 01 &bull; EXECUTE FIRST</span>
+          </article>
+
+          <article class="bento-card bento-span-3 bento-offset">
+            <span class="bento-numeral" aria-hidden="true">02</span>
+            <div>
+              <span class="tag-pilot">Active Pilot</span>
+              <h3 style="font-family: var(--font-display); font-size: 2rem; margin: 0.9rem 0 0.5rem;">TOVENZA Astrology</h3>
+              <p style="font-size: 0.95rem; line-height: 1.65; color: #3f383a;">
+                Considered, consent-first guidance anchored in Sidereal Lahiri conventions. Never a pressure sale or fear tactic.
+              </p>
+            </div>
+            <span class="mono-label" style="color: var(--wine);">PILLAR 02 &bull; EXECUTE FIRST</span>
+          </article>
+
+          <article class="bento-card bento-span-2">
+            <span class="bento-numeral" aria-hidden="true">03</span>
+            <div>
+              <span class="tag-pilot">Active Pilot</span>
+              <h3 style="font-family: var(--font-display); font-size: 1.85rem; margin: 0.9rem 0 0.5rem;">Fashion &amp; Jewellery</h3>
+              <p style="font-size: 0.92rem; line-height: 1.65; color: #3f383a;">
+                Heirloom thinking applied to what you wear—featuring our Founding Jewellery Atelier at 0% listing fee.
+              </p>
+            </div>
+            <span class="mono-label" style="color: var(--wine);">PILLAR 03 &bull; EXECUTE FIRST</span>
+          </article>
+
+          <article class="bento-card bento-span-2 bento-offset">
+            <span class="bento-numeral" aria-hidden="true">04</span>
+            <div>
+              <span class="tag-early">Early Access</span>
+              <h3 style="font-family: var(--font-display); font-size: 1.85rem; margin: 0.9rem 0 0.5rem;">Recruitment</h3>
+              <p style="font-size: 0.92rem; line-height: 1.65; color: #3f383a;">
+                Hiring with dignity on both sides of the table through calibrated role scorecards and mutual opt-in.
+              </p>
+            </div>
+            <span class="mono-label" style="color: var(--wine);">PILLAR 04 &bull; PARALLEL BUILD</span>
+          </article>
+
+          <article class="bento-card bento-span-2">
+            <span class="bento-numeral" aria-hidden="true">05</span>
+            <div>
+              <span class="tag-early">Early Access</span>
+              <h3 style="font-family: var(--font-display); font-size: 1.85rem; margin: 0.9rem 0 0.5rem;">Real Estate</h3>
+              <p style="font-size: 0.92rem; line-height: 1.65; color: #3f383a;">
+                Property decisions with the arithmetic shown—exposing true landed cost before a single token is signed.
+              </p>
+            </div>
+            <span class="mono-label" style="color: var(--wine);">PILLAR 05 &bull; PARALLEL BUILD</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3 on Blush #F7EFEF: Flowing SVG Silk Ribbon + Rolling LPA Calculator -->
+    <section class="scene-blush" aria-labelledby="lpa-heading">
+      <div class="blush-split">
+        <div class="silk-stage" aria-hidden="true">
+          <svg viewBox="0 0 520 340" width="100%" height="auto" fill="none">
+            <defs>
+              <linearGradient id="silkGrad1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#D1B98A" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#B99D6B" stop-opacity="0.18"/>
+              </linearGradient>
+              <linearGradient id="silkGrad2" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4B0F1F" stop-opacity="0.62"/>
+                <stop offset="100%" stop-color="#7A3F56" stop-opacity="0.14"/>
+              </linearGradient>
+              <linearGradient id="silkGrad3" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#E8C9D0" stop-opacity="0.85"/>
+                <stop offset="100%" stop-color="#B99D6B" stop-opacity="0.28"/>
+              </linearGradient>
+            </defs>
+            <path class="silk-path-1" d="M-20,240 C110,90 240,310 380,150 C445,75 495,120 540,80 L540,350 L-20,350 Z" fill="url(#silkGrad1)"/>
+            <path class="silk-path-2" d="M-20,190 C130,290 260,60 410,200 C465,250 505,190 540,170 L540,350 L-20,350 Z" fill="url(#silkGrad2)"/>
+            <path class="silk-path-3" d="M-20,275 C140,165 290,285 430,135 C475,90 510,130 540,115" stroke="url(#silkGrad3)" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+
+        <div>
+          <span class="mono-label" style="color: var(--wine);">CAREER CLARITY INSTRUMENT</span>
+          <h2 id="lpa-heading" style="font-family: var(--font-display); font-weight: 500; font-size: clamp(2.1rem, 3.8vw, 3.3rem); line-height: 1.08; margin-top: 0.65rem;">
+            What does &#8377;<span id="lpa-label-val">18</span> LPA actually pay you?
+          </h2>
+          <div class="lpa-readout" id="inhand-display">&#8377;1,14,200</div>
+          <label for="lpa-range" class="mono-label" style="color: var(--wine); display: block;">
+            ADJUST ANNUAL PACKAGE (&#8377;6 LPA TO &#8377;60 LPA)
+          </label>
+          <input id="lpa-range" class="lpa-slider" type="range" min="6" max="60" step="0.5" value="18">
+          <p style="font-size: 0.88rem; color: #594f52; margin-top: 0.5rem;">
+            Illustrative estimate of monthly take-home after typical deductions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 4 on Obsidian: Editorial Thesis Quote + 3:4 Geometric Etching -->
+    <section class="scene-thesis" aria-label="TOVENZA Editorial Thesis">
+      <div class="thesis-grid">
+        <div>
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote class="thesis-quote">
+            Clarity is the rarest luxury in a noisy world. Built first for Career, Astrology and Fashion, with Recruitment and Real Estate engineered alongside.
+          </blockquote>
+        </div>
+
+        <div class="etching-frame" aria-hidden="true">
+          <svg viewBox="0 0 240 320" width="100%" height="100%" fill="none">
+            <rect x="16" y="16" width="208" height="288" stroke="#B99D6B" stroke-width="1"/>
+            <rect x="34" y="34" width="172" height="252" stroke="rgba(209,185,138,0.42)" stroke-width="0.8"/>
+            <line x1="120" y1="16" x2="120" y2="304" stroke="rgba(209,185,138,0.45)" stroke-width="0.9"/>
+            <line x1="16" y1="160" x2="224" y2="160" stroke="rgba(209,185,138,0.45)" stroke-width="0.9"/>
+            <circle cx="120" cy="160" r="64" stroke="#D1B98A" stroke-width="1.1"/>
+            <circle cx="120" cy="160" r="28" stroke="rgba(232,201,208,0.55)" stroke-width="0.9"/>
+            <polygon points="120,76 184,160 120,244 56,160" stroke="rgba(185,157,107,0.65)" stroke-width="0.9" fill="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ledger-strip">
+        <div class="ledger-item">
+          <span class="ledger-pill">01 Career</span>
+          <p style="font-size: 0.85rem; color: var(--muted);">Offers decoded and compensation made transparent.</p>
+        </div>
+        <div class="ledger-item">
+          <span class="ledger-pill">02 Astrology</span>
+          <p style="font-size: 0.85rem; color: var(--muted);">Consent-first Sidereal reflection without fear.</p>
+        </div>
+        <div class="ledger-item">
+          <span class="ledger-pill">03 Fashion</span>
+          <p style="font-size: 0.85rem; color: var(--muted);">Founding Jewellery Atelier &amp; private Bidroom.</p>
+        </div>
+        <div class="ledger-item">
+          <span class="ledger-pill">04 Recruitment</span>
+          <p style="font-size: 0.85rem; color: var(--muted);">Dignified hiring calibration on both sides.</p>
+        </div>
+        <div class="ledger-item">
+          <span class="ledger-pill">05 Real Estate</span>
+          <p style="font-size: 0.85rem; color: var(--muted);">Landed-cost arithmetic shown before commitment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5 Closing Sanctuary -->
+    <section class="scene-closing" aria-label="TOVENZA Closing">
+      <span class="mono-label" style="color: var(--champagne-light);">SOVEREIGN ECOSYSTEM</span>
+      <h2 class="closing-title">Built to <em>Endure.</em></h2>
+      <button type="button" class="login-pill-btn" id="closing-pass-btn" style="padding: 1rem 2rem;">
+        ACTIVATE 7-DAY FOUNDING PASS
+      </button>
+      <footer class="closing-footer">
+        &copy; TOVENZA &middot; Sovereign Ecosystem &middot; Pre-registration open to founding members
+      </footer>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       PRE-REGISTRATION 7-DAY FOUNDING PASS DIALOG
+       ====================================================================== -->
   <div class="pass-modal-backdrop" id="pass-modal" role="dialog" aria-modal="true" aria-labelledby="pass-modal-heading">
     <div class="pass-modal-card">
       <div class="pass-modal-head">
@@ -929,204 +1419,157 @@
       <form id="pass-form" style="display: flex; flex-direction: column; gap: 0.85rem;">
         <input type="text" id="pass-name" class="pass-input" placeholder="Full Name" required aria-label="Full Name">
         <input type="email" id="pass-email" class="pass-input" placeholder="Email Address" required aria-label="Email Address">
-        <button type="submit" id="pass-submit-btn" class="pass-pill-btn" style="width: 100%; padding: 0.95rem;">Request Founding Pass</button>
+        <button type="submit" id="pass-submit-btn" class="login-pill-btn" style="width: 100%; padding: 0.95rem;">Request Founding Pass</button>
       </form>
       <div class="pass-confirmation" id="pass-confirmation" role="status" aria-live="polite" style="display: none;"></div>
     </div>
   </div>
 
+  <!-- ======================================================================
+       HONEST INSTITUTIONAL GATEWAY LOGIN DIALOG
+       ====================================================================== -->
+  <div class="pass-modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-heading">
+    <div class="pass-modal-card">
+      <div class="pass-modal-head">
+        <span class="mono-label" style="color: var(--champagne-light);">INSTITUTIONAL GATEWAY</span>
+        <button type="button" class="pass-close-btn" id="close-login-modal" aria-label="Close Member Access Dialog">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <h3 class="pass-modal-title" id="login-modal-heading">Member Access</h3>
+      <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.65;">
+        TOVENZA member authentication is currently in pre-registration staging. Public account sign-in will open once founding invitations are issued.
+      </p>
+      <button type="button" class="login-pill-btn" id="login-to-pass-btn" style="width: 100%; padding: 0.95rem;">
+        Request Seven-Day Founding Pass
+      </button>
+    </div>
+  </div>
+
   <script>
     (() => {
-      /* ======================================================================
-         CONFIGURATION & HORIZONS DATA
-         ====================================================================== */
       const FORM_ENDPOINT = 'REPLACE_WITH_MY_ENDPOINT';
 
-      const HORIZONS = [
-        {
-          key: 'career',
-          idx: '01',
-          name: 'Career',
-          tag: 'Active Pilot',
-          copy: 'Offers decoded. Salaries made legible. Your next move, mapped.',
-          bgInner: '#141011',
-          bgMid: '#0e0c0d',
-          bgOuter: '#080909',
-          orbCore: 'rgba(209,185,138,.9)',
-          orbMid: 'rgba(185,157,107,.35)',
-          orbGlow: 'rgba(185,157,107,.25)',
-          icon: '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">' +
-                '<circle cx="28" cy="28" r="21" stroke="#D1B98A" stroke-width="1.2"/>' +
-                '<polygon points="28,12 32,28 28,44 24,28" stroke="#D1B98A" stroke-width="1.2" fill="none"/>' +
-                '<circle cx="28" cy="28" r="2.5" fill="#D1B98A"/>' +
-                '</svg>'
-        },
-        {
-          key: 'astrology',
-          idx: '02',
-          name: 'Astrology',
-          tag: 'Active Pilot',
-          copy: 'Considered, consent-first guidance. Never a pressure sale.',
-          bgInner: '#231640',
-          bgMid: '#120a22',
-          bgOuter: '#06040d',
-          orbCore: 'rgba(216,196,255,.9)',
-          orbMid: 'rgba(148,118,225,.35)',
-          orbGlow: 'rgba(148,118,225,.25)',
-          icon: '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">' +
-                '<circle cx="28" cy="28" r="20" stroke="#D1B98A" stroke-width="1.2"/>' +
-                '<circle cx="28" cy="28" r="11" stroke="#D1B98A" stroke-width="0.9" stroke-dasharray="2 3"/>' +
-                '<path d="M28 8V14M28 42V48M8 28H14M42 28H48" stroke="#D1B98A" stroke-width="1.2"/>' +
-                '<circle cx="28" cy="28" r="2.5" fill="#D1B98A"/>' +
-                '</svg>'
-        },
-        {
-          key: 'fashion',
-          idx: '03',
-          name: 'Fashion',
-          tag: 'Active Pilot',
-          copy: 'Heirloom thinking applied to what you wear.',
-          bgInner: '#4a2233',
-          bgMid: '#2a1219',
-          bgOuter: '#0c0609',
-          orbCore: 'rgba(232,201,208,.9)',
-          orbMid: 'rgba(183,135,147,.35)',
-          orbGlow: 'rgba(183,135,147,.25)',
-          icon: '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">' +
-                '<polygon points="28,10 44,28 28,46 12,28" stroke="#D1B98A" stroke-width="1.2" fill="none"/>' +
-                '<polygon points="28,17 37,28 28,39 19,28" stroke="#D1B98A" stroke-width="0.9" fill="none"/>' +
-                '<line x1="12" y1="28" x2="44" y2="28" stroke="#D1B98A" stroke-width="0.9"/>' +
-                '</svg>'
-        },
-        {
-          key: 'recruitment',
-          idx: '04',
-          name: 'Recruitment',
-          tag: 'Early Access',
-          copy: 'Hiring with dignity on both sides of the table.',
-          bgInner: '#0b3a40',
-          bgMid: '#07181b',
-          bgOuter: '#030a0b',
-          orbCore: 'rgba(166,228,232,.9)',
-          orbMid: 'rgba(72,168,178,.35)',
-          orbGlow: 'rgba(72,168,178,.25)',
-          icon: '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">' +
-                '<circle cx="28" cy="14" r="4" stroke="#D1B98A" stroke-width="1.2"/>' +
-                '<circle cx="15" cy="39" r="4" stroke="#D1B98A" stroke-width="1.2"/>' +
-                '<circle cx="41" cy="39" r="4" stroke="#D1B98A" stroke-width="1.2"/>' +
-                '<line x1="26" y1="17.5" x2="17" y2="35.5" stroke="#D1B98A" stroke-width="1.1"/>' +
-                '<line x1="30" y1="17.5" x2="39" y2="35.5" stroke="#D1B98A" stroke-width="1.1"/>' +
-                '<line x1="19" y1="39" x2="37" y2="39" stroke="#D1B98A" stroke-width="1.1"/>' +
-                '</svg>'
-        },
-        {
-          key: 'realestate',
-          idx: '05',
-          name: 'Real Estate',
-          tag: 'Early Access',
-          copy: 'Property decisions with the arithmetic shown.',
-          bgInner: '#4a3a1a',
-          bgMid: '#1c150a',
-          bgOuter: '#0a0803',
-          orbCore: 'rgba(232,206,148,.9)',
-          orbMid: 'rgba(185,157,107,.38)',
-          orbGlow: 'rgba(185,157,107,.28)',
-          icon: '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">' +
-                '<rect x="15" y="13" width="26" height="32" stroke="#D1B98A" stroke-width="1.2"/>' +
-                '<line x1="28" y1="13" x2="28" y2="45" stroke="#D1B98A" stroke-width="1.1"/>' +
-                '<line x1="15" y1="24" x2="41" y2="24" stroke="#D1B98A" stroke-width="1.1"/>' +
-                '<line x1="15" y1="35" x2="41" y2="35" stroke="#D1B98A" stroke-width="1.1"/>' +
-                '</svg>'
-        }
-      ];
-
-      /* ======================================================================
-         DOM REFERENCES & STATE
-         ====================================================================== */
       const heroSection = document.getElementById('hero-section');
+      const horizonsPage = document.getElementById('horizons-page');
       const heroVideo = document.getElementById('hero-video');
-      const tintColorEl = document.getElementById('tint-color');
+      const heroPoster = document.getElementById('hero-poster-fallback');
       const dustContainer = document.getElementById('dust-container');
       const heroLeft = document.getElementById('hero-left');
       const heroRight = document.getElementById('hero-right');
-      const idxEl = document.getElementById('idx');
-      const heroCopyEl = document.getElementById('hero-copy');
-      const carouselTrack = document.getElementById('carousel-track');
-      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
       const orbsFG = document.querySelector('.orbs-fg');
       const orbsBG = document.querySelector('.orbs-bg');
       const orbElements = Array.from(document.querySelectorAll('.orb'));
 
-      const btnStill = document.getElementById('btn-still');
-      const btnCinematic = document.getElementById('btn-cinematic');
-      const prevBtn = document.getElementById('prev-horizon');
-      const nextBtn = document.getElementById('next-horizon');
       const brandTopBtn = document.getElementById('brand-top-btn');
+      const exploreHorizonsBtn = document.getElementById('explore-horizons-btn');
+      const returnEntranceBtn = document.getElementById('return-entrance-btn');
 
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 
-      let activeIndex = 0;
-      let isSwitching = false;
-      let motionMode = reducedMotionQuery.matches ? 'still' : 'cinematic';
+      let activeView = 'home';
       let isTabVisible = !document.hidden;
       let isHeroInView = true;
       let rafId = null;
       let dustIntervalId = null;
 
       /* ======================================================================
-         HERO BACKGROUND VIDEO HANDLER (LOCAL FOOTAGE + SEAMLESS LOOP)
+         SKYLIGHT FISH SWARM VIDEO & POSTER CASCADE (NO 404 LOCK)
          ====================================================================== */
-      let videoFadingOut = false;
+      const VIDEO_CANDIDATES = [
+        'skylight-fish-swarm.mp4',
+        'skylight-fish-swarm/skylight-fish-swarm.mp4'
+      ];
+      const POSTER_CANDIDATES = [
+        'skylight-fish-swarm.webp',
+        'skylight-fish-swarm/skylight-fish-swarm.webp'
+      ];
 
-      function initVideo() {
-        if (!heroVideo) return;
-        const sourceFile = window.innerWidth < 768 ? 'hero-mobile.mp4' : 'hero.mp4';
-        heroVideo.src = sourceFile;
-        heroVideo.load();
+      let videoCandidateIdx = 0;
+      let posterCandidateIdx = 0;
 
-        heroVideo.addEventListener('loadeddata', () => {
-          heroVideo.classList.add('is-ready');
-          syncPlaybackState();
-        }, { once: true });
-
-        heroVideo.addEventListener('timeupdate', () => {
-          if (!heroVideo.duration || motionMode === 'still' || reducedMotionQuery.matches) return;
-          if (heroVideo.currentTime > heroVideo.duration - 0.7 && !videoFadingOut) {
-            videoFadingOut = true;
-            heroVideo.style.transition = 'opacity 0.6s ease';
-            heroVideo.style.opacity = '0';
-          } else if (heroVideo.currentTime < 0.2 && videoFadingOut) {
-            videoFadingOut = false;
-            heroVideo.style.transition = 'opacity 0.6s ease';
-            heroVideo.style.opacity = '1';
+      if (heroPoster) {
+        heroPoster.addEventListener('error', () => {
+          posterCandidateIdx++;
+          if (posterCandidateIdx < POSTER_CANDIDATES.length) {
+            heroPoster.src = POSTER_CANDIDATES[posterCandidateIdx];
+          } else {
+            /* Hide broken img icon cleanly so CSS skylight rays shine through */
+            heroPoster.style.display = 'none';
           }
-        });
-
-        heroVideo.addEventListener('ended', () => {
-          videoFadingOut = false;
-          heroVideo.style.transition = 'opacity 0.6s ease';
-          heroVideo.style.opacity = '1';
         });
       }
 
+      function tryLoadNextVideo() {
+        if (!heroVideo || videoCandidateIdx >= VIDEO_CANDIDATES.length) {
+          console.info('TOVENZA: Local video not mounted in current host; displaying poster/skylight atmosphere.');
+          return;
+        }
+        heroVideo.src = VIDEO_CANDIDATES[videoCandidateIdx];
+        heroVideo.load();
+      }
+
+      if (heroVideo) {
+        heroVideo.addEventListener('loadeddata', () => {
+          heroVideo.classList.add('is-ready');
+          syncPlaybackState();
+        });
+
+        heroVideo.addEventListener('error', () => {
+          videoCandidateIdx++;
+          tryLoadNextVideo();
+        });
+
+        tryLoadNextVideo();
+      }
+
       /* ======================================================================
-         FLOATING ORBS INITIALIZATION & 250ms BATCHED RECT CACHE
+         TWO-PAGE VIEW SWITCHER (PAGE 1 HERO <-> PAGE 2 HORIZONS & SECTION 7)
+         ====================================================================== */
+      function setActivePage(viewName) {
+        activeView = viewName === 'horizons' ? 'horizons' : 'home';
+        if (heroSection) heroSection.hidden = activeView !== 'home';
+        if (horizonsPage) horizonsPage.hidden = activeView !== 'horizons';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        syncPlaybackState();
+      }
+
+      if (exploreHorizonsBtn) {
+        exploreHorizonsBtn.addEventListener('click', () => setActivePage('horizons'));
+      }
+      if (returnEntranceBtn) {
+        returnEntranceBtn.addEventListener('click', () => setActivePage('home'));
+      }
+      if (brandTopBtn) {
+        brandTopBtn.addEventListener('click', () => setActivePage('home'));
+      }
+
+      document.querySelectorAll('.h-strip-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('.h-strip-pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          const targetSection = document.getElementById(pill.dataset.target);
+          if (targetSection) targetSection.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      /* ======================================================================
+         FLOATING ORBS & 250ms BATCHED RECT CACHE
          ====================================================================== */
       const ORB_PERIODS = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10];
       const orbStates = orbElements.map((el, index) => ({
         el,
         rx: 0,
         ry: 0,
-        baseX: 0,
-        baseY: 0,
         angle: (index * 47) % 360,
         period: ORB_PERIODS[index % ORB_PERIODS.length]
       }));
 
       const mouse = { x: 0, y: 0, px: -9999, py: -9999 };
       const currentMouse = { x: 0, y: 0 };
-
       let cachedOrbRects = [];
       let lastRectCacheTime = 0;
 
@@ -1147,9 +1590,7 @@
         lastRectCacheTime = now;
       }
 
-      window.addEventListener('resize', () => {
-        cachedOrbRects = [];
-      }, { passive: true });
+      window.addEventListener('resize', () => { cachedOrbRects = []; }, { passive: true });
 
       window.addEventListener('mousemove', (e) => {
         mouse.x = (e.clientX / window.innerWidth) - 0.5;
@@ -1158,11 +1599,8 @@
         mouse.py = e.clientY;
       }, { passive: true });
 
-      /* ======================================================================
-         GOLD DUST SPAWNER (400ms CADENCE)
-         ====================================================================== */
       function spawnDust() {
-        if (!dustContainer || motionMode === 'still' || reducedMotionQuery.matches || !isTabVisible || !isHeroInView) {
+        if (!dustContainer || reducedMotionQuery.matches || !isTabVisible || !isHeroInView || activeView !== 'home') {
           return;
         }
         const dot = document.createElement('div');
@@ -1184,23 +1622,8 @@
         }, parseFloat(duration) * 1000 + 80);
       }
 
-      function startDustSpawner() {
-        if (dustIntervalId !== null) return;
-        dustIntervalId = setInterval(spawnDust, 400);
-      }
-
-      function stopDustSpawner() {
-        if (dustIntervalId !== null) {
-          clearInterval(dustIntervalId);
-          dustIntervalId = null;
-        }
-      }
-
-      /* ======================================================================
-         SINGLE REQUESTANIMATIONFRAME MOTION & POINTER REPULSION LOOP
-         ====================================================================== */
       function shouldRunLoop() {
-        return motionMode === 'cinematic' && !reducedMotionQuery.matches && isTabVisible && isHeroInView;
+        return activeView === 'home' && !reducedMotionQuery.matches && isTabVisible && isHeroInView;
       }
 
       function animateFrame() {
@@ -1211,14 +1634,12 @@
 
         const time = Date.now() * 0.001;
         const isMobileBreakpoint = window.innerWidth <= 900;
-        const allowRepulsion = !isSwitching && !isTouchDevice && !isMobileBreakpoint && mouse.px > -5000;
+        const allowRepulsion = !isTouchDevice && !isMobileBreakpoint && mouse.px > -5000;
 
-        /* PASS 1: Batched layout read (refreshed at most once every 250ms) */
         if (allowRepulsion) {
           refreshOrbRectCache(false);
         }
 
-        /* PASS 2: Pure computation & style transform writes (zero layout reads) */
         if (!isTouchDevice && !isMobileBreakpoint) {
           currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
           currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
@@ -1228,49 +1649,46 @@
         }
 
         if (orbsFG) {
-          orbsFG.style.transform = 'translate3d(' + (currentMouse.x * 60).toFixed(2) + 'px, ' + (currentMouse.y * 60).toFixed(2) + 'px, 0)';
+          orbsFG.style.transform = 'translate3d(' + (currentMouse.x * 50).toFixed(2) + 'px, ' + (currentMouse.y * 50).toFixed(2) + 'px, 0)';
         }
         if (orbsBG) {
-          orbsBG.style.transform = 'translate3d(' + (currentMouse.x * -30).toFixed(2) + 'px, ' + (currentMouse.y * -30).toFixed(2) + 'px, 0)';
+          orbsBG.style.transform = 'translate3d(' + (currentMouse.x * -25).toFixed(2) + 'px, ' + (currentMouse.y * -25).toFixed(2) + 'px, 0)';
         }
-        if (heroVideo) {
+        if (heroVideo && heroVideo.classList.contains('is-ready')) {
           heroVideo.style.transform = 'translate3d(' + (currentMouse.x * -12).toFixed(2) + 'px, ' + (currentMouse.y * -8).toFixed(2) + 'px, 0) scale(1.04)';
         }
 
-        if (!isSwitching) {
-          for (let i = 0; i < orbStates.length; i++) {
-            if (isMobileBreakpoint && ![0, 2, 3, 5].includes(i)) continue;
-            const state = orbStates[i];
+        for (let i = 0; i < orbStates.length; i++) {
+          if (isMobileBreakpoint && ![0, 2, 3, 5].includes(i)) continue;
+          const state = orbStates[i];
 
-            let targetRx = 0;
-            let targetRy = 0;
-            let speedMult = 1;
+          let targetRx = 0;
+          let targetRy = 0;
+          let speedMult = 1;
 
-            if (allowRepulsion && cachedOrbRects[i]) {
-              const diffX = mouse.px - cachedOrbRects[i].cx;
-              const diffY = mouse.py - cachedOrbRects[i].cy;
-              const distance = Math.hypot(diffX, diffY);
+          if (allowRepulsion && cachedOrbRects[i]) {
+            const diffX = mouse.px - cachedOrbRects[i].cx;
+            const diffY = mouse.py - cachedOrbRects[i].cy;
+            const distance = Math.hypot(diffX, diffY);
 
-              if (distance < 400 && distance > 0.001) {
-                const force = (400 - distance) / 400;
-                targetRx = (diffX / distance) * force * -80;
-                targetRy = (diffY / distance) * force * -80;
-                speedMult = 1 + force * 5;
-              }
+            if (distance < 380 && distance > 0.001) {
+              const force = (380 - distance) / 380;
+              targetRx = (diffX / distance) * force * -72;
+              targetRy = (diffY / distance) * force * -72;
+              speedMult = 1 + force * 4;
             }
-
-            state.rx += (targetRx - state.rx) * 0.1;
-            state.ry += (targetRy - state.ry) * 0.1;
-            state.angle += 0.2 * speedMult;
-
-            const phase = (time + i * 0.7) * ((Math.PI * 2) / state.period);
-            const floatY = Math.sin(phase) * 15;
-            const driftX = (isTouchDevice || isMobileBreakpoint) ? Math.cos(phase * 0.6) * 10 : 0;
-            const totalX = state.rx + state.baseX + driftX;
-            const totalY = state.ry + state.baseY + floatY;
-
-            state.el.style.transform = 'translate3d(' + totalX.toFixed(2) + 'px, ' + totalY.toFixed(2) + 'px, 0) rotate(' + state.angle.toFixed(2) + 'deg)';
           }
+
+          state.rx += (targetRx - state.rx) * 0.1;
+          state.ry += (targetRy - state.ry) * 0.1;
+          state.angle += 0.2 * speedMult;
+
+          const phase = (time + i * 0.7) * ((Math.PI * 2) / state.period);
+          const floatY = Math.sin(phase) * 14;
+          const driftX = (isTouchDevice || isMobileBreakpoint) ? Math.cos(phase * 0.6) * 10 : 0;
+
+          state.el.style.transform =
+            'translate3d(' + (state.rx + driftX).toFixed(2) + 'px, ' + (state.ry + floatY).toFixed(2) + 'px, 0) rotate(' + state.angle.toFixed(2) + 'deg)';
         }
 
         rafId = requestAnimationFrame(animateFrame);
@@ -1278,29 +1696,22 @@
 
       function syncPlaybackState() {
         const active = shouldRunLoop();
-
-        btnStill.setAttribute('aria-pressed', String(!active));
-        btnCinematic.setAttribute('aria-pressed', String(active));
-
         if (active) {
           if (heroVideo && heroVideo.readyState >= 2) {
             heroVideo.play().catch(() => {});
           }
-          startDustSpawner();
+          if (dustIntervalId === null) {
+            dustIntervalId = setInterval(spawnDust, 400);
+          }
           if (rafId === null) {
             rafId = requestAnimationFrame(animateFrame);
           }
         } else {
-          if (heroVideo) {
-            heroVideo.pause();
-            if (motionMode === 'still' || reducedMotionQuery.matches) {
-              try {
-                heroVideo.currentTime = 0;
-              } catch {}
-              heroVideo.style.opacity = heroVideo.classList.contains('is-ready') ? '1' : '0';
-            }
+          if (heroVideo) heroVideo.pause();
+          if (dustIntervalId !== null) {
+            clearInterval(dustIntervalId);
+            dustIntervalId = null;
           }
-          stopDustSpawner();
           if (rafId !== null) {
             cancelAnimationFrame(rafId);
             rafId = null;
@@ -1308,340 +1719,93 @@
         }
       }
 
-      btnStill.addEventListener('click', () => {
-        motionMode = 'still';
-        syncPlaybackState();
-      });
-
-      btnCinematic.addEventListener('click', () => {
-        if (reducedMotionQuery.matches) return;
-        motionMode = 'cinematic';
-        syncPlaybackState();
-      });
-
-      reducedMotionQuery.addEventListener('change', (e) => {
-        if (e.matches) motionMode = 'still';
-        syncPlaybackState();
-      });
-
+      reducedMotionQuery.addEventListener('change', syncPlaybackState);
       document.addEventListener('visibilitychange', () => {
         isTabVisible = !document.hidden;
         syncPlaybackState();
       });
 
-      if ('IntersectionObserver' in window && heroSection) {
-        const observer = new IntersectionObserver((entries) => {
-          isHeroInView = entries[0].isIntersecting;
-          syncPlaybackState();
-        }, { threshold: 0.05 });
-        observer.observe(heroSection);
-      }
-
       /* ======================================================================
-         CAROUSEL RENDERING & SIGNATURE HORIZON SWITCH (SECTION 6)
+         PAGE 2 SCENE 3: ROLLING MONTHLY IN-HAND LPA SLIDER (INDIAN FORMAT)
          ====================================================================== */
-      function renderCarousel() {
-        if (!carouselTrack) return;
-        carouselTrack.innerHTML = '';
-        const visibleIndices = [activeIndex, (activeIndex + 1) % HORIZONS.length];
+      const lpaRange = document.getElementById('lpa-range');
+      const lpaLabelVal = document.getElementById('lpa-label-val');
+      const inhandDisplay = document.getElementById('inhand-display');
 
-        visibleIndices.forEach((hIdx, slot) => {
-          const item = HORIZONS[hIdx];
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'horizon-card' + (slot === 0 ? ' active' : '');
-          card.dataset.horizon = item.key;
-          card.setAttribute('aria-label', 'Select ' + item.name + ' Horizon (' + item.tag + ')');
-          card.innerHTML =
-            '<span class="horizon-card-icon">' + item.icon + '</span>' +
-            '<span class="horizon-card-name">' + item.name + '</span>' +
-            '<span class="horizon-card-tag">' + item.tag + '</span>';
-          card.addEventListener('click', () => {
-            if (hIdx === activeIndex) {
-              switchHorizon(hIdx, card);
-            } else {
-              switchHorizon(hIdx, card);
-            }
-          });
-          carouselTrack.appendChild(card);
-        });
+      let displayedInhand = 114200;
+      let targetInhand = 114200;
+      let counterRafId = null;
+
+      function formatIndianRupees(amount) {
+        return '\u20B9' + Math.round(amount).toLocaleString('en-IN');
       }
 
-      function spawnPulseRing(origin) {
-        const ring = document.createElement('div');
-        ring.className = 'horizon-pulse-ring';
-        ring.style.left = origin.cx + 'px';
-        ring.style.top = origin.cy + 'px';
-        ring.style.width = '24px';
-        ring.style.height = '24px';
-        ring.style.opacity = '0.8';
-        document.body.appendChild(ring);
-
-        if (window.gsap) {
-          gsap.to(ring, {
-            width: '120vmax',
-            height: '120vmax',
-            opacity: 0,
-            duration: 1.2,
-            ease: 'power2.out',
-            onComplete: () => {
-              if (ring.parentNode) ring.parentNode.removeChild(ring);
-            }
-          });
-        } else {
-          setTimeout(() => {
-            if (ring.parentNode) ring.parentNode.removeChild(ring);
-          }, 1200);
+      function stepInhandCounter() {
+        const diff = targetInhand - displayedInhand;
+        if (Math.abs(diff) < 1) {
+          displayedInhand = targetInhand;
+          if (inhandDisplay) inhandDisplay.textContent = formatIndianRupees(displayedInhand);
+          counterRafId = null;
+          return;
         }
+        displayedInhand += diff * 0.14;
+        if (inhandDisplay) inhandDisplay.textContent = formatIndianRupees(displayedInhand);
+        counterRafId = requestAnimationFrame(stepInhandCounter);
       }
 
-      function switchHorizon(targetIndex, clickedCardEl) {
-        if (isSwitching) return;
-        const normalizedIndex = ((targetIndex % HORIZONS.length) + HORIZONS.length) % HORIZONS.length;
-        const target = HORIZONS[normalizedIndex];
-        isSwitching = true;
-
-        /* Capture pulse ring origin BEFORE renderCarousel() detaches the card */
-        const sourceCard = clickedCardEl || carouselTrack.querySelector('.horizon-card.active');
-        let ringOrigin = { cx: window.innerWidth * 0.82, cy: window.innerHeight * 0.28 };
-        if (sourceCard) {
-          const rect = sourceCard.getBoundingClientRect();
-          ringOrigin = {
-            cx: rect.left + rect.width * 0.5,
-            cy: rect.top + rect.height * 0.5
-          };
-        }
-
-        /* 1. Animate body CSS variables over 1.5s */
-        if (window.gsap) {
-          gsap.to(document.body, {
-            '--bg-inner': target.bgInner,
-            '--bg-mid': target.bgMid,
-            '--bg-outer': target.bgOuter,
-            duration: 1.5,
-            ease: 'power2.inOut'
-          });
-        } else {
-          document.body.style.setProperty('--bg-inner', target.bgInner);
-          document.body.style.setProperty('--bg-mid', target.bgMid);
-          document.body.style.setProperty('--bg-outer', target.bgOuter);
-        }
-
-        /* 2. Tint color layer: Career stays neutral (0), other horizons tween to 0.5 */
-        if (tintColorEl) {
-          tintColorEl.style.background = target.bgInner;
-          const targetTintOpacity = target.key === 'career' ? 0 : 0.5;
-          if (window.gsap) {
-            gsap.to(tintColorEl, {
-              opacity: targetTintOpacity,
-              duration: 0.5,
-              ease: 'power2.out'
-            });
-          } else {
-            tintColorEl.style.opacity = String(targetTintOpacity);
-          }
-        }
-
-        /* 3. Cross-fade ONLY idxEl and heroCopyEl (keep h1SecondEl steady) */
-        const textTargets = [idxEl, heroCopyEl].filter(Boolean);
-        if (window.gsap) {
-          gsap.to(textTargets, {
-            opacity: 0,
-            duration: 0.4,
-            ease: 'power2.in',
-            onComplete: () => {
-              if (idxEl) idxEl.textContent = target.idx;
-              if (heroCopyEl) heroCopyEl.textContent = target.copy;
-              gsap.to(textTargets, {
-                opacity: 1,
-                duration: 0.6,
-                ease: 'power2.out'
-              });
-            }
-          });
-        } else {
-          if (idxEl) idxEl.textContent = target.idx;
-          if (heroCopyEl) heroCopyEl.textContent = target.copy;
-        }
-
-        /* 4. Orbs implode -> hold 0.3s -> explode to random +/-100px offsets */
-        const centerX = window.innerWidth * 0.5;
-        const centerY = window.innerHeight * 0.5;
-        let finishedOrbs = 0;
-
-        orbStates.forEach((state) => {
-          const rect = state.el.getBoundingClientRect();
-          const curCenterX = rect.left + rect.width * 0.5;
-          const curCenterY = rect.top + rect.height * 0.5;
-          const toCenterX = state.rx + state.baseX + (centerX - curCenterX);
-          const toCenterY = state.ry + state.baseY + (centerY - curCenterY);
-          const nextBaseX = (Math.random() - 0.5) * 200;
-          const nextBaseY = (Math.random() - 0.5) * 200;
-
-          if (window.gsap) {
-            const tl = gsap.timeline();
-            tl.to(state.el, {
-              x: toCenterX,
-              y: toCenterY,
-              scale: 0.1,
-              opacity: 0,
-              duration: 0.5,
-              ease: 'power2.in',
-              onComplete: () => {
-                state.el.style.background = 'radial-gradient(circle at 35% 30%, ' + target.orbCore + ', ' + target.orbMid + ' 45%, transparent 70%)';
-                state.el.style.boxShadow = '0 0 40px ' + target.orbGlow;
-              }
-            })
-            .to(state.el, { duration: 0.3 })
-            .to(state.el, {
-              x: nextBaseX,
-              y: nextBaseY,
-              scale: 1,
-              opacity: '',
-              duration: 0.9,
-              ease: 'back.out(1.5)',
-              onComplete: () => {
-                state.baseX = nextBaseX;
-                state.baseY = nextBaseY;
-                state.rx = 0;
-                state.ry = 0;
-                finishedOrbs++;
-                if (finishedOrbs === orbStates.length) {
-                  isSwitching = false;
-                  refreshOrbRectCache(true);
-                }
-              }
-            });
-          } else {
-            state.el.style.background = 'radial-gradient(circle at 35% 30%, ' + target.orbCore + ', ' + target.orbMid + ' 45%, transparent 70%)';
-            state.baseX = nextBaseX;
-            state.baseY = nextBaseY;
-            state.rx = 0;
-            state.ry = 0;
-            finishedOrbs++;
-            if (finishedOrbs === orbStates.length) {
-              isSwitching = false;
-              refreshOrbRectCache(true);
-            }
+      if (lpaRange) {
+        lpaRange.addEventListener('input', () => {
+          const lpa = parseFloat(lpaRange.value) || 18;
+          if (lpaLabelVal) lpaLabelVal.textContent = String(lpa);
+          targetInhand = (lpa * 100000 * 0.7613) / 12;
+          if (reducedMotionQuery.matches) {
+            displayedInhand = targetInhand;
+            if (inhandDisplay) inhandDisplay.textContent = formatIndianRupees(displayedInhand);
+          } else if (counterRafId === null) {
+            counterRafId = requestAnimationFrame(stepInhandCounter);
           }
         });
-
-        /* 5. Spawn expanding 1px champagne ring from pre-captured card center */
-        spawnPulseRing(ringOrigin);
-
-        /* 6. Update carousel, active nav link & index */
-        activeIndex = normalizedIndex;
-        renderCarousel();
-        navLinks.forEach((link) => {
-          link.classList.toggle('active', link.dataset.horizon === target.key);
-        });
-      }
-
-      navLinks.forEach((link) => {
-        link.addEventListener('click', (e) => {
-          e.preventDefault();
-          const foundIdx = HORIZONS.findIndex((h) => h.key === link.dataset.horizon);
-          if (foundIdx !== -1) switchHorizon(foundIdx, null);
-        });
-      });
-
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          switchHorizon(activeIndex - 1, null);
-        });
-      }
-
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          switchHorizon(activeIndex + 1, null);
-        });
       }
 
       /* ======================================================================
-         SCROLL-TO-TOP BRAND BUTTON
-         ====================================================================== */
-      if (brandTopBtn) {
-        brandTopBtn.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
-
-      /* ======================================================================
-         PRE-REGISTRATION MODAL (FETCH POST, TEXTCONTENT ESCAPING, FOCUS TRAP)
+         FOCUS-TRAPPED MODALS (7-DAY FOUNDING PASS & HONEST LOGIN GATEWAY)
          ====================================================================== */
       const passModal = document.getElementById('pass-modal');
-      const headerPassBtn = document.getElementById('header-pass-btn');
+      const loginModal = document.getElementById('login-modal');
       const heroCtaBtn = document.getElementById('hero-cta-btn');
+      const page2PassBtn = document.getElementById('page2-pass-btn');
+      const closingPassBtn = document.getElementById('closing-pass-btn');
       const closePassModalBtn = document.getElementById('close-pass-modal');
+      const headerLoginBtn = document.getElementById('header-login-btn');
+      const closeLoginModalBtn = document.getElementById('close-login-modal');
+      const loginToPassBtn = document.getElementById('login-to-pass-btn');
+
       const passForm = document.getElementById('pass-form');
       const passNameInput = document.getElementById('pass-name');
       const passEmailInput = document.getElementById('pass-email');
       const passSubmitBtn = document.getElementById('pass-submit-btn');
       const passConfirmEl = document.getElementById('pass-confirmation');
 
-      let lastModalTriggerEl = null;
+      let lastTriggerEl = null;
 
-      function escapeUserText(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function getModalFocusableElements() {
-        if (!passModal) return [];
-        return Array.from(
-          passModal.querySelectorAll('button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
-        );
-      }
-
-      function openPassModal(triggerEl) {
-        if (!passModal) return;
-        lastModalTriggerEl = triggerEl || document.activeElement;
-        passModal.classList.add('is-open');
-        if (passConfirmEl) {
-          passConfirmEl.style.display = 'none';
-          passConfirmEl.textContent = '';
-        }
-        if (passNameInput) {
-          passNameInput.focus();
-        }
-      }
-
-      function closePassModal() {
-        if (!passModal) return;
-        passModal.classList.remove('is-open');
-        if (lastModalTriggerEl && typeof lastModalTriggerEl.focus === 'function') {
-          lastModalTriggerEl.focus();
-        }
-      }
-
-      if (headerPassBtn) {
-        headerPassBtn.addEventListener('click', () => openPassModal(headerPassBtn));
-      }
-      if (heroCtaBtn) {
-        heroCtaBtn.addEventListener('click', () => openPassModal(heroCtaBtn));
-      }
-      if (closePassModalBtn) {
-        closePassModalBtn.addEventListener('click', closePassModal);
-      }
-      if (passModal) {
-        passModal.addEventListener('click', (e) => {
-          if (e.target === passModal) closePassModal();
+      function setupFocusTrap(modalEl, closeFn) {
+        if (!modalEl) return;
+        modalEl.addEventListener('click', (e) => {
+          if (e.target === modalEl) closeFn();
         });
-        passModal.addEventListener('keydown', (e) => {
+        modalEl.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             e.preventDefault();
-            closePassModal();
+            closeFn();
             return;
           }
           if (e.key === 'Tab') {
-            const focusable = getModalFocusableElements();
-            if (!focusable.length) return;
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
+            const items = Array.from(
+              modalEl.querySelectorAll('button:not([disabled]), input:not([disabled])')
+            );
+            if (!items.length) return;
+            const first = items[0];
+            const last = items[items.length - 1];
             if (e.shiftKey && document.activeElement === first) {
               e.preventDefault();
               last.focus();
@@ -1653,15 +1817,44 @@
         });
       }
 
+      function openModal(modalEl, triggerEl, focusTarget) {
+        if (!modalEl) return;
+        lastTriggerEl = triggerEl || document.activeElement;
+        modalEl.classList.add('is-open');
+        if (focusTarget) focusTarget.focus();
+      }
+
+      function closeModal(modalEl) {
+        if (!modalEl) return;
+        modalEl.classList.remove('is-open');
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+        }
+      }
+
+      setupFocusTrap(passModal, () => closeModal(passModal));
+      setupFocusTrap(loginModal, () => closeModal(loginModal));
+
+      if (heroCtaBtn) heroCtaBtn.addEventListener('click', () => openModal(passModal, heroCtaBtn, passNameInput));
+      if (page2PassBtn) page2PassBtn.addEventListener('click', () => openModal(passModal, page2PassBtn, passNameInput));
+      if (closingPassBtn) closingPassBtn.addEventListener('click', () => openModal(passModal, closingPassBtn, passNameInput));
+      if (closePassModalBtn) closePassModalBtn.addEventListener('click', () => closeModal(passModal));
+
+      if (headerLoginBtn) headerLoginBtn.addEventListener('click', () => openModal(loginModal, headerLoginBtn, closeLoginModalBtn));
+      if (closeLoginModalBtn) closeLoginModalBtn.addEventListener('click', () => closeModal(loginModal));
+      if (loginToPassBtn) {
+        loginToPassBtn.addEventListener('click', () => {
+          closeModal(loginModal);
+          openModal(passModal, headerLoginBtn, passNameInput);
+        });
+      }
+
       if (passForm) {
         passForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const rawName = (passNameInput ? passNameInput.value : '').trim();
           const rawEmail = (passEmailInput ? passEmailInput.value : '').trim();
           if (!rawName || !rawEmail || !passConfirmEl) return;
-
-          const safeName = escapeUserText(rawName);
-          const safeEmail = escapeUserText(rawEmail);
 
           passConfirmEl.style.display = 'block';
 
@@ -1681,21 +1874,18 @@
                 'Accept': 'application/json'
               },
               body: JSON.stringify({
-                name: safeName,
-                email: safeEmail,
-                horizon: HORIZONS[activeIndex].key,
+                name: rawName,
+                email: rawEmail,
                 submittedAt: new Date().toISOString()
               })
             });
 
-            if (!response.ok) {
-              throw new Error('Submission failed');
-            }
+            if (!response.ok) throw new Error('Request failed');
 
             passConfirmEl.textContent =
-              'Pre-registration request received for ' + safeName + ' (' + safeEmail + '). We will notify you once founding invitations open.';
+              'Pre-registration request received for ' + rawName + ' (' + rawEmail + ').';
             passForm.reset();
-          } catch (err) {
+          } catch {
             passConfirmEl.textContent = 'Pre-registration opens soon';
           } finally {
             if (passSubmitBtn) passSubmitBtn.disabled = false;
@@ -1704,29 +1894,19 @@
       }
 
       /* ======================================================================
-         BOOT & STAGGERED ENTRANCE
+         SAFE ENTRANCE ANIMATION & BOOT
          ====================================================================== */
-      renderCarousel();
-      initVideo();
       refreshOrbRectCache(true);
 
       if (window.gsap && !reducedMotionQuery.matches) {
-        gsap.to([heroLeft, heroRight], {
-          opacity: 1,
-          y: 0,
-          duration: 1.1,
-          stagger: 0.15,
-          ease: 'power3.out'
+        gsap.from([heroLeft, heroRight], {
+          opacity: 0,
+          y: 22,
+          duration: 1.0,
+          stagger: 0.14,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform'
         });
-      } else {
-        if (heroLeft) {
-          heroLeft.style.opacity = '1';
-          heroLeft.style.transform = 'none';
-        }
-        if (heroRight) {
-          heroRight.style.opacity = '1';
-          heroRight.style.transform = 'none';
-        }
       }
 
       syncPlaybackState();
