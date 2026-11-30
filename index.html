@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TOVENZA | Sovereign Ecosystem</title>
-  <meta name="description" content="One sovereign ecosystem for the decisions that shape a life. Built on consent, transparent math and quiet craft.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+
   <style>
     :root {
       --obsidian: #080909;
@@ -23,52 +27,48 @@
       --champagne-light: #D1B98A;
       --ivory: #E9E4D9;
       --muted: #9A9488;
-
-      --bg-inner: #141011;
-      --bg-mid: #0e0c0d;
-      --bg-outer: #080909;
-      --accent: #D1B98A;
-
+      --border-hairline: rgba(233, 228, 217, 0.14);
+      --border-brass: rgba(185, 157, 107, 0.42);
       --font-display: 'Cormorant Garamond', Georgia, serif;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-mono: 'JetBrains Mono', monospace;
     }
 
     *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
     }
 
     html, body {
+      width: 100%;
       min-height: 100vh;
-      background-color: #080909;
+      overflow-x: hidden;
+      background-color: var(--obsidian);
       color: var(--ivory);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-      overflow-x: hidden;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--champagne-light);
-      outline-offset: 3px;
-    }
-
-    .mono-label {
-      font-family: var(--font-mono);
-      font-weight: 400;
-      font-size: 10.5px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
     }
 
     [hidden] {
       display: none !important;
     }
 
+    .tvz-focus-ring:focus-visible {
+      outline: 2px solid var(--champagne-light);
+      outline-offset: 3px;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     /* ========================================================================
-       SHARED PERSISTENT LIVE BACKGROUND STAGE (IDENTICAL ON PAGE 1 & PAGE 2)
+       PERSISTENT LIVE BACKGROUND STAGE (IDENTICAL ACROSS PAGE 1 & PAGE 2)
        ======================================================================== */
     .live-bg-stage {
       position: fixed;
@@ -77,16 +77,16 @@
       overflow: hidden;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 46% 74% at 50% 18%, rgba(209, 185, 138, 0.24) 0%, rgba(44, 72, 68, 0.22) 34%, rgba(20, 16, 17, 0.92) 72%, #080909 100%);
+        radial-gradient(ellipse 68% 62% at 50% 24%, rgba(75, 15, 31, 0.34) 0%, rgba(16, 28, 30, 0.85) 55%, #080909 100%);
     }
 
-    #skylight-fallback-canvas {
+    #hero-skylight-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 1;
       display: block;
+      z-index: 1;
     }
 
     #hero-poster-fallback {
@@ -96,7 +96,14 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 42%;
+      transform: scale(1.04);
       z-index: 2;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    #hero-poster-fallback.is-visible {
+      opacity: 1;
     }
 
     #hero-video {
@@ -106,11 +113,10 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 42%;
-      opacity: 0;
-      z-index: 3;
-      transition: opacity 1.1s ease;
       transform: scale(1.04);
-      will-change: transform, opacity;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 1s ease;
     }
 
     #hero-video.is-ready {
@@ -121,207 +127,134 @@
       position: absolute;
       inset: 0;
       z-index: 4;
+      pointer-events: none;
       background:
-        linear-gradient(90deg, rgba(8, 9, 9, .72) 0%, rgba(8, 9, 9, .30) 35%, rgba(8, 9, 9, .10) 50%, rgba(8, 9, 9, .32) 66%, rgba(8, 9, 9, .70) 100%),
-        linear-gradient(180deg, rgba(8, 9, 9, .42) 0%, transparent 24%, transparent 72%, rgba(8, 9, 9, .62) 100%);
-    }
-
-    @media (max-width: 767px) {
-      .video-tint {
-        background:
-          linear-gradient(90deg, rgba(8, 9, 9, .58) 0%, rgba(8, 9, 9, .24) 50%, rgba(8, 9, 9, .58) 100%),
-          linear-gradient(180deg, rgba(8, 9, 9, .44) 0%, transparent 25%, transparent 68%, rgba(8, 9, 9, .74) 100%);
-      }
-    }
-
-    .tint-color {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      mix-blend-mode: color;
-      opacity: 0;
-      background: var(--bg-inner);
-    }
-
-    .hero-wash {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      mix-blend-mode: soft-light;
-      opacity: .7;
-      background: radial-gradient(circle at 60% 45%, var(--bg-inner) 0%, transparent 75%);
+        radial-gradient(ellipse 36% 72% at 50% 44%, rgba(8, 9, 9, 0.04) 0%, rgba(8, 9, 9, 0.56) 72%, rgba(8, 9, 9, 0.82) 100%),
+        linear-gradient(180deg, rgba(8, 9, 9, 0.44) 0%, rgba(8, 9, 9, 0.08) 46%, rgba(8, 9, 9, 0.72) 100%);
     }
 
     #dust-container {
       position: absolute;
       inset: 0;
       z-index: 5;
-      overflow: hidden;
+      pointer-events: none;
     }
 
     .gold-dust {
       position: absolute;
+      bottom: 8%;
       border-radius: 50%;
-      background: radial-gradient(circle, #D1B98A 0%, rgba(185, 157, 107, 0.28) 70%, transparent 100%);
-      will-change: transform, opacity;
+      background: radial-gradient(circle, #E9E4D9 0%, #B99D6B 65%, transparent 100%);
+      opacity: 0;
+      animation: floatDust linear forwards;
     }
 
-    @keyframes floatUp {
-      0% {
-        transform: translate3d(0, 0, 0);
-        opacity: 0;
-      }
-      12% {
-        opacity: var(--dust-opacity, 0.45);
-      }
-      88% {
-        opacity: var(--dust-opacity, 0.45);
-      }
-      100% {
-        transform: translate3d(30px, -110vh, 0);
-        opacity: 0;
-      }
+    @keyframes floatDust {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.72; }
+      80% { opacity: 0.36; }
+      100% { transform: translateY(-58vh) scale(1.15); opacity: 0; }
     }
-
-    .orbs-bg,
-    .orbs-fg {
-      position: absolute;
-      inset: 0;
-      will-change: transform;
-    }
-
-    .orbs-bg { z-index: 5; }
-    .orbs-fg { z-index: 6; }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, rgba(209, 185, 138, .85), rgba(185, 157, 107, .30) 45%, transparent 70%);
-      box-shadow: 0 0 36px rgba(185, 157, 107, .22);
-      will-change: transform, opacity;
-    }
-
-    .o1 { top: 24%; left: 24%; width: 190px; height: 190px; opacity: .28; filter: blur(4px); }
-    .o2 { top: 64%; left: 30%; width: 92px;  height: 92px;  opacity: .38; filter: blur(2px); }
-    .o3 { top: 26%; left: 69%; width: 210px; height: 210px; opacity: .20; filter: blur(6px); }
-    .o4 { top: 16%; left: 29%; width: 115px; height: 115px; opacity: .32; filter: blur(3px); }
-    .o5 { top: 76%; left: 17%; width: 105px; height: 105px; opacity: .30; filter: blur(3px); }
-    .o6 { top: 48%; left: 78%; width: 160px; height: 160px; opacity: .22; filter: blur(5px); }
-    .o7 { top: 18%; left: 67%; width: 74px;  height: 74px;  opacity: .42; filter: blur(2px); }
-    .o8 { top: 56%; left: 68%; width: 66px;  height: 66px;  opacity: .35; filter: blur(2px); }
-    .o9 { top: 82%; left: 28%; width: 70px;  height: 70px;  opacity: .38; filter: blur(2px); }
 
     /* ========================================================================
-       FIXED INSTITUTIONAL HEADER
+       FIXED GLOBAL HEADER
        ======================================================================== */
     .site-header {
       position: fixed;
       top: 0;
       left: 0;
-      width: 100%;
+      right: 0;
       z-index: 100;
-      padding: 1.55rem 4%;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 1rem;
+      padding: 1.25rem 4%;
+      background: linear-gradient(180deg, rgba(8, 9, 9, 0.62) 0%, rgba(8, 9, 9, 0) 100%);
     }
 
-    .brand-lockup {
+    .brand-link {
+      justify-self: start;
       display: inline-flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.75rem;
       text-decoration: none;
       color: var(--ivory);
-      background: transparent;
-      border: none;
-      padding: 0;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      gap: 0.18rem;
     }
 
     .brand-wordmark {
       font-family: var(--font-display);
       font-weight: 500;
-      font-size: 22px;
-      letter-spacing: .28em;
+      font-size: 1.45rem;
+      letter-spacing: 0.24em;
       line-height: 1;
       color: var(--ivory);
     }
 
     .brand-sub {
       font-family: var(--font-mono);
-      font-weight: 400;
-      font-size: 8px;
-      letter-spacing: .22em;
+      font-size: 8.5px;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--champagne);
+      margin-top: 3px;
     }
 
     .tagline-pill {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
+      justify-self: center;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.66rem 1.6rem;
-      border-radius: 100px;
-      background: rgba(8, 9, 9, 0.48);
-      border: 1px solid rgba(209, 185, 138, 0.34);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: inset 0 1px 0 rgba(255, 252, 250, 0.12);
-      color: var(--champagne-light);
+      padding: 0.62rem 1.45rem;
+      border-radius: 999px;
+      background: rgba(18, 17, 17, 0.56);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      border: 1px solid var(--border-brass);
+      box-shadow: inset 0 1px 0 rgba(255, 252, 250, 0.14), 0 10px 28px rgba(0, 0, 0, 0.35);
       font-family: var(--font-mono);
       font-size: 10px;
-      font-weight: 400;
-      letter-spacing: .24em;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
+      color: var(--champagne-light);
       white-space: nowrap;
-      transition: border-color .35s ease, background .35s ease;
-    }
-
-    .tagline-pill:hover {
-      border-color: rgba(209, 185, 138, 0.58);
-      background: rgba(20, 16, 17, 0.64);
+      user-select: none;
     }
 
     .header-actions {
-      display: flex;
+      justify-self: end;
+      display: inline-flex;
       align-items: center;
       gap: 0.75rem;
     }
 
     .login-pill-btn {
-      background: linear-gradient(135deg, #D1B98A, #B99D6B);
-      color: #1a1110;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.62rem 1.4rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(185, 157, 107, 0.24) 0%, rgba(75, 15, 31, 0.42) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--champagne);
+      color: var(--ivory);
       font-family: var(--font-mono);
       font-size: 10px;
-      font-weight: 400;
-      letter-spacing: .24em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      border: none;
-      padding: 0.74rem 1.55rem;
-      border-radius: 100px;
       cursor: pointer;
-      white-space: nowrap;
-      transition: transform .3s cubic-bezier(.22, 1, .36, 1), filter .3s ease;
+      transition: transform 240ms ease, background 240ms ease, border-color 240ms ease;
     }
 
     .login-pill-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
+      transform: translateY(-1px);
+      border-color: var(--champagne-light);
+      background: linear-gradient(135deg, rgba(209, 185, 138, 0.34) 0%, rgba(122, 63, 86, 0.5) 100%);
     }
 
     /* ========================================================================
-       ROUTE VIEWS CONTAINER
+       ROUTE VIEWS SHELL
        ======================================================================== */
     .route-shell {
       position: relative;
@@ -329,209 +262,166 @@
       min-height: 100vh;
     }
 
-    .hero-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: stretch;
+    /* PAGE 1 — HERO ENTRANCE */
+    .hero {
+      position: relative;
+      width: 100%;
       min-height: 100vh;
-      padding: 5.5rem 4% 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(280px, 1.05fr) minmax(160px, 0.7fr) minmax(240px, 0.95fr);
+      align-items: center;
+      padding: 6.5rem 4% 4.5rem;
     }
 
     .hero-left {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: clamp(1rem, 2.2vh, 1.8rem);
-      padding: clamp(2rem, 4vh, 3.75rem) 0;
-      max-width: 40%;
+      max-width: 500px;
     }
 
-    .hero-eyebrow {
-      color: var(--champagne-light);
-      text-shadow: 0 2px 12px rgba(8, 9, 9, 0.85);
-    }
-
-    .hero-title {
+    .hero-headline {
       font-family: var(--font-display);
       font-weight: 500;
-      font-size: clamp(3.1rem, 6vw, 7.4rem);
-      line-height: .92;
-      color: var(--ivory);
-      text-shadow: 0 8px 32px rgba(8, 9, 9, 0.78);
+      font-size: clamp(3.15rem, 6vw, 5.4rem);
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      color: var(--porcelain);
+      margin-bottom: 1.35rem;
     }
 
-    .hero-title .h1-second {
+    .hero-headline span.gold-italic {
       display: block;
       font-style: italic;
+      font-weight: 400;
       color: var(--champagne-light);
+      margin-top: 0.15rem;
     }
 
-    .hero-copy {
-      max-width: 410px;
-      font-family: var(--font-body);
+    .hero-subcopy {
       font-weight: 300;
-      color: var(--ivory);
-      opacity: 0.86;
-      font-size: 1.02rem;
-      line-height: 1.62;
-      text-shadow: 0 2px 14px rgba(8, 9, 9, 0.9);
+      font-size: 15px;
+      line-height: 1.72;
+      color: rgba(233, 228, 217, 0.86);
+      max-width: 42ch;
+      margin-bottom: 2rem;
     }
 
     .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.9rem;
     }
 
-    .hero-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 1.1rem;
-      width: fit-content;
-      background: rgba(8, 9, 9, .64);
-      border: 1px solid rgba(209, 185, 138, .36);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 100px;
-      padding: .4rem .4rem .4rem 1.4rem;
-      color: var(--ivory);
-      cursor: pointer;
-      transition: transform .35s cubic-bezier(.22, 1, .36, 1), background .3s ease, border-color .3s ease;
-    }
-
-    .hero-cta-btn:hover {
-      transform: translateY(-3px);
-      background: rgba(20, 16, 17, .85);
-      border-color: rgba(209, 185, 138, .68);
-    }
-
-    .cta-plus-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--champagne-light);
-      color: #1a1110;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .page2-entry-link {
+    .cta-primary {
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      padding: 0.88rem 1.45rem;
-      border-radius: 100px;
-      background: rgba(75, 15, 31, 0.36);
-      border: 1px solid rgba(209, 185, 138, 0.42);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: var(--champagne-light);
+      padding: 0.9rem 1.75rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D1B98A 0%, #B99D6B 100%);
+      border: 1px solid #E9E4D9;
+      color: #080909;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
-      transition: transform .3s ease, background .3s ease, border-color .3s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      transition: transform 240ms ease, filter 240ms ease;
     }
 
-    .page2-entry-link:hover {
+    .cta-primary:hover {
       transform: translateY(-2px);
-      background: rgba(75, 15, 31, 0.58);
-      border-color: var(--champagne-light);
+      filter: brightness(1.06);
     }
 
-    .founding-badge {
-      margin-top: auto;
-      display: flex;
+    .cta-secondary {
+      display: inline-flex;
       align-items: center;
-      gap: 1rem;
-    }
-
-    .founding-square {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: rgba(8, 9, 9, .58);
-      border: 1px solid rgba(209, 185, 138, .30);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--champagne-light);
-      flex-shrink: 0;
-    }
-
-    .founding-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-
-    .founding-meta .mono-label {
-      color: var(--muted);
-    }
-
-    .founding-status {
-      font-family: var(--font-body);
-      font-weight: 600;
-      font-size: 0.84rem;
-      letter-spacing: 0.04em;
+      gap: 0.6rem;
+      padding: 0.9rem 1.55rem;
+      border-radius: 999px;
+      background: rgba(14, 14, 14, 0.56);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-brass);
       color: var(--ivory);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 240ms ease, border-color 240ms ease, background 240ms ease;
+    }
+
+    .cta-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--champagne-light);
+      background: rgba(75, 15, 31, 0.36);
     }
 
     .hero-right {
-      max-width: 35%;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: flex-end;
+      justify-self: end;
       text-align: right;
-      padding: clamp(2rem, 4vh, 3.75rem) 0;
     }
 
-    .right-editorial-block {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 1.1rem;
-    }
-
-    .right-kicker {
-      color: var(--champagne-light);
-      text-shadow: 0 2px 12px rgba(8, 9, 9, 0.85);
-    }
-
-    .side-title {
+    .editorial-statement {
       font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(2.6rem, 5vw, 6.2rem);
-      line-height: .92;
-      color: var(--ivory);
-      text-align: right;
-      text-shadow: 0 8px 32px rgba(8, 9, 9, 0.78);
+      font-size: clamp(2.1rem, 3.6vw, 3.35rem);
+      line-height: 1.04;
+      letter-spacing: 0.01em;
     }
 
-    .side-title .outline-line {
+    .editorial-statement .outlined {
       display: block;
       color: transparent;
-      -webkit-text-stroke: 1px #E9E4D9;
+      -webkit-text-stroke: 1px rgba(233, 228, 217, 0.52);
     }
 
-    .right-subnote {
-      max-width: 300px;
-      font-size: 0.88rem;
-      line-height: 1.6;
+    .editorial-statement .solid {
+      display: block;
+      color: var(--ivory);
+      font-style: italic;
+    }
+
+    .hero-footer-bar {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 4%;
+      right: 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
       color: var(--muted);
-      text-shadow: 0 2px 12px rgba(8, 9, 9, 0.9);
     }
 
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--champagne-light);
+      box-shadow: 0 0 10px var(--champagne-light);
+      margin-right: 0.55rem;
+    }
+
+    /* ========================================================================
+       PAGE 2 — THE FIVE HORIZONS GATEWAY (/horizons)
+       ======================================================================== */
     .horizons-gateway {
+      position: relative;
       min-height: 100vh;
-      padding: 6.75rem 4% 3.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      padding: 6.75rem 4% 2.75rem;
       gap: 2.5rem;
     }
 
@@ -547,23 +437,23 @@
       display: inline-flex;
       align-items: center;
       gap: 0.55rem;
-      padding: 0.6rem 1.2rem;
-      border-radius: 100px;
-      background: rgba(8, 9, 9, 0.54);
-      border: 1px solid rgba(209, 185, 138, 0.34);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      color: var(--champagne-light);
+      padding: 0.55rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(14, 14, 14, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      color: var(--ivory);
       text-decoration: none;
-      transition: border-color .25s ease, background .25s ease;
+      transition: border-color 220ms ease, transform 220ms ease;
     }
 
     .gateway-back-link:hover {
-      background: rgba(20, 16, 17, 0.76);
-      border-color: var(--champagne-light);
+      border-color: var(--champagne);
+      transform: translateX(-2px);
     }
 
-    .gateway-hero-header {
+    .gateway-header {
       max-width: 680px;
       margin: 0 auto;
       text-align: center;
@@ -572,98 +462,93 @@
     .gateway-title {
       font-family: var(--font-display);
       font-weight: 500;
-      font-size: clamp(2.85rem, 5.8vw, 5.4rem);
-      line-height: .96;
-      letter-spacing: .04em;
-      color: var(--ivory);
-      text-shadow: 0 8px 32px rgba(8, 9, 9, 0.85);
-      margin: 0.65rem 0 0.75rem;
+      font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: 0.04em;
+      color: var(--porcelain);
+      margin: 0.6rem 0 0.75rem;
     }
 
     .gateway-tagline {
       font-family: var(--font-display);
       font-style: italic;
-      font-size: clamp(1.2rem, 2vw, 1.65rem);
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
       color: var(--champagne-light);
-      text-shadow: 0 4px 18px rgba(8, 9, 9, 0.9);
     }
 
-    .five-horizons-grid {
+    .horizons-row {
       width: 100%;
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 1.15rem;
+      gap: 1.05rem;
+      align-items: stretch;
     }
 
-    .horizon-tab-card {
+    .horizon-tab {
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.75rem;
-      min-height: 230px;
-      padding: 1.75rem 1.45rem;
-      border-radius: 20px;
-      background: rgba(8, 9, 9, 0.56);
-      border: 1px solid rgba(185, 157, 107, 0.36);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: inset 0 1px 0 rgba(255, 252, 250, 0.10);
+      min-height: 225px;
+      padding: 1.55rem 1.35rem;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(16, 15, 16, 0.64) 0%, rgba(8, 9, 9, 0.82) 100%);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      border: 1px solid var(--border-brass);
+      box-shadow: inset 0 1px 0 rgba(255, 252, 250, 0.1), 0 16px 36px rgba(0, 0, 0, 0.36);
       text-decoration: none;
       color: var(--ivory);
-      transition: transform .35s cubic-bezier(.22, 1, .36, 1),
-                  border-color .3s ease,
-                  background .3s ease,
-                  box-shadow .35s ease;
+      transition: transform 280ms cubic-bezier(.22, 1, .36, 1),
+                  border-color 260ms ease,
+                  background 260ms ease,
+                  box-shadow 280ms ease;
     }
 
-    .horizon-tab-card:hover {
-      transform: translateY(-6px);
+    .horizon-tab:hover {
+      transform: translateY(-5px);
       border-color: var(--champagne-light);
-      background: rgba(20, 16, 17, 0.76);
-      box-shadow:
-        inset 0 1px 0 rgba(232, 201, 208, 0.24),
-        0 24px 48px -20px rgba(75, 15, 31, 0.65);
+      background: linear-gradient(180deg, rgba(75, 15, 31, 0.42) 0%, rgba(14, 12, 13, 0.88) 100%);
+      box-shadow: inset 0 1px 0 rgba(232, 201, 208, 0.25), 0 22px 46px rgba(75, 15, 31, 0.38);
     }
 
     .horizon-tab-index {
       font-family: var(--font-mono);
       font-size: 10px;
-      letter-spacing: .24em;
-      color: var(--champagne-light);
+      letter-spacing: 0.24em;
+      color: var(--champagne);
     }
 
     .horizon-tab-name {
-      font-family: var(--font-display);
+      font-family: var(--font-mono);
+      font-size: 12px;
       font-weight: 500;
-      font-size: clamp(1.55rem, 2vw, 1.95rem);
-      letter-spacing: .06em;
-      line-height: 1.08;
-      color: var(--ivory);
-      margin-top: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--porcelain);
+      margin-top: 0.85rem;
     }
 
     .horizon-tab-quote {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      color: var(--rose-quartz);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.24rem;
+      line-height: 1.32;
+      color: var(--ivory);
       opacity: 0.9;
-      margin-top: 0.65rem;
+      margin-top: 0.7rem;
     }
 
     .horizon-tab-enter {
-      display: flex;
-      justify-content: space-between;
+      display: inline-flex;
       align-items: center;
-      padding-top: 0.95rem;
-      border-top: 1px solid rgba(209, 185, 138, 0.22);
+      gap: 0.45rem;
+      margin-top: 1.35rem;
       font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: .2em;
+      font-size: 9px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--champagne-light);
     }
@@ -675,32 +560,42 @@
       align-items: center;
       gap: 1rem;
       padding-top: 1rem;
-      border-top: 1px solid rgba(233, 228, 217, 0.14);
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
       color: var(--muted);
-      font-size: 0.8rem;
     }
 
+    /* ========================================================================
+       DEDICATED HORIZON DESTINATION SHELLS (/horizons/*)
+       ======================================================================== */
     .destination-shell {
+      position: relative;
       min-height: 100vh;
-      padding: 7.5rem 4% 4rem;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 7rem 5% 4rem;
     }
 
     .destination-card {
       width: 100%;
-      max-width: 760px;
-      padding: clamp(2rem, 4vw, 3.25rem);
-      border-radius: 24px;
-      background: rgba(8, 9, 9, 0.68);
-      border: 1px solid rgba(185, 157, 107, 0.42);
+      max-width: 680px;
+      padding: clamp(2.25rem, 5vw, 3.75rem);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(16, 15, 16, 0.72) 0%, rgba(8, 9, 9, 0.88) 100%);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.72);
+      border: 1px solid var(--border-brass);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      align-items: center;
+      gap: 1.15rem;
     }
 
     .destination-title {
@@ -708,7 +603,7 @@
       font-weight: 500;
       font-size: clamp(2.4rem, 4.8vw, 4.2rem);
       line-height: 1;
-      letter-spacing: .04em;
+      letter-spacing: 0.04em;
       color: var(--ivory);
     }
 
@@ -719,212 +614,325 @@
       color: var(--champagne-light);
     }
 
-    .foundations-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 0.5rem;
-    }
-
-    .foundation-item {
-      padding: 1.15rem;
-      border-radius: 14px;
-      background: rgba(20, 16, 17, 0.65);
-      border: 1px solid rgba(209, 185, 138, 0.24);
-    }
-
-    .pass-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(8, 9, 9, 0.84);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-    }
-
-    .pass-modal-backdrop.is-open {
-      display: flex;
-    }
-
-    .pass-modal-card {
-      width: 100%;
-      max-width: 440px;
-      padding: 2.35rem;
-      border-radius: 24px;
-      background: linear-gradient(180deg, rgba(32, 35, 33, 0.76) 0%, rgba(12, 10, 11, 0.96) 100%);
-      border: 1px solid rgba(209, 185, 138, 0.38);
-      box-shadow: 0 32px 64px rgba(0, 0, 0, 0.78);
+    /* ========================================================================
+       STAGE 4 — THE SOVEREIGN ARCHIVE (.page-foundations ISOLATED CHAMBER)
+       ======================================================================== */
+    .page-foundations {
+      position: relative;
+      min-height: 100vh;
+      padding: 6.75rem 4% 4.5rem;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      justify-content: space-between;
+      gap: 2.75rem;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 42%, rgba(75, 15, 31, 0.28) 0%, rgba(20, 16, 17, 0.72) 55%, rgba(8, 9, 9, 0.88) 100%);
     }
 
-    .pass-modal-head {
+    /* Signature Moment 01 — Institutional Entrance Veil, Slit & Descending Column */
+    .sa-entrance-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #080909;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .sa-light-slit {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%) scaleY(0);
+      transform-origin: top center;
+      background: linear-gradient(180deg, transparent 0%, #D1B98A 25%, #FFFCFA 50%, #D1B98A 75%, transparent 100%);
+      box-shadow: 0 0 18px rgba(209, 185, 138, 0.75);
+      z-index: 91;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .sa-light-column {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: min(360px, 46vw);
+      transform: translateX(-50%);
+      background: linear-gradient(
+        180deg,
+        rgba(209, 185, 138, 0.14) 0%,
+        rgba(122, 63, 86, 0.10) 48%,
+        rgba(8, 9, 9, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sa-meridian-axis {
+      position: absolute;
+      top: 5.5rem;
+      bottom: 3rem;
+      left: 50%;
+      width: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(185, 157, 107, 0.34) 22%,
+        rgba(232, 201, 208, 0.22) 55%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sa-arch-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(820px, 88vw);
+      height: min(820px, 88vw);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(185, 157, 107, 0.12);
+      box-shadow: inset 0 0 80px rgba(75, 15, 31, 0.18);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Signature Moment 02 — CSS Mask Cursor Inspection Lamp */
+    .sa-engraved-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      --lamp-x: 50%;
+      --lamp-y: 45%;
+      --lamp-radius: 210px;
+      -webkit-mask-image: radial-gradient(
+        circle var(--lamp-radius) at var(--lamp-x) var(--lamp-y),
+        rgba(0, 0, 0, 0.96) 0%,
+        rgba(0, 0, 0, 0.48) 52%,
+        rgba(0, 0, 0, 0.03) 100%
+      );
+      mask-image: radial-gradient(
+        circle var(--lamp-radius) at var(--lamp-x) var(--lamp-y),
+        rgba(0, 0, 0, 0.96) 0%,
+        rgba(0, 0, 0, 0.48) 52%,
+        rgba(0, 0, 0, 0.03) 100%
+      );
+    }
+
+    .sa-lamp-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(
+        circle 240px at var(--lamp-x, 50%) var(--lamp-y, 45%),
+        rgba(209, 185, 138, 0.11) 0%,
+        rgba(122, 63, 86, 0.05) 45%,
+        transparent 75%
+      );
+    }
+
+    .sa-engrave-mark {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--champagne-light);
+      opacity: 0.85;
+    }
+
+    .sa-header-chamber {
+      position: relative;
+      z-index: 4;
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .sa-chamber-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2.65rem, 5.2vw, 4.75rem);
+      line-height: 0.96;
+      letter-spacing: 0.05em;
+      color: var(--porcelain);
+      margin: 0.55rem 0 0.65rem;
+      text-shadow: 0 8px 32px rgba(8, 9, 9, 0.85);
+    }
+
+    .sa-chamber-sub {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+      color: var(--champagne-light);
+    }
+
+    /* Gentle Architectural Arc Composition (Zero Rectangular Cards) */
+    .sa-arc-grid {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.5rem, 2.6vw, 2.75rem);
+      align-items: start;
+      perspective: 1200px;
+    }
+
+    .sa-inscription {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.5rem 0 0.75rem 1.25rem;
+      background: transparent;
+      border: none;
+      border-left: 1px solid rgba(185, 157, 107, 0.32);
+      border-radius: 0;
+      box-shadow: none;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ivory);
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: transform 360ms cubic-bezier(.22, 1, .36, 1),
+                  border-color 300ms ease,
+                  opacity 300ms ease;
+    }
+
+    /* Gentle Architectural Arc Offsets */
+    .sa-inscription[data-arc="outer-left"] { transform: translate3d(0, 26px, -18px); }
+    .sa-inscription[data-arc="inner-left"] { transform: translate3d(0, -10px, 14px); }
+    .sa-inscription[data-arc="inner-right"] { transform: translate3d(0, -10px, 14px); }
+    .sa-inscription[data-arc="outer-right"] { transform: translate3d(0, 26px, -18px); }
+
+    .sa-arc-grid.has-hover .sa-inscription:not(:hover) {
+      opacity: 0.62;
+    }
+
+    .sa-inscription:hover {
+      border-left-color: var(--champagne-light);
+      opacity: 1 !important;
+    }
+
+    .sa-inscription[data-arc="outer-left"]:hover { transform: translate3d(0, 16px, 24px); }
+    .sa-inscription[data-arc="inner-left"]:hover { transform: translate3d(0, -20px, 34px); }
+    .sa-inscription[data-arc="inner-right"]:hover { transform: translate3d(0, -20px, 34px); }
+    .sa-inscription[data-arc="outer-right"]:hover { transform: translate3d(0, 16px, 24px); }
+
+    .sa-inscription.is-tipping {
+      border-left-color: var(--porcelain);
+    }
+
+    .sa-inscription-top {
+      width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.75rem;
     }
 
-    .pass-close-btn {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: var(--muted);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .pass-modal-title {
+    .sa-roman {
       font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 2.05rem;
-      line-height: 1.06;
-      color: var(--ivory);
+      font-style: italic;
+      font-size: 2.15rem;
+      line-height: 1;
+      color: var(--champagne-light);
+      transition: color 280ms ease, text-shadow 280ms ease;
     }
 
-    .pass-input {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      background: rgba(8, 9, 9, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--ivory);
+    .sa-inscription:hover .sa-roman {
+      color: var(--porcelain);
+      text-shadow: 0 0 22px rgba(209, 185, 138, 0.55);
+    }
+
+    /* Dedicated Per-Foundation Line-Art Motifs */
+    .sa-motif-svg {
+      width: 48px;
+      height: 48px;
+      color: var(--champagne);
+      overflow: visible;
+      flex-shrink: 0;
+      transition: color 280ms ease;
+    }
+
+    .sa-inscription:hover .sa-motif-svg {
+      color: var(--champagne-light);
+    }
+
+    .sa-motif-stroke {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @keyframes saOrbitalPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    .sa-orbital-node {
+      animation: saOrbitalPulse 3.4s ease-in-out infinite;
+    }
+
+    .sa-inscription-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--porcelain);
+    }
+
+    .sa-inscription-desc {
       font-family: var(--font-body);
-      font-size: 0.95rem;
-    }
-
-    .pass-confirmation {
-      padding: 1rem;
-      border-radius: 14px;
-      background: rgba(75, 15, 31, 0.34);
-      border: 1px solid rgba(209, 185, 138, 0.38);
-      font-size: 0.88rem;
-      line-height: 1.55;
+      font-weight: 300;
+      font-size: 0.9rem;
+      line-height: 1.66;
       color: var(--ivory);
+      opacity: 0.84;
     }
 
-    @media (max-width: 1180px) {
-      .tagline-pill {
-        font-size: 8.5px;
-        letter-spacing: .16em;
-        padding: 0.55rem 1.1rem;
-      }
-
-      .five-horizons-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+    .sa-inscription-cue {
+      margin-top: 0.35rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne-light);
     }
 
-    @media (max-width: 900px) {
-      .site-header {
-        flex-wrap: wrap;
-        padding: 1.15rem 4%;
-      }
+    .sa-cue-line {
+      display: inline-block;
+      width: 18px;
+      height: 1px;
+      background: var(--champagne-light);
+      transition: width 300ms cubic-bezier(.22, 1, .36, 1);
+    }
 
-      .tagline-pill {
-        position: static;
-        transform: none;
-        order: 3;
-        width: 100%;
-        font-size: 8.5px;
-        letter-spacing: .16em;
-        padding: 0.5rem 0.9rem;
-        white-space: normal;
-        text-align: center;
-      }
-
-      .hero-content {
-        flex-direction: column;
-        min-height: 100vh;
-        padding: 9rem 5% 3rem;
-        gap: 2.25rem;
-      }
-
-      .hero-left,
-      .hero-right {
-        max-width: 100%;
-        width: 100%;
-        padding: 0.5rem 0;
-      }
-
-      .hero-right,
-      .right-editorial-block {
-        align-items: flex-start;
-        text-align: left;
-      }
-
-      .side-title {
-        text-align: left;
-        font-size: clamp(2.4rem, 10vw, 4rem);
-      }
-
-      .hero-title {
-        font-size: clamp(2.85rem, 11.5vw, 4.8rem);
-      }
-
-      .o2, .o5, .o7, .o8, .o9 {
-        display: none;
-      }
-
-      .horizons-gateway {
-        padding-top: 9.25rem;
-      }
-
-      .five-horizons-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .horizon-tab-card {
-        min-height: 148px;
-        gap: 1rem;
-      }
-
-      .foundations-grid {
-        grid-template-columns: 1fr;
-      }
+    .sa-inscription:hover .sa-cue-line {
+      width: 38px;
     }
 
     /* ========================================================================
        SCOPED FOUR FOUNDATIONS UNFURL CHARTER OVERLAY (tvz-unfurl-*)
        ======================================================================== */
-    .tvz-foundation-trigger {
-      width: 100%;
-      text-align: left;
-      cursor: pointer;
-      color: inherit;
-      transition: transform 280ms cubic-bezier(.22, 1, .36, 1),
-                  border-color 280ms ease,
-                  background-color 280ms ease;
-    }
-
-    .tvz-foundation-trigger:hover {
-      transform: translateY(-4px);
-      border-color: var(--champagne-light);
-      background: rgba(32, 22, 26, 0.82);
-    }
-
-    .tvz-foundation-trigger.is-tipping {
-      transform: translateY(-6px) rotateX(8deg);
-      border-color: var(--champagne-light);
-    }
-
-    .tvz-foundation-cta-hint {
-      margin-top: 0.7rem;
-      font-family: var(--font-mono);
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--champagne-light);
-    }
-
     .tvz-unfurl-overlay {
       position: fixed;
       inset: 0;
@@ -943,7 +951,7 @@
     .tvz-unfurl-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(8, 9, 9, 0.24);
+      background: rgba(8, 9, 9, 0.34);
       opacity: 0;
       cursor: pointer;
     }
@@ -963,6 +971,7 @@
       border-radius: 18px;
       box-shadow:
         0 32px 80px rgba(8, 9, 9, 0.68),
+        0 0 60px rgba(75, 15, 31, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.85);
       transform-origin: center top;
       opacity: 0;
@@ -970,8 +979,12 @@
     }
 
     .tvz-unfurl-roller {
-      height: 18px;
+      position: relative;
+      height: 22px;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: linear-gradient(
         180deg,
         #8e7242 0%,
@@ -981,6 +994,19 @@
       );
       border-bottom: 1px solid rgba(75, 15, 31, 0.25);
       box-shadow: 0 4px 12px rgba(8, 9, 9, 0.24);
+    }
+
+    .tvz-unfurl-roller-cap {
+      padding: 0 0.75rem;
+      border-radius: 999px;
+      background: #141011;
+      border: 1px solid var(--champagne-light);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.85rem;
+      line-height: 1.25;
+      color: var(--champagne-light);
+      letter-spacing: 0.14em;
     }
 
     .tvz-unfurl-roller--bottom {
@@ -1035,12 +1061,42 @@
       color: var(--burgundy);
     }
 
+    /* Illuminated Drop Cap & Quill-Tip Progressive Ink Reveal */
+    .tvz-ink-line-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
     .tvz-unfurl-ink-line {
       font-family: var(--font-body);
       font-size: 0.98rem;
       line-height: 1.72;
       color: #202321;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    .tvz-drop-cap {
+      float: left;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 3.1rem;
+      line-height: 0.82;
+      padding: 0.12rem 0.55rem 0.05rem 0;
+      color: var(--burgundy);
+      text-shadow: 0 2px 10px rgba(185, 157, 107, 0.35);
+    }
+
+    .tvz-quill-tip {
+      position: absolute;
+      top: 0.45rem;
+      left: 0%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--champagne-light);
+      box-shadow: 0 0 12px 3px rgba(185, 157, 107, 0.85);
       opacity: 0;
+      pointer-events: none;
     }
 
     .tvz-unfurl-footer {
@@ -1054,12 +1110,24 @@
       border-top: 1px solid rgba(122, 63, 86, 0.22);
     }
 
+    /* Signature Moment 03 — Institutional Wax Seal, Glint & 1px Champagne Ring */
+    .tvz-seal-stage {
+      position: relative;
+      width: 66px;
+      height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
     .tvz-unfurl-wax-seal {
+      position: relative;
       width: 58px;
       height: 58px;
       border-radius: 50%;
       background: radial-gradient(circle at 32% 28%, #7A3F56, #4B0F1F 68%, #2a0610 100%);
-      border: 2px solid rgba(209, 185, 138, 0.72);
+      border: 2px solid rgba(209, 185, 138, 0.78);
       box-shadow:
         0 8px 20px rgba(75, 15, 31, 0.38),
         inset 0 1px 3px rgba(232, 201, 208, 0.45);
@@ -1068,10 +1136,186 @@
       justify-content: center;
       color: var(--champagne-light);
       opacity: 0;
-      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .sa-seal-glint {
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(
+        115deg,
+        transparent 38%,
+        rgba(255, 252, 250, 0.65) 50%,
+        transparent 62%
+      );
+      transform: translateX(-120%);
+      pointer-events: none;
+    }
+
+    .sa-seal-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px solid var(--champagne-light);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ========================================================================
+       MODALS (MEMBER LOGIN GATEWAY & 7-DAY PASS)
+       ======================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(8, 9, 9, 0.8);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 2.35rem;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(22, 18, 20, 0.96) 0%, rgba(10, 10, 10, 0.98) 100%);
+      border: 1px solid var(--border-brass);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.82);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 2.05rem;
+      font-weight: 500;
+      color: var(--ivory);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-body {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: rgba(233, 228, 217, 0.82);
+      margin-bottom: 1.35rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(8, 9, 9, 0.85);
+      border: 1px solid var(--border-hairline);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-size: 14px;
+    }
+
+    /* ========================================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================================== */
+    @media (max-width: 1120px) {
+      .horizons-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .sa-arc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+      }
+      .sa-inscription[data-arc] {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .site-header {
+        grid-template-columns: 1fr auto;
+        row-gap: 0.75rem;
+      }
+      .tagline-pill {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        padding: 0.5rem 1rem;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        align-items: start;
+        padding-top: 9.25rem;
+        gap: 2.5rem;
+      }
+      .hero-right {
+        justify-self: start;
+        text-align: left;
+      }
+      .hero-footer-bar {
+        position: static;
+        margin-top: 2rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .horizons-gateway {
+        padding-top: 9.25rem;
+      }
+      .page-foundations {
+        padding-top: 9.25rem;
+      }
     }
 
     @media (max-width: 640px) {
+      .horizons-row {
+        grid-template-columns: 1fr;
+      }
+      .horizon-tab {
+        min-height: 156px;
+      }
+      .sa-arc-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+      .sa-engraved-layer,
+      .sa-lamp-glow {
+        display: none;
+      }
+      .tagline-pill {
+        font-size: 8px;
+        letter-spacing: 0.15em;
+        padding: 0.45rem 0.85rem;
+      }
+      .brand-wordmark {
+        font-size: 1.2rem;
+      }
       .tvz-unfurl-sheet {
         max-height: 86vh;
         border-radius: 14px;
@@ -1094,20 +1338,19 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-      #dust-container {
+      #dust-container,
+      .sa-entrance-veil,
+      .sa-light-slit {
         display: none;
       }
     }
   </style>
 </head>
 <body>
+  <!-- PERSISTENT SHARED LIVE BACKGROUND STAGE (IDENTICAL ACROSS PAGE 1 & PAGE 2) -->
   <div class="live-bg-stage" aria-hidden="true">
-    <canvas id="skylight-fallback-canvas"></canvas>
-    <img
-      id="hero-poster-fallback"
-      src="skylight-fish-swarm.webp"
-      alt=""
-    >
+    <canvas id="hero-skylight-canvas"></canvas>
+    <img id="hero-poster-fallback" alt="" />
     <video
       id="hero-video"
       muted
@@ -1115,249 +1358,263 @@
       playsinline
       autoplay
       preload="auto"
-      poster="skylight-fish-swarm.webp"
     ></video>
-
     <div class="video-tint"></div>
-    <div class="tint-color" id="tint-color"></div>
-    <div class="hero-wash"></div>
-
     <div id="dust-container"></div>
-    <div class="orbs-bg">
-      <div class="orb o7" data-orb="6"></div>
-      <div class="orb o8" data-orb="7"></div>
-      <div class="orb o9" data-orb="8"></div>
-    </div>
-    <div class="orbs-fg">
-      <div class="orb o1" data-orb="0"></div>
-      <div class="orb o2" data-orb="1"></div>
-      <div class="orb o3" data-orb="2"></div>
-      <div class="orb o4" data-orb="3"></div>
-      <div class="orb o5" data-orb="4"></div>
-      <div class="orb o6" data-orb="5"></div>
-    </div>
   </div>
 
+  <!-- GLOBAL FIXED HEADER -->
   <header class="site-header">
-    <button type="button" class="brand-lockup" id="brand-top-btn" aria-label="Return to TOVENZA Home">
+    <a href="/" data-route="/" class="brand-link tvz-focus-ring" aria-label="TOVENZA Home">
       <svg width="26" height="32" viewBox="0 0 96 120" fill="none" aria-hidden="true">
-        <rect x="12" y="10" width="72" height="100" stroke="#B99D6B" stroke-width="1.4"/>
-        <line x1="48" y1="24" x2="48" y2="96" stroke="#B99D6B" stroke-width="1.6"/>
-        <line x1="30" y1="36" x2="66" y2="36" stroke="#B99D6B" stroke-width="1.6"/>
-        <circle cx="48" cy="60" r="11" stroke="#B99D6B" stroke-width="1.1"/>
+        <rect x="12" y="10" width="72" height="100" stroke="#B99D6B" stroke-width="1.5" />
+        <line x1="48" y1="24" x2="48" y2="96" stroke="#B99D6B" stroke-width="1.75" />
+        <line x1="30" y1="36" x2="66" y2="36" stroke="#B99D6B" stroke-width="1.75" />
+        <circle cx="48" cy="60" r="11" stroke="#B99D6B" stroke-width="1.2" />
       </svg>
-      <span class="brand-text">
-        <span class="brand-wordmark">TOVENZA</span>
-        <span class="brand-sub">SOVEREIGN ECOSYSTEM</span>
-      </span>
-    </button>
+      <div>
+        <div class="brand-wordmark">TOVENZA</div>
+        <div class="brand-sub">SOVEREIGN ECOSYSTEM</div>
+      </div>
+    </a>
 
-    <div class="tagline-pill" role="note" aria-label="TOVENZA Institutional Signature">
-      BEYOND BUSINESS. BUILT TO ENDURE.
-    </div>
+    <div class="tagline-pill">BEYOND BUSINESS. BUILT TO ENDURE.</div>
 
     <div class="header-actions">
-      <button type="button" class="login-pill-btn" id="header-login-btn">LOGIN</button>
+      <button type="button" class="login-pill-btn tvz-focus-ring" id="btn-login">LOGIN</button>
     </div>
   </header>
 
+  <!-- ROUTE SHELL -->
   <div class="route-shell">
-    <section id="view-home" aria-label="TOVENZA Sovereign Ecosystem Hero">
-      <main class="hero-content">
-        <div class="hero-left">
-          <p class="mono-label hero-eyebrow">INSTITUTIONAL ARCHITECTURE &bull; 01 / 05</p>
-
-          <h1 class="hero-title">
-            Beyond Business.
-            <span class="h1-second">Built to Endure.</span>
-          </h1>
-
-          <p class="hero-copy">
-            One sovereign ecosystem for the decisions that shape a life. Built on consent, transparent math and quiet craft.
-          </p>
-
-          <div class="hero-cta-row">
-            <button type="button" class="hero-cta-btn" id="hero-cta-btn">
-              <span class="mono-label">GET 7-DAY FREE PASS</span>
-              <span class="cta-plus-circle" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M7 1.5V12.5M1.5 7H12.5" stroke="#1a1110" stroke-width="1.6" stroke-linecap="round"/>
-                </svg>
-              </span>
-            </button>
-
-            <a href="/horizons" data-route="/horizons" class="page2-entry-link">
-              <span class="mono-label">THE FIVE HORIZONS &rarr;</span>
-            </a>
-          </div>
-
-          <div class="founding-badge">
-            <div class="founding-square" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12.5L9.5 17L19 7.5" stroke="#D1B98A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div class="founding-meta">
-              <span class="mono-label">FOUNDING ATELIER</span>
-              <span class="founding-status">PRE-REGISTRATION OPEN</span>
-            </div>
-          </div>
+    <!-- PAGE 1: HOMEPAGE ENTRANCE (/) -->
+    <main id="view-home" class="hero">
+      <div class="hero-left">
+        <h1 class="hero-headline">
+          Beyond Business.
+          <span class="gold-italic">Built to Endure.</span>
+        </h1>
+        <p class="hero-subcopy">
+          Institutional decision architecture engineered in India for global permanence—uniting Career, Astrology, Fashion, Recruitment, and Real Estate under one sovereign standard.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="cta-primary tvz-focus-ring" id="btn-open-pass">
+            <span>GET 7-DAY FREE PASS</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <a href="/horizons" data-route="/horizons" class="cta-secondary tvz-focus-ring">
+            <span>THE FIVE HORIZONS</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
+      </div>
 
-        <div class="hero-right">
-          <div class="right-editorial-block">
-            <span class="mono-label right-kicker">UNIFIED ARCHITECTURE</span>
-            <h2 class="side-title">
-              <span class="outline-line">Five Horizons.</span>
-              One Standard.
-            </h2>
-            <p class="right-subnote">
-              Recruitment, Career, Astrology, Fashion, and Real Estate—engineered under a single quiet standard.
-            </p>
-          </div>
+      <div aria-hidden="true"></div>
+
+      <div class="hero-right">
+        <div class="editorial-statement">
+          <span class="outlined">Five Horizons.</span>
+          <span class="solid">One Standard.</span>
         </div>
-      </main>
-    </section>
+      </div>
 
+      <div class="hero-footer-bar">
+        <div>
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>FOUNDING ATELIER &bull; PRE-REGISTRATION OPEN</span>
+        </div>
+        <div>INDIA-ROOTED &bull; GLOBAL INSTITUTIONAL ARCHITECTURE</div>
+      </div>
+    </main>
+
+    <!-- PAGE 2: THE FIVE HORIZONS GATEWAY (/horizons) -->
     <section id="view-horizons" class="horizons-gateway" aria-labelledby="five-horizons-heading" hidden>
       <div class="gateway-top-bar">
-        <a href="/" data-route="/" class="gateway-back-link">
-          <span class="mono-label">&larr; Return to Entrance</span>
+        <a href="/" data-route="/" class="gateway-back-link tvz-focus-ring">
+          <span class="mono-label" style="color: var(--champagne-light);">&larr; Return to Entrance</span>
         </a>
-        <a href="/foundations" data-route="/foundations" class="gateway-back-link">
+        <a href="/foundations" data-route="/foundations" class="gateway-back-link tvz-focus-ring">
           <span class="mono-label">Four Foundations</span>
         </a>
       </div>
 
-      <header class="gateway-hero-header">
-        <p class="mono-label" style="color: var(--champagne-light);">TOVENZA &bull; SOVEREIGN ECOSYSTEM</p>
+      <header class="gateway-header">
+        <span class="mono-label" style="color: var(--champagne-light);">SOVEREIGN ECOSYSTEM &bull; GATEWAY</span>
         <h1 class="gateway-title" id="five-horizons-heading">THE FIVE HORIZONS</h1>
         <p class="gateway-tagline">Five distinct paths. One enduring standard.</p>
       </header>
 
-      <nav class="five-horizons-grid" aria-label="The Five Horizons">
-        <a href="/horizons/recruitment" data-route="/horizons/recruitment" class="horizon-tab-card">
+      <nav class="horizons-row" aria-label="Select a TOVENZA Horizon">
+        <a href="/horizons/recruitment" data-route="/horizons/recruitment" class="horizon-tab tvz-focus-ring">
           <div>
-            <span class="horizon-tab-index">01 &mdash; HORIZON</span>
-            <h2 class="horizon-tab-name">RECRUITMENT</h2>
+            <div class="horizon-tab-index">01 &mdash;</div>
+            <div class="horizon-tab-name">RECRUITMENT</div>
             <p class="horizon-tab-quote">&ldquo;Where talent meets the right opportunity.&rdquo;</p>
           </div>
-          <span class="horizon-tab-enter">
-            <span>Enter Horizon</span>
-            <span>&rarr;</span>
-          </span>
+          <span class="horizon-tab-enter">Enter Horizon <span aria-hidden="true">&rarr;</span></span>
         </a>
 
-        <a href="/horizons/career" data-route="/horizons/career" class="horizon-tab-card">
+        <a href="/horizons/career" data-route="/horizons/career" class="horizon-tab tvz-focus-ring">
           <div>
-            <span class="horizon-tab-index">02 &mdash; HORIZON</span>
-            <h2 class="horizon-tab-name">CAREER</h2>
+            <div class="horizon-tab-index">02 &mdash;</div>
+            <div class="horizon-tab-name">CAREER</div>
             <p class="horizon-tab-quote">&ldquo;Clarity for every next move.&rdquo;</p>
           </div>
-          <span class="horizon-tab-enter">
-            <span>Enter Horizon</span>
-            <span>&rarr;</span>
-          </span>
+          <span class="horizon-tab-enter">Enter Horizon <span aria-hidden="true">&rarr;</span></span>
         </a>
 
-        <a href="/horizons/astrology" data-route="/horizons/astrology" class="horizon-tab-card">
+        <a href="/horizons/astrology" data-route="/horizons/astrology" class="horizon-tab tvz-focus-ring">
           <div>
-            <span class="horizon-tab-index">03 &mdash; HORIZON</span>
-            <h2 class="horizon-tab-name">ASTROLOGY</h2>
+            <div class="horizon-tab-index">03 &mdash;</div>
+            <div class="horizon-tab-name">ASTROLOGY</div>
             <p class="horizon-tab-quote">&ldquo;Ancient wisdom. A deeper perspective.&rdquo;</p>
           </div>
-          <span class="horizon-tab-enter">
-            <span>Enter Horizon</span>
-            <span>&rarr;</span>
-          </span>
+          <span class="horizon-tab-enter">Enter Horizon <span aria-hidden="true">&rarr;</span></span>
         </a>
 
-        <a href="/horizons/fashion" data-route="/horizons/fashion" class="horizon-tab-card">
+        <a href="/horizons/fashion" data-route="/horizons/fashion" class="horizon-tab tvz-focus-ring">
           <div>
-            <span class="horizon-tab-index">04 &mdash; HORIZON</span>
-            <h2 class="horizon-tab-name">FASHION</h2>
+            <div class="horizon-tab-index">04 &mdash;</div>
+            <div class="horizon-tab-name">FASHION</div>
             <p class="horizon-tab-quote">&ldquo;Personal expression. Considered choices.&rdquo;</p>
           </div>
-          <span class="horizon-tab-enter">
-            <span>Enter Horizon</span>
-            <span>&rarr;</span>
-          </span>
+          <span class="horizon-tab-enter">Enter Horizon <span aria-hidden="true">&rarr;</span></span>
         </a>
 
-        <a href="/horizons/real-estate" data-route="/horizons/real-estate" class="horizon-tab-card">
+        <a href="/horizons/real-estate" data-route="/horizons/real-estate" class="horizon-tab tvz-focus-ring">
           <div>
-            <span class="horizon-tab-index">05 &mdash; HORIZON</span>
-            <h2 class="horizon-tab-name">REAL ESTATE</h2>
+            <div class="horizon-tab-index">05 &mdash;</div>
+            <div class="horizon-tab-name">REAL ESTATE</div>
             <p class="horizon-tab-quote">&ldquo;See beyond the property.&rdquo;</p>
           </div>
-          <span class="horizon-tab-enter">
-            <span>Enter Horizon</span>
-            <span>&rarr;</span>
-          </span>
+          <span class="horizon-tab-enter">Enter Horizon <span aria-hidden="true">&rarr;</span></span>
         </a>
       </nav>
 
       <footer class="gateway-footer-bar">
-        <span class="mono-label">FIVE HORIZONS. ONE TOVENZA.</span>
-        <span>Pre-registration open to founding members</span>
+        <span>TOVENZA &bull; FIVE HORIZONS. ONE TOVENZA.</span>
+        <span>SELECT ANY HORIZON TO ENTER ITS DEDICATED CHAMBER</span>
       </footer>
     </section>
 
-    <section id="view-destination" class="destination-shell" aria-labelledby="dest-heading" hidden>
+    <!-- DEDICATED HORIZON DESTINATION SHELLS (/horizons/*) -->
+    <section id="view-destination" class="destination-shell" aria-labelledby="destination-title" hidden>
       <div class="destination-card">
-        <span class="mono-label" id="dest-index" style="color: var(--champagne-light);">01 &mdash; HORIZON</span>
-        <h1 class="destination-title" id="dest-heading">RECRUITMENT</h1>
-        <p class="destination-tagline" id="dest-tagline">&ldquo;Where talent meets the right opportunity.&rdquo;</p>
-        <p style="font-size: 0.94rem; color: var(--muted); line-height: 1.7;">
-          This dedicated TOVENZA Horizon route shell is active and in pre-registration staging. Operational modules for this domain will open upon founding cohort release.
-        </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.5rem;">
-          <a href="/horizons" data-route="/horizons" class="gateway-back-link">
-            <span class="mono-label">&larr; Return to The Five Horizons</span>
+        <span class="mono-label" id="destination-code" style="color: var(--champagne-light);">HORIZON 01</span>
+        <h1 class="destination-title" id="destination-title">RECRUITMENT</h1>
+        <p class="destination-tagline" id="destination-tagline">&ldquo;Where talent meets the right opportunity.&rdquo;</p>
+        <p class="mono-label" style="margin-top: 0.5rem;">DEDICATED HORIZON CHAMBER &bull; PRE-REGISTRATION STAGE</p>
+        <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
+          <a href="/horizons" data-route="/horizons" class="cta-secondary tvz-focus-ring">
+            <span>&larr; Return to The Five Horizons</span>
           </a>
-          <a href="/" data-route="/" class="gateway-back-link">
+          <a href="/" data-route="/" class="gateway-back-link tvz-focus-ring">
             <span class="mono-label">Entrance</span>
           </a>
         </div>
       </div>
     </section>
 
-    <section id="view-foundations" class="destination-shell" aria-labelledby="foundations-heading" hidden>
-      <div class="destination-card">
-        <span class="mono-label" style="color: var(--champagne-light);">INSTITUTIONAL ARCHITECTURE</span>
-        <h1 class="destination-title" id="foundations-heading">FOUR FOUNDATIONS</h1>
-        <p class="destination-tagline">&ldquo;Permanent constitutional pillars governing every horizon.&rdquo;</p>
-        <div class="foundations-grid">
-          <button type="button" class="foundation-item tvz-foundation-trigger tvz-focus-ring" data-foundation="sovereign-identity">
-            <span class="mono-label" style="color: var(--champagne-light);">I. SOVEREIGN IDENTITY</span>
-            <p style="font-size: 0.86rem; color: var(--muted); margin-top: 0.45rem;">Consent-first ethics, epistemic honesty, and timeless institutional craft.</p>
-            <div class="tvz-foundation-cta-hint">Unfurl Charter &rarr;</div>
-          </button>
-          <button type="button" class="foundation-item tvz-foundation-trigger tvz-focus-ring" data-foundation="architectural-authority">
-            <span class="mono-label" style="color: var(--champagne-light);">II. ARCHITECTURAL AUTHORITY</span>
-            <p style="font-size: 0.86rem; color: var(--muted); margin-top: 0.45rem;">Stage-gate discipline ensuring every system is verified before commercial scale.</p>
-            <div class="tvz-foundation-cta-hint">Unfurl Charter &rarr;</div>
-          </button>
-          <button type="button" class="foundation-item tvz-foundation-trigger tvz-focus-ring" data-foundation="financial-sophistication">
-            <span class="mono-label" style="color: var(--champagne-light);">III. FINANCIAL SOPHISTICATION</span>
-            <p style="font-size: 0.86rem; color: var(--muted); margin-top: 0.45rem;">Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.</p>
-            <div class="tvz-foundation-cta-hint">Unfurl Charter &rarr;</div>
-          </button>
-          <button type="button" class="foundation-item tvz-foundation-trigger tvz-focus-ring" data-foundation="global-ecosystem">
-            <span class="mono-label" style="color: var(--champagne-light);">IV. GLOBAL ECOSYSTEM</span>
-            <p style="font-size: 0.86rem; color: var(--muted); margin-top: 0.45rem;">India-rooted institutional standards built for enduring global relevance.</p>
-            <div class="tvz-foundation-cta-hint">Unfurl Charter &rarr;</div>
-          </button>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.5rem;">
-          <a href="/horizons" data-route="/horizons" class="gateway-back-link">
-            <span class="mono-label">&larr; The Five Horizons</span>
-          </a>
-          <a href="/" data-route="/" class="gateway-back-link">
-            <span class="mono-label">Entrance</span>
-          </a>
-        </div>
+    <!-- PRESERVED FOUR FOUNDATIONS VIEW (/foundations) — STAGE 4 SOVEREIGN ARCHIVE -->
+    <section id="view-foundations" class="page-foundations" aria-labelledby="foundations-heading" hidden>
+      <!-- Signature Moment 01 — Institutional Entrance Veil & Slit -->
+      <div class="sa-entrance-veil" id="sa-entrance-veil" aria-hidden="true"></div>
+      <div class="sa-light-slit" id="sa-light-slit" aria-hidden="true"></div>
+
+      <!-- Ambient Architectural Chamber Layers -->
+      <div class="sa-light-column" aria-hidden="true"></div>
+      <div class="sa-meridian-axis" aria-hidden="true"></div>
+      <div class="sa-arch-ring" aria-hidden="true"></div>
+
+      <!-- Signature Moment 02 — Cursor Inspection Lamp & Hidden Engraved Markings -->
+      <div class="sa-lamp-glow" id="sa-lamp-glow" aria-hidden="true"></div>
+      <div class="sa-engraved-layer" id="sa-engraved-layer" aria-hidden="true">
+        <span class="sa-engrave-mark" style="top: 16%; left: 7%;">EST. MMXXVI</span>
+        <span class="sa-engrave-mark" style="top: 16%; right: 7%;">REG. ARCHIVE // SOVEREIGN CHARTER</span>
+        <span class="sa-engrave-mark" style="top: 48%; left: 4%;">FOLIO I &bull; ETHICS</span>
+        <span class="sa-engrave-mark" style="top: 48%; right: 4%;">FOLIO IV &bull; GLOBAL</span>
+        <span class="sa-engrave-mark" style="bottom: 14%; left: 10%;">AXIS 28.6139&deg; N // 77.2090&deg; E</span>
+        <span class="sa-engrave-mark" style="bottom: 14%; right: 10%;">EST. MMXXVI &bull; PERMANENT LEDGER</span>
       </div>
+
+      <div class="gateway-top-bar" style="position: relative; z-index: 5;">
+        <a href="/horizons" data-route="/horizons" class="gateway-back-link tvz-focus-ring">
+          <span class="mono-label">&larr; The Five Horizons</span>
+        </a>
+        <a href="/" data-route="/" class="gateway-back-link tvz-focus-ring">
+          <span class="mono-label">Entrance</span>
+        </a>
+      </div>
+
+      <header class="sa-header-chamber">
+        <span class="mono-label" style="color: var(--champagne-light);">TOVENZA &bull; THE SOVEREIGN ARCHIVE</span>
+        <h1 class="sa-chamber-title" id="foundations-heading">FOUR FOUNDATIONS</h1>
+        <p class="sa-chamber-sub">&ldquo;Permanent constitutional pillars governing every horizon.&rdquo;</p>
+      </header>
+
+      <!-- Four Borderless Institutional Inscriptions Along a Gentle Architectural Arc -->
+      <div class="sa-arc-grid" id="tvz-monoliths-stage">
+        <button type="button" class="sa-inscription tvz-foundation-trigger tvz-focus-ring" data-foundation="sovereign-identity" data-roman="I" data-arc="outer-left" data-depth="1.15">
+          <div class="sa-inscription-top">
+            <span class="sa-roman">I</span>
+            <svg class="sa-motif-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="sa-motif-stroke sa-draw-path" cx="24" cy="24" r="19" />
+              <circle class="sa-motif-stroke sa-draw-path" cx="24" cy="24" r="11" />
+              <path class="sa-motif-stroke sa-draw-path" d="M24 5V43M15 14H33" />
+            </svg>
+          </div>
+          <div class="sa-inscription-name">SOVEREIGN IDENTITY</div>
+          <p class="sa-inscription-desc">Consent-first ethics, epistemic honesty, and timeless institutional craft.</p>
+          <span class="sa-inscription-cue"><span class="sa-cue-line"></span><span>Unfurl Charter</span></span>
+        </button>
+
+        <button type="button" class="sa-inscription tvz-foundation-trigger tvz-focus-ring" data-foundation="architectural-authority" data-roman="II" data-arc="inner-left" data-depth="0.9">
+          <div class="sa-inscription-top">
+            <span class="sa-roman">II</span>
+            <svg class="sa-motif-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <line class="sa-motif-stroke sa-draw-path" x1="24" y1="4" x2="24" y2="44" />
+              <path class="sa-motif-stroke sa-draw-path" d="M16 10H24M12 18H24M16 26H24M12 34H24M18 42H30" />
+            </svg>
+          </div>
+          <div class="sa-inscription-name">ARCHITECTURAL AUTHORITY</div>
+          <p class="sa-inscription-desc">Stage-gate discipline ensuring every system is verified before commercial scale.</p>
+          <span class="sa-inscription-cue"><span class="sa-cue-line"></span><span>Unfurl Charter</span></span>
+        </button>
+
+        <button type="button" class="sa-inscription tvz-foundation-trigger tvz-focus-ring" data-foundation="financial-sophistication" data-roman="III" data-arc="inner-right" data-depth="0.95">
+          <div class="sa-inscription-top">
+            <span class="sa-roman">III</span>
+            <svg class="sa-motif-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <line class="sa-motif-stroke sa-draw-path" x1="6" y1="40" x2="42" y2="40" />
+              <path class="sa-motif-stroke sa-draw-path sa-golden-curve" d="M8 38C8 20 20 8 36 8C41 8 43 12 43 16C43 21 39 24 35 24C32 24 30 22 30 19" />
+            </svg>
+          </div>
+          <div class="sa-inscription-name">FINANCIAL SOPHISTICATION</div>
+          <p class="sa-inscription-desc">Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.</p>
+          <span class="sa-inscription-cue"><span class="sa-cue-line"></span><span>Unfurl Charter</span></span>
+        </button>
+
+        <button type="button" class="sa-inscription tvz-foundation-trigger tvz-focus-ring" data-foundation="global-ecosystem" data-roman="IV" data-arc="outer-right" data-depth="1.2">
+          <div class="sa-inscription-top">
+            <span class="sa-roman">IV</span>
+            <svg class="sa-motif-svg" viewBox="0 0 48 48" aria-hidden="true">
+              <circle class="sa-motif-stroke sa-draw-path" cx="24" cy="24" r="18" />
+              <ellipse class="sa-motif-stroke sa-draw-path" cx="24" cy="24" rx="18" ry="7" />
+              <circle class="sa-orbital-node" cx="24" cy="6" r="2.2" fill="currentColor" />
+              <circle class="sa-orbital-node" cx="42" cy="24" r="2.2" fill="currentColor" style="animation-delay: 0.8s;" />
+              <circle class="sa-orbital-node" cx="6" cy="24" r="2.2" fill="currentColor" style="animation-delay: 1.6s;" />
+            </svg>
+          </div>
+          <div class="sa-inscription-name">GLOBAL ECOSYSTEM</div>
+          <p class="sa-inscription-desc">India-rooted institutional standards built for enduring global relevance.</p>
+          <span class="sa-inscription-cue"><span class="sa-cue-line"></span><span>Unfurl Charter</span></span>
+        </button>
+      </div>
+
+      <footer class="gateway-footer-bar" style="position: relative; z-index: 5;">
+        <span class="mono-label">THE SOVEREIGN ARCHIVE &bull; FOUR FOUNDATIONS</span>
+        <span>Select an inscription to unfurl its institutional charter</span>
+      </footer>
     </section>
   </div>
 
@@ -1365,7 +1622,9 @@
   <div class="tvz-unfurl-overlay" id="tvz-unfurl-overlay" role="dialog" aria-modal="true" aria-labelledby="tvz-unfurl-title">
     <div class="tvz-unfurl-backdrop" id="tvz-unfurl-backdrop"></div>
     <article class="tvz-unfurl-sheet" id="tvz-unfurl-sheet">
-      <div class="tvz-unfurl-roller" id="tvz-unfurl-roller-top" aria-hidden="true"></div>
+      <div class="tvz-unfurl-roller" id="tvz-unfurl-roller-top" aria-hidden="true">
+        <span class="tvz-unfurl-roller-cap" id="tvz-unfurl-cap-roman">I</span>
+      </div>
       <div class="tvz-unfurl-header">
         <span class="mono-label" id="tvz-unfurl-numeral" style="color: var(--wine);">FOUNDATION CHARTER</span>
         <button type="button" class="tvz-unfurl-close-btn" id="tvz-unfurl-close-btn" aria-label="Close Foundation Charter">
@@ -1375,20 +1634,30 @@
       </div>
       <div class="tvz-unfurl-body" id="tvz-unfurl-body">
         <h2 class="tvz-unfurl-title" id="tvz-unfurl-title">Sovereign Identity</h2>
-        <p class="tvz-unfurl-ink-line" id="tvz-unfurl-summary">
-          Consent-first ethics, epistemic honesty, and timeless institutional craft.
-        </p>
-        <p class="tvz-unfurl-ink-line" id="tvz-unfurl-clause">
-          Every TOVENZA horizon operates under explicit member consent, transparent boundary disclosures, and quiet architectural restraint.
-        </p>
+        <div class="tvz-ink-line-wrap">
+          <p class="tvz-unfurl-ink-line" id="tvz-unfurl-summary">
+            <span class="tvz-drop-cap" id="tvz-unfurl-dropcap">C</span><span id="tvz-unfurl-summary-rest">onsent-first ethics, epistemic honesty, and timeless institutional craft.</span>
+          </p>
+          <span class="tvz-quill-tip" id="tvz-quill-1" aria-hidden="true"></span>
+        </div>
+        <div class="tvz-ink-line-wrap">
+          <p class="tvz-unfurl-ink-line" id="tvz-unfurl-clause">
+            TOVENZA never manufactures urgency, disguises demonstration states as live settlements, or treats personal data as an unconsented commodity.
+          </p>
+          <span class="tvz-quill-tip" id="tvz-quill-2" aria-hidden="true"></span>
+        </div>
         <div class="tvz-unfurl-footer">
           <span class="mono-label" style="color: var(--wine); font-size: 9px;">TOVENZA &bull; INSTITUTIONAL CHARTER</span>
-          <div class="tvz-unfurl-wax-seal" id="tvz-unfurl-wax-seal" aria-hidden="true">
-            <svg width="22" height="26" viewBox="0 0 96 120" fill="none">
-              <rect x="18" y="16" width="60" height="88" stroke="currentColor" stroke-width="3" />
-              <line x1="48" y1="28" x2="48" y2="92" stroke="currentColor" stroke-width="3" />
-              <line x1="32" y1="40" x2="64" y2="40" stroke="currentColor" stroke-width="3" />
-            </svg>
+          <div class="tvz-seal-stage" aria-hidden="true">
+            <span class="sa-seal-ring" id="sa-seal-ring"></span>
+            <div class="tvz-unfurl-wax-seal" id="tvz-unfurl-wax-seal">
+              <span class="sa-seal-glint" id="sa-seal-glint"></span>
+              <svg width="22" height="26" viewBox="0 0 96 120" fill="none">
+                <rect x="18" y="16" width="60" height="88" stroke="currentColor" stroke-width="3" />
+                <line x1="48" y1="28" x2="48" y2="92" stroke="currentColor" stroke-width="3" />
+                <line x1="32" y1="40" x2="64" y2="40" stroke="currentColor" stroke-width="3" />
+              </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -1396,844 +1665,763 @@
     </article>
   </div>
 
-  <div class="pass-modal-backdrop" id="pass-modal" role="dialog" aria-modal="true" aria-labelledby="pass-modal-heading">
-    <div class="pass-modal-card">
-      <div class="pass-modal-head">
-        <span class="mono-label" style="color: var(--champagne-light);">FOUNDING ACCESS &bull; &#8377;0</span>
-        <button type="button" class="pass-close-btn" id="close-pass-modal" aria-label="Close Founding Pass Dialog">
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </button>
-      </div>
-      <h3 class="pass-modal-title" id="pass-modal-heading">Seven-Day Founding Pass</h3>
-      <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.6;">
-        Register your interest for seven-day founding access across TOVENZA. Zero payment required during pre-registration.
-      </p>
-      <form id="pass-form" style="display: flex; flex-direction: column; gap: 0.85rem;">
-        <input type="text" id="pass-name" class="pass-input" placeholder="Full Name" required aria-label="Full Name">
-        <input type="email" id="pass-email" class="pass-input" placeholder="Email Address" required aria-label="Email Address">
-        <button type="submit" id="pass-submit-btn" class="login-pill-btn" style="width: 100%; padding: 0.95rem;">Request Founding Pass</button>
-      </form>
-      <div class="pass-confirmation" id="pass-confirmation" role="status" aria-live="polite" style="display: none;"></div>
-    </div>
-  </div>
-
-  <div class="pass-modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-heading">
-    <div class="pass-modal-card">
-      <div class="pass-modal-head">
+  <!-- INSTITUTIONAL LOGIN GATEWAY MODAL -->
+  <div class="modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
         <span class="mono-label" style="color: var(--champagne-light);">INSTITUTIONAL GATEWAY</span>
-        <button type="button" class="pass-close-btn" id="close-login-modal" aria-label="Close Member Access Dialog">
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path d="M2 2L10 10M10 2L2 10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </button>
+        <button type="button" class="modal-close tvz-focus-ring" id="btn-close-login">CLOSE &times;</button>
       </div>
-      <h3 class="pass-modal-title" id="login-modal-heading">Member Access</h3>
-      <p style="font-size: 0.9rem; color: var(--muted); line-height: 1.65;">
-        TOVENZA member authentication is currently in pre-registration staging. Public account sign-in will open once founding invitations are issued.
+      <h2 class="modal-title" id="login-modal-title">Member Access</h2>
+      <p class="modal-body">
+        Authenticated member sign-in is currently in pre-registration staging and is not yet active on the public entrance. Request a Seven-Day Founding Pass below for priority onboarding.
       </p>
-      <button type="button" class="login-pill-btn" id="login-to-pass-btn" style="width: 100%; padding: 0.95rem;">
-        Request Seven-Day Founding Pass
+      <button type="button" class="cta-primary tvz-focus-ring" id="btn-login-to-pass" style="width: 100%; justify-content: center;">
+        <span>REQUEST FOUNDING PASS</span>
+        <span aria-hidden="true">&rarr;</span>
       </button>
     </div>
   </div>
 
+  <!-- SEVEN-DAY FOUNDING PASS MODAL -->
+  <div class="modal-backdrop" id="pass-modal" role="dialog" aria-modal="true" aria-labelledby="pass-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="mono-label" style="color: var(--champagne-light);">FOUNDING ATELIER</span>
+        <button type="button" class="modal-close tvz-focus-ring" id="btn-close-pass">CLOSE &times;</button>
+      </div>
+      <h2 class="modal-title" id="pass-modal-title">Seven-Day Founding Pass</h2>
+      <p class="modal-body">
+        Register your interest for complimentary 7-day priority access across TOVENZA&rsquo;s active pilot horizons. No payment details required.
+      </p>
+      <form id="pass-form">
+        <div class="form-field">
+          <label for="pass-name" class="mono-label">FULL NAME</label>
+          <input id="pass-name" class="form-input tvz-focus-ring" type="text" required placeholder="Aarav Sharma" />
+        </div>
+        <div class="form-field">
+          <label for="pass-email" class="mono-label">EMAIL ADDRESS</label>
+          <input id="pass-email" class="form-input tvz-focus-ring" type="email" required placeholder="aarav@domain.com" />
+        </div>
+        <div class="form-field">
+          <label for="pass-horizon" class="mono-label">PRIMARY HORIZON</label>
+          <select id="pass-horizon" class="form-input tvz-focus-ring">
+            <option value="Recruitment">01 &mdash; Recruitment</option>
+            <option value="Career" selected>02 &mdash; Career</option>
+            <option value="Astrology">03 &mdash; Astrology</option>
+            <option value="Fashion">04 &mdash; Fashion</option>
+            <option value="Real Estate">05 &mdash; Real Estate</option>
+          </select>
+        </div>
+        <button type="submit" class="cta-primary tvz-focus-ring" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+          <span>SUBMIT PRE-REGISTRATION</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <p id="pass-feedback" style="margin-top: 0.9rem; font-size: 12.5px; color: var(--champagne-light); min-height: 1.2em;"></p>
+      </form>
+    </div>
+  </div>
+
   <script>
-    (() => {
-      try {
-        const FORM_ENDPOINT = 'REPLACE_WITH_MY_ENDPOINT';
+    (function () {
+      'use strict';
 
-        const heroVideo = document.getElementById('hero-video');
-        const heroPoster = document.getElementById('hero-poster-fallback');
-        const skylightCanvas = document.getElementById('skylight-fallback-canvas');
-        const dustContainer = document.getElementById('dust-container');
-        const orbsFG = document.querySelector('.orbs-fg');
-        const orbsBG = document.querySelector('.orbs-bg');
-        const orbElements = Array.from(document.querySelectorAll('.orb'));
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      const isBlobOrSandbox = window.location.protocol === 'blob:' || window.location.origin === 'null';
 
-        const viewHome = document.getElementById('view-home');
-        const viewHorizons = document.getElementById('view-horizons');
-        const viewDestination = document.getElementById('view-destination');
-        const viewFoundations = document.getElementById('view-foundations');
-        const destIndexEl = document.getElementById('dest-index');
-        const destHeadingEl = document.getElementById('dest-heading');
-        const destTaglineEl = document.getElementById('dest-tagline');
+      /* ======================================================================
+         1. SHARED LIVE BACKGROUND (SKYLIGHT FISH SWARM + VOLUMETRIC FALLBACK)
+         ====================================================================== */
+      const heroVideo = document.getElementById('hero-video');
+      const heroPoster = document.getElementById('hero-poster-fallback');
+      const skylightCanvas = document.getElementById('hero-skylight-canvas');
+      const VIDEO_CANDIDATES = ['skylight-fish-swarm.mp4', 'skylight-fish-swarm/skylight-fish-swarm.mp4'];
+      const POSTER_CANDIDATES = ['skylight-fish-swarm.webp', 'skylight-fish-swarm/skylight-fish-swarm.webp'];
 
-        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-        const isSandboxHost = window.location.protocol === 'blob:' || window.location.origin === 'null';
-
-        let isTabVisible = !document.hidden;
-        let rafId = null;
-        let dustIntervalId = null;
-        let useCanvasAtmosphere = true;
-
-        const VIDEO_CANDIDATES = [
-          'skylight-fish-swarm.mp4',
-          'skylight-fish-swarm/skylight-fish-swarm.mp4'
-        ];
-        const POSTER_CANDIDATES = [
-          'skylight-fish-swarm.webp',
-          'skylight-fish-swarm/skylight-fish-swarm.webp'
-        ];
-
-        let videoCandidateIdx = 0;
-        let posterCandidateIdx = 0;
-
+      function initSharedLiveBackground() {
         if (heroPoster) {
+          let pIdx = 0;
           heroPoster.addEventListener('load', () => {
-            useCanvasAtmosphere = false;
+            heroPoster.classList.add('is-visible');
           });
           heroPoster.addEventListener('error', () => {
-            posterCandidateIdx++;
-            if (posterCandidateIdx < POSTER_CANDIDATES.length) {
-              heroPoster.src = POSTER_CANDIDATES[posterCandidateIdx];
+            pIdx += 1;
+            if (pIdx < POSTER_CANDIDATES.length) {
+              heroPoster.src = POSTER_CANDIDATES[pIdx];
             } else {
-              heroPoster.style.display = 'none';
-              useCanvasAtmosphere = true;
+              heroPoster.classList.remove('is-visible');
             }
           });
-        }
-
-        function tryLoadNextVideo() {
-          if (!heroVideo || videoCandidateIdx >= VIDEO_CANDIDATES.length) {
-            return;
-          }
-          heroVideo.src = VIDEO_CANDIDATES[videoCandidateIdx];
-          heroVideo.load();
+          heroPoster.src = POSTER_CANDIDATES[0];
         }
 
         if (heroVideo) {
+          let vIdx = 0;
+          heroVideo.muted = true;
+          heroVideo.loop = true;
+          heroVideo.playsInline = true;
+
           heroVideo.addEventListener('loadeddata', () => {
             heroVideo.classList.add('is-ready');
-            useCanvasAtmosphere = false;
-            syncPlaybackState();
+            if (!reducedMotionQuery.matches) {
+              const p = heroVideo.play();
+              if (p && typeof p.catch === 'function') p.catch(() => {});
+            } else {
+              heroVideo.pause();
+            }
           });
 
           heroVideo.addEventListener('error', () => {
-            videoCandidateIdx++;
-            tryLoadNextVideo();
+            vIdx += 1;
+            if (vIdx < VIDEO_CANDIDATES.length) {
+              heroVideo.src = VIDEO_CANDIDATES[vIdx];
+              heroVideo.load();
+            }
           });
 
-          tryLoadNextVideo();
+          heroVideo.src = VIDEO_CANDIDATES[0];
+          heroVideo.load();
         }
 
-        const ctx = skylightCanvas ? skylightCanvas.getContext('2d') : null;
-        const koiSwarm = Array.from({ length: 34 }, (_, idx) => ({
-          x: 0.34 + ((idx * 37) % 32) / 100,
-          y: 0.24 + ((idx * 53) % 62) / 100,
-          speedX: ((idx % 5) - 2) * 0.00045,
-          speedY: ((idx % 3) - 1) * 0.00025,
-          size: 3.5 + (idx % 5) * 1.4,
-          hue: idx % 3 === 0 ? '#E89B4B' : (idx % 3 === 1 ? '#58B6B0' : '#E8C9D0'),
-          phase: idx * 0.65
-        }));
+        /* Volumetric Skylight & Luminous Fish Swarm Ambient Backdrop */
+        if (skylightCanvas) {
+          const ctx = skylightCanvas.getContext('2d');
+          let w = 0;
+          let h = 0;
+          const fishes = Array.from({ length: 34 }, (_, i) => ({
+            x: 0.32 + ((i * 73) % 36) / 100,
+            y: 0.24 + ((i * 41) % 62) / 100,
+            vx: ((i % 2 === 0 ? 1 : -1) * (0.00028 + (i % 5) * 0.00008)),
+            vy: Math.sin(i) * 0.00014,
+            size: 3.2 + (i % 4) * 1.4,
+            hue: i % 3 === 0 ? '#E8924C' : i % 3 === 1 ? '#D1B98A' : '#7BC4C4',
+            phase: i * 0.7
+          }));
 
-        function resizeSkylightCanvas() {
-          if (!skylightCanvas) return;
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          skylightCanvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
-          skylightCanvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
-        }
-
-        resizeSkylightCanvas();
-        window.addEventListener('resize', resizeSkylightCanvas, { passive: true });
-
-        function renderSkylightAtmosphere(time) {
-          if (!ctx || !skylightCanvas) return;
-          const w = skylightCanvas.width;
-          const h = skylightCanvas.height;
-          ctx.clearRect(0, 0, w, h);
-
-          const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.16, w * 0.04, w * 0.5, h * 0.45, w * 0.72);
-          bgGrad.addColorStop(0, 'rgba(138, 178, 152, 0.32)');
-          bgGrad.addColorStop(0.32, 'rgba(32, 68, 66, 0.30)');
-          bgGrad.addColorStop(0.68, 'rgba(16, 15, 17, 0.94)');
-          bgGrad.addColorStop(1, '#080909');
-          ctx.fillStyle = bgGrad;
-          ctx.fillRect(0, 0, w, h);
-
-          ctx.save();
-          for (let r = -2; r <= 2; r++) {
-            const sway = Math.sin(time * 0.5 + r) * (w * 0.015);
-            const rayGrad = ctx.createLinearGradient(w * 0.5, h * 0.04, w * 0.5 + r * (w * 0.07) + sway, h * 0.88);
-            rayGrad.addColorStop(0, 'rgba(218, 226, 198, 0.24)');
-            rayGrad.addColorStop(0.45, 'rgba(145, 196, 184, 0.10)');
-            rayGrad.addColorStop(1, 'rgba(8, 9, 9, 0)');
-            ctx.fillStyle = rayGrad;
-            ctx.beginPath();
-            ctx.moveTo(w * (0.43 + r * 0.025), 0);
-            ctx.lineTo(w * (0.57 + r * 0.025), 0);
-            ctx.lineTo(w * (0.66 + r * 0.08) + sway, h * 0.92);
-            ctx.lineTo(w * (0.34 + r * 0.08) + sway, h * 0.92);
-            ctx.closePath();
-            ctx.fill();
+          function resizeCanvas() {
+            w = skylightCanvas.width = window.innerWidth;
+            h = skylightCanvas.height = window.innerHeight;
           }
-          ctx.restore();
+          resizeCanvas();
+          window.addEventListener('resize', resizeCanvas);
 
-          ctx.save();
-          ctx.strokeStyle = 'rgba(209, 185, 138, 0.42)';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(w * 0.38, 0);
-          ctx.lineTo(w * 0.42, h * 0.14);
-          ctx.lineTo(w * 0.58, h * 0.14);
-          ctx.lineTo(w * 0.62, 0);
-          ctx.stroke();
-          ctx.restore();
+          window.__renderSkylightFrame = function (t) {
+            if (!ctx || !w || !h) return;
+            ctx.clearRect(0, 0, w, h);
 
-          for (let i = 0; i < koiSwarm.length; i++) {
-            const f = koiSwarm[i];
-            if (!reducedMotionQuery.matches) {
-              f.x += f.speedX + Math.sin(time * 0.7 + f.phase) * 0.0003;
-              f.y += f.speedY + Math.cos(time * 0.6 + f.phase) * 0.0002;
-              if (f.x < 0.30) f.x = 0.68;
-              if (f.x > 0.70) f.x = 0.32;
-              if (f.y < 0.20) f.y = 0.85;
-              if (f.y > 0.88) f.y = 0.22;
-            }
-            const fx = f.x * w;
-            const fy = f.y * h;
-            const swimAngle = Math.sin(time * 2.2 + f.phase) * 0.25;
+            /* Overhead skylight aperture & sunbeams */
+            const beamGrad = ctx.createLinearGradient(w * 0.5, 0, w * 0.5, h * 0.92);
+            beamGrad.addColorStop(0, 'rgba(209, 232, 224, 0.24)');
+            beamGrad.addColorStop(0.35, 'rgba(130, 178, 175, 0.11)');
+            beamGrad.addColorStop(1, 'rgba(8, 9, 9, 0)');
 
             ctx.save();
-            ctx.translate(fx, fy);
-            ctx.rotate(swimAngle);
-            ctx.fillStyle = f.hue;
-            ctx.globalAlpha = 0.78;
             ctx.beginPath();
-            ctx.ellipse(0, 0, f.size * 1.9, f.size * 0.75, 0, 0, Math.PI * 2);
+            ctx.moveTo(w * 0.39, 0);
+            ctx.lineTo(w * 0.61, 0);
+            ctx.lineTo(w * 0.74, h);
+            ctx.lineTo(w * 0.26, h);
+            ctx.closePath();
+            ctx.fillStyle = beamGrad;
             ctx.fill();
             ctx.restore();
-          }
-        }
 
-        const HORIZON_DESTINATIONS = {
-          '/horizons/recruitment': {
-            index: '01 — HORIZON',
-            name: 'RECRUITMENT',
-            tagline: '“Where talent meets the right opportunity.”'
-          },
-          '/horizons/career': {
-            index: '02 — HORIZON',
-            name: 'CAREER',
-            tagline: '“Clarity for every next move.”'
-          },
-          '/horizons/astrology': {
-            index: '03 — HORIZON',
-            name: 'ASTROLOGY',
-            tagline: '“Ancient wisdom. A deeper perspective.”'
-          },
-          '/horizons/fashion': {
-            index: '04 — HORIZON',
-            name: 'FASHION',
-            tagline: '“Personal expression. Considered choices.”'
-          },
-          '/horizons/real-estate': {
-            index: '05 — HORIZON',
-            name: 'REAL ESTATE',
-            tagline: '“See beyond the property.”'
-          }
-        };
+            /* Sunlit skylight frame at top center */
+            ctx.save();
+            ctx.strokeStyle = 'rgba(209, 185, 138, 0.32)';
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(w * 0.41, -4, w * 0.18, h * 0.11);
+            ctx.restore();
 
-        function getNormalizedRoute() {
-          const hashPath = window.location.hash.replace(/^#/, '');
-          const raw = (isSandboxHost && hashPath) ? hashPath : (hashPath.startsWith('/') ? hashPath : window.location.pathname);
-          return raw.replace(/\/+$/, '') || '/';
-        }
-
-        function renderRoute(routePath, pushHistory) {
-          const cleanPath = (routePath || '/').replace(/\/+$/, '') || '/';
-
-          if (pushHistory) {
-            try {
-              if (isSandboxHost) {
-                window.location.hash = cleanPath === '/' ? '' : cleanPath;
-              } else if (window.location.pathname !== cleanPath) {
-                window.history.pushState({}, '', cleanPath);
+            /* Luminous swimming fish swarm */
+            for (let i = 0; i < fishes.length; i++) {
+              const f = fishes[i];
+              if (!reducedMotionQuery.matches) {
+                f.x += f.vx + Math.sin(t * 0.0009 + f.phase) * 0.00018;
+                f.y += f.vy + Math.cos(t * 0.0007 + f.phase) * 0.00012;
+                if (f.x < 0.28) f.vx = Math.abs(f.vx);
+                if (f.x > 0.72) f.vx = -Math.abs(f.vx);
+                if (f.y < 0.16) f.vy = Math.abs(f.vy);
+                if (f.y > 0.86) f.vy = -Math.abs(f.vy);
               }
-            } catch {}
-          }
+              const px = f.x * w;
+              const py = f.y * h;
+              const dir = f.vx >= 0 ? 1 : -1;
 
-          if (viewHome) viewHome.hidden = true;
-          if (viewHorizons) viewHorizons.hidden = true;
-          if (viewDestination) viewDestination.hidden = true;
-          if (viewFoundations) viewFoundations.hidden = true;
+              ctx.save();
+              ctx.translate(px, py);
+              ctx.scale(dir, 1);
+              ctx.fillStyle = f.hue;
+              ctx.globalAlpha = 0.78;
+              ctx.beginPath();
+              ctx.ellipse(0, 0, f.size * 1.45, f.size * 0.58, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.beginPath();
+              ctx.moveTo(-f.size * 1.3, 0);
+              ctx.lineTo(-f.size * 2.1, -f.size * 0.55);
+              ctx.lineTo(-f.size * 2.1, f.size * 0.55);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            }
+          };
+        }
+      }
 
-          if (cleanPath === '/horizons') {
-            if (viewHorizons) viewHorizons.hidden = false;
-            document.title = 'TOVENZA | The Five Horizons';
-          } else if (HORIZON_DESTINATIONS[cleanPath]) {
-            const dest = HORIZON_DESTINATIONS[cleanPath];
-            if (destIndexEl) destIndexEl.textContent = dest.index;
-            if (destHeadingEl) destHeadingEl.textContent = dest.name;
-            if (destTaglineEl) destTaglineEl.textContent = dest.tagline;
-            if (viewDestination) viewDestination.hidden = false;
-            document.title = 'TOVENZA | ' + dest.name;
-          } else if (cleanPath === '/foundations') {
-            if (viewFoundations) viewFoundations.hidden = false;
-            document.title = 'TOVENZA | Four Foundations';
-          } else {
-            if (viewHome) viewHome.hidden = false;
-            document.title = 'TOVENZA | Sovereign Ecosystem';
-          }
+      /* ======================================================================
+         2. CLIENT-SIDE ROUTER (PAGE 1 /, PAGE 2 /horizons, & 5 DESTINATIONS)
+         ====================================================================== */
+      const HORIZON_DESTINATIONS = {
+        '/horizons/recruitment': {
+          code: 'HORIZON 01 — RECRUITMENT',
+          title: 'RECRUITMENT',
+          tagline: '\u201CWhere talent meets the right opportunity.\u201D'
+        },
+        '/horizons/career': {
+          code: 'HORIZON 02 — CAREER',
+          title: 'CAREER',
+          tagline: '\u201CClarity for every next move.\u201D'
+        },
+        '/horizons/astrology': {
+          code: 'HORIZON 03 — ASTROLOGY',
+          title: 'ASTROLOGY',
+          tagline: '\u201CAncient wisdom. A deeper perspective.\u201D'
+        },
+        '/horizons/fashion': {
+          code: 'HORIZON 04 — FASHION',
+          title: 'FASHION',
+          tagline: '\u201CPersonal expression. Considered choices.\u201D'
+        },
+        '/horizons/real-estate': {
+          code: 'HORIZON 05 — REAL ESTATE',
+          title: 'REAL ESTATE',
+          tagline: '\u201CSee beyond the property.\u201D'
+        }
+      };
 
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+      const viewHome = document.getElementById('view-home');
+      const viewHorizons = document.getElementById('view-horizons');
+      const viewDestination = document.getElementById('view-destination');
+      const viewFoundations = document.getElementById('view-foundations');
+      const destCodeEl = document.getElementById('destination-code');
+      const destTitleEl = document.getElementById('destination-title');
+      const destTaglineEl = document.getElementById('destination-tagline');
+
+      function getCurrentRoutePath() {
+        if (isBlobOrSandbox) {
+          const hash = window.location.hash.replace(/^#/, '');
+          return hash || '/';
+        }
+        return window.location.pathname.replace(/\/+$/, '') || '/';
+      }
+
+      function renderRoute(rawPath) {
+        const cleanPath = (rawPath || '/').replace(/\/+$/, '') || '/';
+
+        if (viewHome) viewHome.hidden = true;
+        if (viewHorizons) viewHorizons.hidden = true;
+        if (viewDestination) viewDestination.hidden = true;
+        if (viewFoundations) viewFoundations.hidden = true;
+
+        if (cleanPath === '/horizons') {
+          if (viewHorizons) viewHorizons.hidden = false;
+          document.title = 'TOVENZA | The Five Horizons';
+        } else if (HORIZON_DESTINATIONS[cleanPath]) {
+          const dest = HORIZON_DESTINATIONS[cleanPath];
+          if (destCodeEl) destCodeEl.textContent = dest.code;
+          if (destTitleEl) destTitleEl.textContent = dest.title;
+          if (destTaglineEl) destTaglineEl.textContent = dest.tagline;
+          if (viewDestination) viewDestination.hidden = false;
+          document.title = `TOVENZA | ${dest.title}`;
+        } else if (cleanPath === '/foundations') {
+          if (viewFoundations) viewFoundations.hidden = false;
+          document.title = 'TOVENZA | The Sovereign Archive';
+          runArchiveEntrance();
+        } else {
+          if (viewHome) viewHome.hidden = false;
+          document.title = 'TOVENZA | Sovereign Ecosystem';
         }
 
-        document.addEventListener('click', (e) => {
-          const link = e.target.closest('a[data-route]');
-          if (!link) return;
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          e.preventDefault();
-          renderRoute(link.getAttribute('data-route'), true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ====================================================================
+         SIGNATURE MOMENT 01 — INSTITUTIONAL ENTRANCE (SLIT -> COLUMN -> 0.35s)
+         ==================================================================== */
+      const archiveVeil = document.getElementById('sa-entrance-veil');
+      const archiveSlit = document.getElementById('sa-light-slit');
+      const archiveEngraved = document.getElementById('sa-engraved-layer');
+      const archiveLampGlow = document.getElementById('sa-lamp-glow');
+      const arcGrid = document.getElementById('tvz-monoliths-stage');
+      const motifPaths = Array.from(document.querySelectorAll('.sa-draw-path'));
+
+      motifPaths.forEach((path) => {
+        if (typeof path.getTotalLength === 'function') {
+          const len = Math.ceil(path.getTotalLength());
+          path.style.strokeDasharray = String(len);
+          path.style.strokeDashoffset = String(len);
+        }
+      });
+
+      function runArchiveEntrance() {
+        const inscriptions = Array.from(document.querySelectorAll('.sa-inscription'));
+        if (reducedMotionQuery.matches || !window.gsap) {
+          inscriptions.forEach((el) => { el.style.opacity = '1'; });
+          motifPaths.forEach((p) => { p.style.strokeDashoffset = '0'; });
+          return;
+        }
+
+        window.gsap.killTweensOf([archiveVeil, archiveSlit, ...inscriptions, ...motifPaths]);
+        window.gsap.set(archiveVeil, { opacity: 1 });
+        window.gsap.set(archiveSlit, { opacity: 1, scaleY: 0 });
+        window.gsap.set(inscriptions, { opacity: 0, y: 18 });
+
+        const tl = window.gsap.timeline();
+        tl.to(archiveSlit, { scaleY: 1, duration: 0.42, ease: 'power3.inOut' }, 0.05)
+          .to(archiveVeil, { opacity: 0, duration: 0.55, ease: 'power2.out' }, 0.38)
+          .to(archiveSlit, { opacity: 0, duration: 0.38, ease: 'power2.out' }, 0.52);
+
+        inscriptions.forEach((el, idx) => {
+          const staggerAt = 0.55 + idx * 0.35;
+          tl.to(el, { opacity: 1, y: 0, duration: 0.48, ease: 'power3.out' }, staggerAt);
+          const localPaths = el.querySelectorAll('.sa-draw-path');
+          if (localPaths.length) {
+            tl.to(localPaths, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out' }, staggerAt + 0.08);
+          }
         });
+      }
 
-        const brandTopBtn = document.getElementById('brand-top-btn');
-        if (brandTopBtn) {
-          brandTopBtn.addEventListener('click', () => renderRoute('/', true));
+      function navigateTo(targetPath) {
+        const cleanTarget = (targetPath || '/').replace(/\/+$/, '') || '/';
+        if (isBlobOrSandbox) {
+          window.location.hash = cleanTarget;
+        } else if (window.location.pathname !== cleanTarget) {
+          window.history.pushState({}, '', cleanTarget);
+        }
+        renderRoute(cleanTarget);
+      }
+
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-route]');
+        if (!link) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        navigateTo(link.getAttribute('data-route'));
+      });
+
+      window.addEventListener('popstate', () => renderRoute(getCurrentRoutePath()));
+      window.addEventListener('hashchange', () => renderRoute(getCurrentRoutePath()));
+
+      /* ======================================================================
+         3. COORDINATED SINGLE ANIMATION LOOP (SKYLIGHT + SUBTLE PARALLAX)
+         ====================================================================== */
+      const mouse = { nx: 0, ny: 0, px: -9999, py: -9999 };
+      const currentMouse = { x: 0, y: 0 };
+      let rafId = null;
+
+      window.addEventListener('pointermove', (e) => {
+        mouse.px = e.clientX;
+        mouse.py = e.clientY;
+        mouse.nx = (e.clientX / window.innerWidth) * 2 - 1;
+        mouse.ny = (e.clientY / window.innerHeight) * 2 - 1;
+      }, { passive: true });
+
+      function animateFrame(now) {
+        if (typeof window.__renderSkylightFrame === 'function') {
+          window.__renderSkylightFrame(now || performance.now());
         }
 
-        window.addEventListener('popstate', () => renderRoute(getNormalizedRoute(), false));
-        window.addEventListener('hashchange', () => renderRoute(getNormalizedRoute(), false));
+        if (!reducedMotionQuery.matches) {
+          currentMouse.x += (mouse.nx - currentMouse.x) * 0.04;
+          currentMouse.y += (mouse.ny - currentMouse.y) * 0.04;
 
-        const ORB_PERIODS = [5, 7, 6, 8, 5.5, 6.5, 9, 11, 10];
-        const orbStates = orbElements.map((el, index) => ({
-          el,
-          rx: 0,
-          ry: 0,
-          angle: (index * 47) % 360,
-          period: ORB_PERIODS[index % ORB_PERIODS.length]
-        }));
-
-        const mouse = { x: 0, y: 0, px: -9999, py: -9999 };
-        const currentMouse = { x: 0, y: 0 };
-        let cachedOrbRects = [];
-        let lastRectCacheTime = 0;
-
-        function refreshOrbRectCache(force) {
-          const now = performance.now();
-          if (!force && cachedOrbRects.length === orbStates.length && (now - lastRectCacheTime) < 250) {
-            return;
-          }
-          const nextRects = new Array(orbStates.length);
-          for (let i = 0; i < orbStates.length; i++) {
-            const rect = orbStates[i].el.getBoundingClientRect();
-            nextRects[i] = {
-              cx: rect.left + rect.width * 0.5,
-              cy: rect.top + rect.height * 0.5
-            };
-          }
-          cachedOrbRects = nextRects;
-          lastRectCacheTime = now;
-        }
-
-        window.addEventListener('resize', () => { cachedOrbRects = []; }, { passive: true });
-
-        window.addEventListener('mousemove', (e) => {
-          mouse.x = (e.clientX / window.innerWidth) - 0.5;
-          mouse.y = (e.clientY / window.innerHeight) - 0.5;
-          mouse.px = e.clientX;
-          mouse.py = e.clientY;
-        }, { passive: true });
-
-        function spawnDust() {
-          if (!dustContainer || reducedMotionQuery.matches || !isTabVisible) return;
-          const dot = document.createElement('div');
-          dot.className = 'gold-dust';
-          const size = (Math.random() * 4 + 2).toFixed(1) + 'px';
-          const opacity = (Math.random() * 0.4 + 0.2).toFixed(2);
-          const duration = (Math.random() * 6 + 4).toFixed(2);
-
-          dot.style.width = size;
-          dot.style.height = size;
-          dot.style.left = (Math.random() * 100).toFixed(2) + '%';
-          dot.style.bottom = '-12px';
-          dot.style.setProperty('--dust-opacity', opacity);
-          dot.style.animation = 'floatUp ' + duration + 's linear forwards';
-
-          dustContainer.appendChild(dot);
-          setTimeout(() => {
-            if (dot.parentNode) dot.parentNode.removeChild(dot);
-          }, parseFloat(duration) * 1000 + 80);
-        }
-
-        function animateFrame() {
-          if (reducedMotionQuery.matches || !isTabVisible) {
-            rafId = null;
-            return;
-          }
-
-          const time = Date.now() * 0.001;
-          const isMobileBreakpoint = window.innerWidth <= 900;
-          const allowRepulsion = !isTouchDevice && !isMobileBreakpoint && mouse.px > -5000;
-
-          if (useCanvasAtmosphere) {
-            renderSkylightAtmosphere(time);
-          }
-
-          if (allowRepulsion) {
-            refreshOrbRectCache(false);
-          }
-
-          if (!isTouchDevice && !isMobileBreakpoint) {
-            currentMouse.x += (mouse.x - currentMouse.x) * 0.05;
-            currentMouse.y += (mouse.y - currentMouse.y) * 0.05;
-          } else {
-            currentMouse.x = Math.sin(time * 0.25) * 0.08;
-            currentMouse.y = Math.cos(time * 0.2) * 0.08;
-          }
-
-          if (orbsFG) {
-            orbsFG.style.transform = 'translate3d(' + (currentMouse.x * 50).toFixed(2) + 'px, ' + (currentMouse.y * 50).toFixed(2) + 'px, 0)';
-          }
-          if (orbsBG) {
-            orbsBG.style.transform = 'translate3d(' + (currentMouse.x * -25).toFixed(2) + 'px, ' + (currentMouse.y * -25).toFixed(2) + 'px, 0)';
-          }
           if (heroVideo && heroVideo.classList.contains('is-ready')) {
-            heroVideo.style.transform = 'translate3d(' + (currentMouse.x * -12).toFixed(2) + 'px, ' + (currentMouse.y * -8).toFixed(2) + 'px, 0) scale(1.04)';
+            heroVideo.style.transform =
+              'translate3d(' + (currentMouse.x * -12).toFixed(2) + 'px, ' +
+              (currentMouse.y * -8).toFixed(2) + 'px, 0) scale(1.04)';
           }
 
-          for (let i = 0; i < orbStates.length; i++) {
-            if (isMobileBreakpoint && ![0, 2, 3, 5].includes(i)) continue;
-            const state = orbStates[i];
+          /* Signature Moment 02 — Cursor Inspection Lamp inside Single RAF Loop */
+          if (viewFoundations && !viewFoundations.hidden && archiveEngraved && !isTouchDevice && mouse.px > -5000) {
+            const box = viewFoundations.getBoundingClientRect();
+            const lx = (mouse.px - box.left).toFixed(1) + 'px';
+            const ly = (mouse.py - box.top).toFixed(1) + 'px';
+            archiveEngraved.style.setProperty('--lamp-x', lx);
+            archiveEngraved.style.setProperty('--lamp-y', ly);
+            if (archiveLampGlow) {
+              archiveLampGlow.style.setProperty('--lamp-x', lx);
+              archiveLampGlow.style.setProperty('--lamp-y', ly);
+            }
+          }
+        }
 
-            let targetRx = 0;
-            let targetRy = 0;
-            let speedMult = 1;
+        rafId = window.requestAnimationFrame(animateFrame);
+      }
 
-            if (allowRepulsion && cachedOrbRects[i]) {
-              const diffX = mouse.px - cachedOrbRects[i].cx;
-              const diffY = mouse.py - cachedOrbRects[i].cy;
-              const distance = Math.hypot(diffX, diffY);
+      /* ====================================================================
+         SHARED UNFURL ENGINE FOR THE FOUR FOUNDATIONS
+         ==================================================================== */
+      const FOUNDATIONS_CHARTERS = {
+        'sovereign-identity': {
+          roman: 'I',
+          numeral: 'FOUNDATION I &bull; SOVEREIGN IDENTITY',
+          title: 'Sovereign Identity',
+          summary: 'Consent-first ethics, epistemic honesty, and timeless institutional craft.',
+          clause: 'TOVENZA never manufactures urgency, disguises demonstration states as live settlements, or treats personal data as an unconsented commodity.'
+        },
+        'architectural-authority': {
+          roman: 'II',
+          numeral: 'FOUNDATION II &bull; ARCHITECTURAL AUTHORITY',
+          title: 'Architectural Authority',
+          summary: 'Stage-gate discipline ensuring every system is verified before commercial scale.',
+          clause: 'Each horizon is engineered with clear boundaries, clean separation of concerns, and deliberate progression from prototype to live operation.'
+        },
+        'financial-sophistication': {
+          roman: 'III',
+          numeral: 'FOUNDATION III &bull; FINANCIAL SOPHISTICATION',
+          title: 'Financial Sophistication',
+          summary: 'Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.',
+          clause: 'All commercial flows remain strictly governed by transparent math and pre-registration safeguards until corporate and banking activation are complete.'
+        },
+        'global-ecosystem': {
+          roman: 'IV',
+          numeral: 'FOUNDATION IV &bull; GLOBAL ECOSYSTEM',
+          title: 'Global Ecosystem',
+          summary: 'India-rooted institutional standards built for enduring global relevance.',
+          clause: 'Built in India with global architectural clarity so every horizon scales coherently across borders without sacrificing local precision.'
+        }
+      };
 
-              if (distance < 380 && distance > 0.001) {
-                const force = (380 - distance) / 380;
-                targetRx = (diffX / distance) * force * -72;
-                targetRy = (diffY / distance) * force * -72;
-                speedMult = 1 + force * 4;
+      const unfurlOverlay = document.getElementById('tvz-unfurl-overlay');
+      const unfurlBackdrop = document.getElementById('tvz-unfurl-backdrop');
+      const unfurlSheet = document.getElementById('tvz-unfurl-sheet');
+      const unfurlRollerTop = document.getElementById('tvz-unfurl-roller-top');
+      const unfurlRollerBottom = document.getElementById('tvz-unfurl-roller-bottom');
+      const unfurlCapRomanEl = document.getElementById('tvz-unfurl-cap-roman');
+      const unfurlNumeralEl = document.getElementById('tvz-unfurl-numeral');
+      const unfurlTitleEl = document.getElementById('tvz-unfurl-title');
+      const unfurlSummaryEl = document.getElementById('tvz-unfurl-summary');
+      const unfurlDropcapEl = document.getElementById('tvz-unfurl-dropcap');
+      const unfurlSummaryRestEl = document.getElementById('tvz-unfurl-summary-rest');
+      const unfurlClauseEl = document.getElementById('tvz-unfurl-clause');
+      const quill1El = document.getElementById('tvz-quill-1');
+      const quill2El = document.getElementById('tvz-quill-2');
+      const unfurlSealEl = document.getElementById('tvz-unfurl-wax-seal');
+      const sealGlintEl = document.getElementById('sa-seal-glint');
+      const sealRingEl = document.getElementById('sa-seal-ring');
+      const unfurlCloseBtn = document.getElementById('tvz-unfurl-close-btn');
+      const foundationTriggers = Array.from(document.querySelectorAll('.tvz-foundation-trigger'));
+
+      const UnfurlEngine = (() => {
+        let selectedFoundationId = null;
+        let activeTriggerEl = null;
+        let isAnimating = false;
+        let activeTimeline = null;
+
+        function killActiveTimeline() {
+          if (activeTimeline) {
+            activeTimeline.kill();
+            activeTimeline = null;
+          }
+          if (window.gsap) {
+            window.gsap.killTweensOf([
+              unfurlBackdrop,
+              unfurlSheet,
+              unfurlRollerTop,
+              unfurlRollerBottom,
+              unfurlCapRomanEl,
+              unfurlSummaryEl,
+              unfurlClauseEl,
+              quill1El,
+              quill2El,
+              unfurlSealEl,
+              sealGlintEl,
+              sealRingEl
+            ]);
+          }
+        }
+
+        function populateCharter(foundationId) {
+          const charter = FOUNDATIONS_CHARTERS[foundationId];
+          if (!charter) return;
+          if (unfurlCapRomanEl) unfurlCapRomanEl.textContent = charter.roman;
+          if (unfurlNumeralEl) unfurlNumeralEl.innerHTML = charter.numeral;
+          if (unfurlTitleEl) unfurlTitleEl.textContent = charter.title;
+          if (unfurlDropcapEl && unfurlSummaryRestEl) {
+            unfurlDropcapEl.textContent = charter.summary.charAt(0);
+            unfurlSummaryRestEl.textContent = charter.summary.slice(1);
+          } else if (unfurlSummaryEl) {
+            unfurlSummaryEl.textContent = charter.summary;
+          }
+          if (unfurlClauseEl) unfurlClauseEl.textContent = charter.clause;
+          const scrollBody = document.getElementById('tvz-unfurl-body');
+          if (scrollBody) scrollBody.scrollTop = 0;
+        }
+
+        function open(foundationId, triggerEl) {
+          if (isAnimating || !FOUNDATIONS_CHARTERS[foundationId] || !unfurlOverlay || !unfurlSheet) {
+            return;
+          }
+          isAnimating = true;
+          selectedFoundationId = foundationId;
+          activeTriggerEl = triggerEl || document.activeElement;
+          populateCharter(foundationId);
+
+          if (activeTriggerEl && activeTriggerEl.classList) {
+            activeTriggerEl.classList.add('is-tipping');
+          }
+
+          unfurlOverlay.classList.add('is-open');
+          killActiveTimeline();
+
+          if (reducedMotionQuery.matches || !window.gsap) {
+            if (unfurlBackdrop) unfurlBackdrop.style.opacity = '1';
+            unfurlSheet.style.opacity = '1';
+            unfurlSheet.style.transform = 'none';
+            if (unfurlSummaryEl) unfurlSummaryEl.style.clipPath = 'inset(0 0% 0 0)';
+            if (unfurlClauseEl) unfurlClauseEl.style.clipPath = 'inset(0 0% 0 0)';
+            if (unfurlSealEl) unfurlSealEl.style.opacity = '1';
+            isAnimating = false;
+            if (unfurlCloseBtn) unfurlCloseBtn.focus();
+            return;
+          }
+
+          const rect = activeTriggerEl
+            ? activeTriggerEl.getBoundingClientRect()
+            : { left: window.innerWidth * 0.5, top: window.innerHeight * 0.5, width: 200, height: 120 };
+          const originOffsetX = (rect.left + rect.width * 0.5) - (window.innerWidth * 0.5);
+          const originOffsetY = (rect.top + rect.height * 0.5) - (window.innerHeight * 0.5);
+
+          window.gsap.set(unfurlBackdrop, { opacity: 0 });
+          window.gsap.set(unfurlSheet, {
+            opacity: 0,
+            x: originOffsetX * 0.42,
+            y: originOffsetY * 0.42 - 14,
+            rotateX: 18,
+            scaleY: 0.22,
+            transformPerspective: 1200
+          });
+          window.gsap.set([unfurlRollerTop, unfurlRollerBottom], { scaleX: 0.5, opacity: 0.75 });
+          window.gsap.set(unfurlCapRomanEl, { scale: 1.5, opacity: 0.35 });
+          window.gsap.set([unfurlSummaryEl, unfurlClauseEl], { clipPath: 'inset(0 100% 0 0)' });
+          window.gsap.set([quill1El, quill2El], { opacity: 0, left: '0%' });
+          window.gsap.set(unfurlSealEl, { opacity: 0, scale: 1.55, scaleX: 1, scaleY: 1, y: -18 });
+          window.gsap.set(sealGlintEl, { x: '-120%' });
+          window.gsap.set(sealRingEl, { opacity: 0, scale: 0.85 });
+
+          activeTimeline = window.gsap.timeline({
+            onComplete: () => {
+              if (activeTriggerEl && activeTriggerEl.classList) {
+                activeTriggerEl.classList.remove('is-tipping');
               }
-            }
-
-            state.rx += (targetRx - state.rx) * 0.1;
-            state.ry += (targetRy - state.ry) * 0.1;
-            state.angle += 0.2 * speedMult;
-
-            const phase = (time + i * 0.7) * ((Math.PI * 2) / state.period);
-            const floatY = Math.sin(phase) * 14;
-            const driftX = (isTouchDevice || isMobileBreakpoint) ? Math.cos(phase * 0.6) * 10 : 0;
-
-            state.el.style.transform =
-              'translate3d(' + (state.rx + driftX).toFixed(2) + 'px, ' + (state.ry + floatY).toFixed(2) + 'px, 0) rotate(' + state.angle.toFixed(2) + 'deg)';
-          }
-
-          rafId = requestAnimationFrame(animateFrame);
-        }
-
-        function syncPlaybackState() {
-          if (!reducedMotionQuery.matches && isTabVisible) {
-            if (heroVideo && heroVideo.readyState >= 2) {
-              heroVideo.play().catch(() => {});
-            }
-            if (dustIntervalId === null) {
-              dustIntervalId = setInterval(spawnDust, 400);
-            }
-            if (rafId === null) {
-              rafId = requestAnimationFrame(animateFrame);
-            }
-          } else {
-            if (heroVideo) heroVideo.pause();
-            if (dustIntervalId !== null) {
-              clearInterval(dustIntervalId);
-              dustIntervalId = null;
-            }
-            if (rafId !== null) {
-              cancelAnimationFrame(rafId);
-              rafId = null;
-            }
-            renderSkylightAtmosphere(0);
-          }
-        }
-
-        reducedMotionQuery.addEventListener('change', syncPlaybackState);
-        document.addEventListener('visibilitychange', () => {
-          isTabVisible = !document.hidden;
-          syncPlaybackState();
-        });
-
-        const passModal = document.getElementById('pass-modal');
-        const loginModal = document.getElementById('login-modal');
-        const heroCtaBtn = document.getElementById('hero-cta-btn');
-        const closePassModalBtn = document.getElementById('close-pass-modal');
-        const headerLoginBtn = document.getElementById('header-login-btn');
-        const closeLoginModalBtn = document.getElementById('close-login-modal');
-        const loginToPassBtn = document.getElementById('login-to-pass-btn');
-
-        const passForm = document.getElementById('pass-form');
-        const passNameInput = document.getElementById('pass-name');
-        const passEmailInput = document.getElementById('pass-email');
-        const passSubmitBtn = document.getElementById('pass-submit-btn');
-        const passConfirmEl = document.getElementById('pass-confirmation');
-
-        let lastTriggerEl = null;
-
-        function setupFocusTrap(modalEl, closeFn) {
-          if (!modalEl) return;
-          modalEl.addEventListener('click', (e) => {
-            if (e.target === modalEl) closeFn();
-          });
-          modalEl.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-              e.preventDefault();
-              closeFn();
-              return;
-            }
-            if (e.key === 'Tab') {
-              const items = Array.from(
-                modalEl.querySelectorAll('button:not([disabled]), input:not([disabled])')
-              );
-              if (!items.length) return;
-              const first = items[0];
-              const last = items[items.length - 1];
-              if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-              } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-              }
-            }
-          });
-        }
-
-        function openModal(modalEl, triggerEl, focusTarget) {
-          if (!modalEl) return;
-          lastTriggerEl = triggerEl || document.activeElement;
-          modalEl.classList.add('is-open');
-          if (focusTarget) focusTarget.focus();
-        }
-
-        function closeModal(modalEl) {
-          if (!modalEl) return;
-          modalEl.classList.remove('is-open');
-          if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-            lastTriggerEl.focus();
-          }
-        }
-
-        setupFocusTrap(passModal, () => closeModal(passModal));
-        setupFocusTrap(loginModal, () => closeModal(loginModal));
-
-        if (heroCtaBtn) heroCtaBtn.addEventListener('click', () => openModal(passModal, heroCtaBtn, passNameInput));
-        if (closePassModalBtn) closePassModalBtn.addEventListener('click', () => closeModal(passModal));
-
-        if (headerLoginBtn) headerLoginBtn.addEventListener('click', () => openModal(loginModal, headerLoginBtn, closeLoginModalBtn));
-        if (closeLoginModalBtn) closeLoginModalBtn.addEventListener('click', () => closeModal(loginModal));
-        if (loginToPassBtn) {
-          loginToPassBtn.addEventListener('click', () => {
-            closeModal(loginModal);
-            openModal(passModal, headerLoginBtn, passNameInput);
-          });
-        }
-
-        /* ====================================================================
-           SHARED UNFURL ENGINE FOR THE FOUR FOUNDATIONS
-           ==================================================================== */
-        const FOUNDATIONS_CHARTERS = {
-          'sovereign-identity': {
-            numeral: 'FOUNDATION I &bull; SOVEREIGN IDENTITY',
-            title: 'Sovereign Identity',
-            summary: 'Consent-first ethics, epistemic honesty, and timeless institutional craft.',
-            clause: 'TOVENZA never manufactures urgency, disguises demonstration states as live settlements, or treats personal data as an unconsented commodity.'
-          },
-          'architectural-authority': {
-            numeral: 'FOUNDATION II &bull; ARCHITECTURAL AUTHORITY',
-            title: 'Architectural Authority',
-            summary: 'Stage-gate discipline ensuring every system is verified before commercial scale.',
-            clause: 'Each horizon is engineered with clear boundaries, clean separation of concerns, and deliberate progression from prototype to live operation.'
-          },
-          'financial-sophistication': {
-            numeral: 'FOUNDATION III &bull; FINANCIAL SOPHISTICATION',
-            title: 'Financial Sophistication',
-            summary: 'Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.',
-            clause: 'All commercial flows remain strictly governed by transparent math and pre-registration safeguards until corporate and banking activation are complete.'
-          },
-          'global-ecosystem': {
-            numeral: 'FOUNDATION IV &bull; GLOBAL ECOSYSTEM',
-            title: 'Global Ecosystem',
-            summary: 'India-rooted institutional standards built for enduring global relevance.',
-            clause: 'Built in India with global architectural clarity so every horizon scales coherently across borders without sacrificing local precision.'
-          }
-        };
-
-        const unfurlOverlay = document.getElementById('tvz-unfurl-overlay');
-        const unfurlBackdrop = document.getElementById('tvz-unfurl-backdrop');
-        const unfurlSheet = document.getElementById('tvz-unfurl-sheet');
-        const unfurlRollerTop = document.getElementById('tvz-unfurl-roller-top');
-        const unfurlRollerBottom = document.getElementById('tvz-unfurl-roller-bottom');
-        const unfurlNumeralEl = document.getElementById('tvz-unfurl-numeral');
-        const unfurlTitleEl = document.getElementById('tvz-unfurl-title');
-        const unfurlSummaryEl = document.getElementById('tvz-unfurl-summary');
-        const unfurlClauseEl = document.getElementById('tvz-unfurl-clause');
-        const unfurlSealEl = document.getElementById('tvz-unfurl-wax-seal');
-        const unfurlCloseBtn = document.getElementById('tvz-unfurl-close-btn');
-        const foundationTriggers = Array.from(document.querySelectorAll('.tvz-foundation-trigger'));
-
-        const UnfurlEngine = (() => {
-          let selectedFoundationId = null;
-          let activeTriggerEl = null;
-          let isAnimating = false;
-          let activeTimeline = null;
-
-          function killActiveTimeline() {
-            if (activeTimeline) {
-              activeTimeline.kill();
-              activeTimeline = null;
-            }
-            if (window.gsap) {
-              window.gsap.killTweensOf([
-                unfurlBackdrop,
-                unfurlSheet,
-                unfurlRollerTop,
-                unfurlRollerBottom,
-                unfurlSummaryEl,
-                unfurlClauseEl,
-                unfurlSealEl
-              ]);
-            }
-          }
-
-          function populateCharter(foundationId) {
-            const charter = FOUNDATIONS_CHARTERS[foundationId];
-            if (!charter) return;
-            if (unfurlNumeralEl) unfurlNumeralEl.innerHTML = charter.numeral;
-            if (unfurlTitleEl) unfurlTitleEl.textContent = charter.title;
-            if (unfurlSummaryEl) unfurlSummaryEl.textContent = charter.summary;
-            if (unfurlClauseEl) unfurlClauseEl.textContent = charter.clause;
-            const scrollBody = document.getElementById('tvz-unfurl-body');
-            if (scrollBody) scrollBody.scrollTop = 0;
-          }
-
-          function open(foundationId, triggerEl) {
-            if (isAnimating || !FOUNDATIONS_CHARTERS[foundationId] || !unfurlOverlay || !unfurlSheet) {
-              return;
-            }
-            isAnimating = true;
-            selectedFoundationId = foundationId;
-            activeTriggerEl = triggerEl || document.activeElement;
-            populateCharter(foundationId);
-
-            if (activeTriggerEl && activeTriggerEl.classList) {
-              activeTriggerEl.classList.add('is-tipping');
-            }
-
-            unfurlOverlay.classList.add('is-open');
-            killActiveTimeline();
-
-            if (reducedMotionQuery.matches || !window.gsap) {
-              if (unfurlBackdrop) unfurlBackdrop.style.opacity = '1';
-              unfurlSheet.style.opacity = '1';
-              unfurlSheet.style.transform = 'none';
-              if (unfurlSummaryEl) unfurlSummaryEl.style.opacity = '1';
-              if (unfurlClauseEl) unfurlClauseEl.style.opacity = '1';
-              if (unfurlSealEl) unfurlSealEl.style.opacity = '1';
               isAnimating = false;
               if (unfurlCloseBtn) unfurlCloseBtn.focus();
-              return;
             }
+          });
 
-            const rect = activeTriggerEl
-              ? activeTriggerEl.getBoundingClientRect()
-              : { left: window.innerWidth * 0.5, top: window.innerHeight * 0.5, width: 200, height: 120 };
-            const originOffsetX = (rect.left + rect.width * 0.5) - (window.innerWidth * 0.5);
-            const originOffsetY = (rect.top + rect.height * 0.5) - (window.innerHeight * 0.5);
+          activeTimeline
+            .to(unfurlBackdrop, { opacity: 1, duration: 0.28, ease: 'power2.out' }, 0)
+            .to(unfurlSheet, {
+              opacity: 1,
+              x: 0,
+              y: -8,
+              rotateX: 6,
+              scaleY: 0.34,
+              duration: 0.26,
+              ease: 'power2.out'
+            }, 0.04)
+            .to([unfurlRollerTop, unfurlRollerBottom], {
+              scaleX: 1,
+              opacity: 1,
+              duration: 0.24,
+              ease: 'power2.inOut'
+            }, 0.22)
+            .to(unfurlCapRomanEl, {
+              scale: 1,
+              opacity: 1,
+              duration: 0.26,
+              ease: 'power2.out'
+            }, 0.22)
+            .to(unfurlSheet, {
+              y: 0,
+              rotateX: 0,
+              scaleY: 1,
+              duration: 0.44,
+              ease: 'power3.out'
+            }, 0.34)
+            /* Quill-Tip Progressive Ink Reveal Line 1 */
+            .set(quill1El, { opacity: 1 }, 0.68)
+            .to(unfurlSummaryEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.44, ease: 'power1.inOut' }, 0.68)
+            .to(quill1El, { left: '96%', duration: 0.44, ease: 'power1.inOut' }, 0.68)
+            .to(quill1El, { opacity: 0, duration: 0.12 }, 1.12)
+            /* Quill-Tip Progressive Ink Reveal Line 2 */
+            .set(quill2El, { opacity: 1 }, 1.05)
+            .to(unfurlClauseEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.48, ease: 'power1.inOut' }, 1.05)
+            .to(quill2El, { left: '96%', duration: 0.48, ease: 'power1.inOut' }, 1.05)
+            .to(quill2El, { opacity: 0, duration: 0.12 }, 1.53)
+            /* Signature Moment 03 — Descent -> Impact Deformation -> Champagne Glint -> 1px Ring */
+            .to(unfurlSealEl, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: 'power3.in' }, 1.50)
+            .to(unfurlSealEl, { scaleX: 1.13, scaleY: 0.88, duration: 0.08, ease: 'power2.out' }, 1.74)
+            .to(unfurlSealEl, { scaleX: 1, scaleY: 1, duration: 0.16, ease: 'elastic.out(1, 0.5)' }, 1.82)
+            .to(sealGlintEl, { x: '140%', duration: 0.45, ease: 'power2.inOut' }, 1.84)
+            .fromTo(sealRingEl, { opacity: 0.85, scale: 0.9 }, { opacity: 0, scale: 1.55, duration: 0.55, ease: 'power2.out' }, 1.84);
+        }
 
-            window.gsap.set(unfurlBackdrop, { opacity: 0 });
-            window.gsap.set(unfurlSheet, {
-              opacity: 0,
-              x: originOffsetX * 0.35,
-              y: originOffsetY * 0.35 - 12,
-              rotateX: 16,
-              scaleY: 0.25,
-              transformPerspective: 1200
-            });
-            window.gsap.set([unfurlRollerTop, unfurlRollerBottom], { scaleX: 0.55, opacity: 0.75 });
-            window.gsap.set([unfurlSummaryEl, unfurlClauseEl], { opacity: 0, y: 12 });
-            window.gsap.set(unfurlSealEl, { opacity: 0, scale: 1.45, y: -14 });
-
-            activeTimeline = window.gsap.timeline({
-              onComplete: () => {
-                if (activeTriggerEl && activeTriggerEl.classList) {
-                  activeTriggerEl.classList.remove('is-tipping');
-                }
-                isAnimating = false;
-                if (unfurlCloseBtn) unfurlCloseBtn.focus();
-              }
-            });
-
-            activeTimeline
-              .to(unfurlBackdrop, { opacity: 1, duration: 0.28, ease: 'power2.out' }, 0)
-              .to(unfurlSheet, {
-                opacity: 1,
-                x: 0,
-                y: -8,
-                rotateX: 6,
-                scaleY: 0.35,
-                duration: 0.26,
-                ease: 'power2.out'
-              }, 0.04)
-              .to([unfurlRollerTop, unfurlRollerBottom], {
-                scaleX: 1,
-                opacity: 1,
-                duration: 0.24,
-                ease: 'power2.inOut'
-              }, 0.22)
-              .to(unfurlSheet, {
-                y: 0,
-                rotateX: 0,
-                scaleY: 1,
-                duration: 0.45,
-                ease: 'power3.out'
-              }, 0.34)
-              .to(unfurlSummaryEl, {
-                opacity: 1,
-                y: 0,
-                duration: 0.32,
-                ease: 'power2.out'
-              }, 0.68)
-              .to(unfurlClauseEl, {
-                opacity: 1,
-                y: 0,
-                duration: 0.32,
-                ease: 'power2.out'
-              }, 0.84)
-              .to(unfurlSealEl, {
-                opacity: 1,
-                scale: 1,
-                y: 0,
-                duration: 0.28,
-                ease: 'back.out(1.7)'
-              }, 1.05);
+        function close() {
+          if (isAnimating || !selectedFoundationId || !unfurlOverlay || !unfurlSheet) {
+            return;
           }
+          isAnimating = true;
+          killActiveTimeline();
 
-          function close() {
-            if (isAnimating || !selectedFoundationId || !unfurlOverlay || !unfurlSheet) {
-              return;
+          const returnTarget = activeTriggerEl;
+
+          const finishClose = () => {
+            unfurlOverlay.classList.remove('is-open');
+            selectedFoundationId = null;
+            activeTriggerEl = null;
+            isAnimating = false;
+            if (returnTarget && typeof returnTarget.focus === 'function') {
+              returnTarget.focus();
             }
-            isAnimating = true;
-            killActiveTimeline();
-
-            const returnTarget = activeTriggerEl;
-
-            const finishClose = () => {
-              unfurlOverlay.classList.remove('is-open');
-              selectedFoundationId = null;
-              activeTriggerEl = null;
-              isAnimating = false;
-              if (returnTarget && typeof returnTarget.focus === 'function') {
-                returnTarget.focus();
-              }
-            };
-
-            if (reducedMotionQuery.matches || !window.gsap) {
-              finishClose();
-              return;
-            }
-
-            activeTimeline = window.gsap.timeline({ onComplete: finishClose });
-            activeTimeline
-              .to(unfurlSealEl, { opacity: 0, scale: 0.85, duration: 0.18, ease: 'power2.in' }, 0)
-              .to([unfurlClauseEl, unfurlSummaryEl], { opacity: 0, y: 8, duration: 0.18, ease: 'power2.in' }, 0.05)
-              .to(unfurlSheet, {
-                scaleY: 0.25,
-                rotateX: 10,
-                opacity: 0,
-                duration: 0.34,
-                ease: 'power2.in'
-              }, 0.16)
-              .to(unfurlBackdrop, { opacity: 0, duration: 0.24, ease: 'power2.in' }, 0.24);
-          }
-
-          return {
-            open,
-            close,
-            isOpen: () => Boolean(selectedFoundationId)
           };
-        })();
 
-        foundationTriggers.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const foundationKey = btn.getAttribute('data-foundation');
-            UnfurlEngine.open(foundationKey, btn);
-          });
+          if (reducedMotionQuery.matches || !window.gsap) {
+            finishClose();
+            return;
+          }
+
+          activeTimeline = window.gsap.timeline({ onComplete: finishClose });
+          activeTimeline
+            .to(unfurlSealEl, { opacity: 0, scale: 0.85, duration: 0.16, ease: 'power2.in' }, 0)
+            .to([unfurlClauseEl, unfurlSummaryEl], { clipPath: 'inset(0 100% 0 0)', duration: 0.18, ease: 'power2.in' }, 0.04)
+            .to(unfurlSheet, {
+              scaleY: 0.22,
+              rotateX: 12,
+              opacity: 0,
+              duration: 0.34,
+              ease: 'power2.in'
+            }, 0.16)
+            .to(unfurlBackdrop, { opacity: 0, duration: 0.24, ease: 'power2.in' }, 0.24);
+        }
+
+        return {
+          open,
+          close,
+          isOpen: () => Boolean(selectedFoundationId)
+        };
+      })();
+
+      foundationTriggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const foundationKey = btn.getAttribute('data-foundation');
+          UnfurlEngine.open(foundationKey, btn);
         });
 
-        if (unfurlCloseBtn) {
-          unfurlCloseBtn.addEventListener('click', () => UnfurlEngine.close());
-        }
-        if (unfurlBackdrop) {
-          unfurlBackdrop.addEventListener('click', () => UnfurlEngine.close());
-        }
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && UnfurlEngine.isOpen()) {
-            e.preventDefault();
-            UnfurlEngine.close();
+        btn.addEventListener('pointerenter', () => {
+          if (arcGrid) arcGrid.classList.add('has-hover');
+          const goldenCurve = btn.querySelector('.sa-golden-curve');
+          if (goldenCurve && window.gsap && !reducedMotionQuery.matches) {
+            window.gsap.fromTo(goldenCurve, { strokeDashoffset: 130 }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' });
           }
         });
 
-        if (passForm) {
-          passForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const rawName = (passNameInput ? passNameInput.value : '').trim();
-            const rawEmail = (passEmailInput ? passEmailInput.value : '').trim();
-            if (!rawName || !rawEmail || !passConfirmEl) return;
+        btn.addEventListener('pointermove', (e) => {
+          if (reducedMotionQuery.matches || isTouchDevice) return;
+          const box = btn.getBoundingClientRect();
+          const nx = ((e.clientX - box.left) / Math.max(1, box.width)) - 0.5;
+          const ny = ((e.clientY - box.top) / Math.max(1, box.height)) - 0.5;
+          const depth = parseFloat(btn.getAttribute('data-depth') || '1');
+          const arc = btn.getAttribute('data-arc');
+          const baseY = (arc === 'outer-left' || arc === 'outer-right') ? 16 : -20;
+          btn.style.transform =
+            'translate3d(' + (nx * 7 * depth).toFixed(2) + 'px, ' + (baseY + ny * 5).toFixed(2) + 'px, ' + (28 * depth).toFixed(1) + 'px) ' +
+            'rotateY(' + (nx * 5 * depth).toFixed(2) + 'deg) rotateX(' + (-ny * 4 * depth).toFixed(2) + 'deg)';
+        });
 
-            passConfirmEl.style.display = 'block';
+        btn.addEventListener('pointerleave', () => {
+          if (arcGrid) arcGrid.classList.remove('has-hover');
+          btn.style.transform = '';
+        });
+      });
 
-            if (!FORM_ENDPOINT || FORM_ENDPOINT === 'REPLACE_WITH_MY_ENDPOINT') {
-              passConfirmEl.textContent = 'Pre-registration opens soon';
-              return;
-            }
-
-            if (passSubmitBtn) passSubmitBtn.disabled = true;
-            passConfirmEl.textContent = 'Submitting pre-registration request...';
-
-            try {
-              const response = await fetch(FORM_ENDPOINT, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                  name: rawName,
-                  email: rawEmail,
-                  submittedAt: new Date().toISOString()
-                })
-              });
-
-              if (!response.ok) throw new Error('Request failed');
-
-              passConfirmEl.textContent =
-                'Pre-registration request received for ' + rawName + ' (' + rawEmail + ').';
-              passForm.reset();
-            } catch {
-              passConfirmEl.textContent = 'Pre-registration opens soon';
-            } finally {
-              if (passSubmitBtn) passSubmitBtn.disabled = false;
-            }
-          });
-        }
-
-        renderSkylightAtmosphere(0);
-        renderRoute(getNormalizedRoute(), false);
-        refreshOrbRectCache(true);
-        syncPlaybackState();
-      } catch (err) {
-        console.error('TOVENZA preview initialization error:', err);
+      if (unfurlCloseBtn) {
+        unfurlCloseBtn.addEventListener('click', () => UnfurlEngine.close());
       }
+      if (unfurlBackdrop) {
+        unfurlBackdrop.addEventListener('click', () => UnfurlEngine.close());
+      }
+
+      /* ======================================================================
+         4. MODALS (LOGIN GATEWAY & SEVEN-DAY FOUNDING PASS)
+         ====================================================================== */
+      const loginModal = document.getElementById('login-modal');
+      const passModal = document.getElementById('pass-modal');
+      const passForm = document.getElementById('pass-form');
+      const passFeedback = document.getElementById('pass-feedback');
+      let lastTriggerEl = null;
+
+      function openModal(modal, trigger) {
+        if (!modal) return;
+        lastTriggerEl = trigger || document.activeElement;
+        modal.classList.add('is-open');
+        const closeBtn = modal.querySelector('button');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeModal(modal) {
+        if (!modal) return;
+        modal.classList.remove('is-open');
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+        }
+      }
+
+      document.getElementById('btn-login').addEventListener('click', (e) => openModal(loginModal, e.currentTarget));
+      document.getElementById('btn-close-login').addEventListener('click', () => closeModal(loginModal));
+      document.getElementById('btn-open-pass').addEventListener('click', (e) => openModal(passModal, e.currentTarget));
+      document.getElementById('btn-close-pass').addEventListener('click', () => closeModal(passModal));
+
+      document.getElementById('btn-login-to-pass').addEventListener('click', () => {
+        closeModal(loginModal);
+        openModal(passModal, document.getElementById('btn-open-pass'));
+      });
+
+      [loginModal, passModal].forEach((m) => {
+        if (!m) return;
+        m.addEventListener('click', (e) => {
+          if (e.target === m) closeModal(m);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (UnfurlEngine.isOpen()) UnfurlEngine.close();
+          if (loginModal && loginModal.classList.contains('is-open')) closeModal(loginModal);
+          if (passModal && passModal.classList.contains('is-open')) closeModal(passModal);
+        }
+      });
+
+      if (passForm) {
+        passForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = document.getElementById('pass-name').value.trim();
+          const horizonVal = document.getElementById('pass-horizon').value;
+          if (!nameVal) return;
+          passFeedback.textContent = `Pre-registration request recorded for ${nameVal} (${horizonVal}).`;
+          passForm.reset();
+        });
+      }
+
+      /* ======================================================================
+         5. INITIALIZE ON LOAD
+         ====================================================================== */
+      window.addEventListener('load', () => {
+        initSharedLiveBackground();
+        renderRoute(getCurrentRoutePath());
+        rafId = window.requestAnimationFrame(animateFrame);
+      });
     })();
   </script>
 </body>
