@@ -892,6 +892,202 @@
       }
     }
 
+    /* ========================================================================
+       SCOPED FOUR FOUNDATIONS UNFURL CHARTER OVERLAY (tvz-unfurl-*)
+       ======================================================================== */
+    .tvz-foundation-trigger {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      transition: transform 280ms cubic-bezier(.22, 1, .36, 1),
+                  border-color 280ms ease,
+                  background-color 280ms ease;
+    }
+
+    .tvz-foundation-trigger:hover {
+      transform: translateY(-4px);
+      border-color: var(--champagne-light);
+      background: rgba(32, 22, 26, 0.82);
+    }
+
+    .tvz-foundation-trigger.is-tipping {
+      transform: translateY(-6px) rotateX(8deg);
+      border-color: var(--champagne-light);
+    }
+
+    .tvz-foundation-cta-hint {
+      margin-top: 0.7rem;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne-light);
+    }
+
+    .tvz-unfurl-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3.5vw, 2.5rem);
+      perspective: 1400px;
+    }
+
+    .tvz-unfurl-overlay.is-open {
+      display: flex;
+    }
+
+    .tvz-unfurl-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 9, 9, 0.24);
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .tvz-unfurl-sheet {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 252, 250, 0.98), rgba(247, 239, 239, 0.96) 72%, rgba(232, 201, 208, 0.92) 100%);
+      color: #141011;
+      border: 1px solid rgba(185, 157, 107, 0.72);
+      border-radius: 18px;
+      box-shadow:
+        0 32px 80px rgba(8, 9, 9, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transform-origin: center top;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .tvz-unfurl-roller {
+      height: 18px;
+      flex-shrink: 0;
+      background: linear-gradient(
+        180deg,
+        #8e7242 0%,
+        #D1B98A 38%,
+        #9e804e 72%,
+        #5e4824 100%
+      );
+      border-bottom: 1px solid rgba(75, 15, 31, 0.25);
+      box-shadow: 0 4px 12px rgba(8, 9, 9, 0.24);
+    }
+
+    .tvz-unfurl-roller--bottom {
+      border-top: 1px solid rgba(75, 15, 31, 0.25);
+      border-bottom: none;
+      box-shadow: 0 -4px 12px rgba(8, 9, 9, 0.2);
+    }
+
+    .tvz-unfurl-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 1.75rem 0.9rem;
+      border-bottom: 1px solid rgba(122, 63, 86, 0.2);
+    }
+
+    .tvz-unfurl-close-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(75, 15, 31, 0.35);
+      background: rgba(255, 252, 250, 0.75);
+      color: var(--burgundy);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .tvz-unfurl-close-btn:hover {
+      background: var(--burgundy);
+      color: var(--porcelain);
+    }
+
+    .tvz-unfurl-body {
+      padding: 1.6rem 1.85rem 1.85rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .tvz-unfurl-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      line-height: 1.02;
+      color: var(--burgundy);
+    }
+
+    .tvz-unfurl-ink-line {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: #202321;
+      opacity: 0;
+    }
+
+    .tvz-unfurl-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1rem;
+      margin-top: 0.35rem;
+      border-top: 1px solid rgba(122, 63, 86, 0.22);
+    }
+
+    .tvz-unfurl-wax-seal {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #7A3F56, #4B0F1F 68%, #2a0610 100%);
+      border: 2px solid rgba(209, 185, 138, 0.72);
+      box-shadow:
+        0 8px 20px rgba(75, 15, 31, 0.38),
+        inset 0 1px 3px rgba(232, 201, 208, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--champagne-light);
+      opacity: 0;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .tvz-unfurl-sheet {
+        max-height: 86vh;
+        border-radius: 14px;
+      }
+
+      .tvz-unfurl-header,
+      .tvz-unfurl-body {
+        padding-inline: 1.15rem;
+      }
+
+      .tvz-unfurl-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1132,22 +1328,26 @@
         <h1 class="destination-title" id="foundations-heading">FOUR FOUNDATIONS</h1>
         <p class="destination-tagline">&ldquo;Permanent constitutional pillars governing every horizon.&rdquo;</p>
         <div class="foundations-grid">
-          <div class="foundation-item">
+          <button type="button" class="foundation-item tvz-foundation-trigger tvz-focus-ring" data-foundation="sovereign-identity">
             <span class="mono-label" style="color: var(--champagne-light);">I. SOVEREIGN IDENTITY</span>
             <p style="font-size: 0.86rem; color: var(--muted); margin-top: 0.45rem;">Consent-first ethics, epistemic honesty, and timeless institutional craft.</p>
-          </div>
-          <div class="foundation-item">
+            <div class="tvz-foundation-cta-hint">Unfurl Charter &rarr;</div>
+          </button>
+          <button type="button" class="foundation-item tvz-foundation-trigger tvz-focus-ring" data-foundation="architectural-authority">
             <span class="mono-label" style="color: var(--champagne-light);">II. ARCHITECTURAL AUTHORITY</span>
             <p style="font-size: 0.86rem; color: var(--muted); margin-top: 0.45rem;">Stage-gate discipline ensuring every system is verified before commercial scale.</p>
-          </div>
-          <div class="foundation-item">
+            <div class="tvz-foundation-cta-hint">Unfurl Charter &rarr;</div>
+          </button>
+          <button type="button" class="foundation-item tvz-foundation-trigger tvz-focus-ring" data-foundation="financial-sophistication">
             <span class="mono-label" style="color: var(--champagne-light);">III. FINANCIAL SOPHISTICATION</span>
             <p style="font-size: 0.86rem; color: var(--muted); margin-top: 0.45rem;">Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.</p>
-          </div>
-          <div class="foundation-item">
+            <div class="tvz-foundation-cta-hint">Unfurl Charter &rarr;</div>
+          </button>
+          <button type="button" class="foundation-item tvz-foundation-trigger tvz-focus-ring" data-foundation="global-ecosystem">
             <span class="mono-label" style="color: var(--champagne-light);">IV. GLOBAL ECOSYSTEM</span>
             <p style="font-size: 0.86rem; color: var(--muted); margin-top: 0.45rem;">India-rooted institutional standards built for enduring global relevance.</p>
-          </div>
+            <div class="tvz-foundation-cta-hint">Unfurl Charter &rarr;</div>
+          </button>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.5rem;">
           <a href="/horizons" data-route="/horizons" class="gateway-back-link">
@@ -1159,6 +1359,41 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- Shared Unfurl Charter Overlay for the Four Foundations -->
+  <div class="tvz-unfurl-overlay" id="tvz-unfurl-overlay" role="dialog" aria-modal="true" aria-labelledby="tvz-unfurl-title">
+    <div class="tvz-unfurl-backdrop" id="tvz-unfurl-backdrop"></div>
+    <article class="tvz-unfurl-sheet" id="tvz-unfurl-sheet">
+      <div class="tvz-unfurl-roller" id="tvz-unfurl-roller-top" aria-hidden="true"></div>
+      <div class="tvz-unfurl-header">
+        <span class="mono-label" id="tvz-unfurl-numeral" style="color: var(--wine);">FOUNDATION CHARTER</span>
+        <button type="button" class="tvz-unfurl-close-btn" id="tvz-unfurl-close-btn" aria-label="Close Foundation Charter">
+          <span>Close Charter</span>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="tvz-unfurl-body" id="tvz-unfurl-body">
+        <h2 class="tvz-unfurl-title" id="tvz-unfurl-title">Sovereign Identity</h2>
+        <p class="tvz-unfurl-ink-line" id="tvz-unfurl-summary">
+          Consent-first ethics, epistemic honesty, and timeless institutional craft.
+        </p>
+        <p class="tvz-unfurl-ink-line" id="tvz-unfurl-clause">
+          Every TOVENZA horizon operates under explicit member consent, transparent boundary disclosures, and quiet architectural restraint.
+        </p>
+        <div class="tvz-unfurl-footer">
+          <span class="mono-label" style="color: var(--wine); font-size: 9px;">TOVENZA &bull; INSTITUTIONAL CHARTER</span>
+          <div class="tvz-unfurl-wax-seal" id="tvz-unfurl-wax-seal" aria-hidden="true">
+            <svg width="22" height="26" viewBox="0 0 96 120" fill="none">
+              <rect x="18" y="16" width="60" height="88" stroke="currentColor" stroke-width="3" />
+              <line x1="48" y1="28" x2="48" y2="92" stroke="currentColor" stroke-width="3" />
+              <line x1="32" y1="40" x2="64" y2="40" stroke="currentColor" stroke-width="3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="tvz-unfurl-roller tvz-unfurl-roller--bottom" id="tvz-unfurl-roller-bottom" aria-hidden="true"></div>
+    </article>
   </div>
 
   <div class="pass-modal-backdrop" id="pass-modal" role="dialog" aria-modal="true" aria-labelledby="pass-modal-heading">
@@ -1701,6 +1936,252 @@
             openModal(passModal, headerLoginBtn, passNameInput);
           });
         }
+
+        /* ====================================================================
+           SHARED UNFURL ENGINE FOR THE FOUR FOUNDATIONS
+           ==================================================================== */
+        const FOUNDATIONS_CHARTERS = {
+          'sovereign-identity': {
+            numeral: 'FOUNDATION I &bull; SOVEREIGN IDENTITY',
+            title: 'Sovereign Identity',
+            summary: 'Consent-first ethics, epistemic honesty, and timeless institutional craft.',
+            clause: 'TOVENZA never manufactures urgency, disguises demonstration states as live settlements, or treats personal data as an unconsented commodity.'
+          },
+          'architectural-authority': {
+            numeral: 'FOUNDATION II &bull; ARCHITECTURAL AUTHORITY',
+            title: 'Architectural Authority',
+            summary: 'Stage-gate discipline ensuring every system is verified before commercial scale.',
+            clause: 'Each horizon is engineered with clear boundaries, clean separation of concerns, and deliberate progression from prototype to live operation.'
+          },
+          'financial-sophistication': {
+            numeral: 'FOUNDATION III &bull; FINANCIAL SOPHISTICATION',
+            title: 'Financial Sophistication',
+            summary: 'Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.',
+            clause: 'All commercial flows remain strictly governed by transparent math and pre-registration safeguards until corporate and banking activation are complete.'
+          },
+          'global-ecosystem': {
+            numeral: 'FOUNDATION IV &bull; GLOBAL ECOSYSTEM',
+            title: 'Global Ecosystem',
+            summary: 'India-rooted institutional standards built for enduring global relevance.',
+            clause: 'Built in India with global architectural clarity so every horizon scales coherently across borders without sacrificing local precision.'
+          }
+        };
+
+        const unfurlOverlay = document.getElementById('tvz-unfurl-overlay');
+        const unfurlBackdrop = document.getElementById('tvz-unfurl-backdrop');
+        const unfurlSheet = document.getElementById('tvz-unfurl-sheet');
+        const unfurlRollerTop = document.getElementById('tvz-unfurl-roller-top');
+        const unfurlRollerBottom = document.getElementById('tvz-unfurl-roller-bottom');
+        const unfurlNumeralEl = document.getElementById('tvz-unfurl-numeral');
+        const unfurlTitleEl = document.getElementById('tvz-unfurl-title');
+        const unfurlSummaryEl = document.getElementById('tvz-unfurl-summary');
+        const unfurlClauseEl = document.getElementById('tvz-unfurl-clause');
+        const unfurlSealEl = document.getElementById('tvz-unfurl-wax-seal');
+        const unfurlCloseBtn = document.getElementById('tvz-unfurl-close-btn');
+        const foundationTriggers = Array.from(document.querySelectorAll('.tvz-foundation-trigger'));
+
+        const UnfurlEngine = (() => {
+          let selectedFoundationId = null;
+          let activeTriggerEl = null;
+          let isAnimating = false;
+          let activeTimeline = null;
+
+          function killActiveTimeline() {
+            if (activeTimeline) {
+              activeTimeline.kill();
+              activeTimeline = null;
+            }
+            if (window.gsap) {
+              window.gsap.killTweensOf([
+                unfurlBackdrop,
+                unfurlSheet,
+                unfurlRollerTop,
+                unfurlRollerBottom,
+                unfurlSummaryEl,
+                unfurlClauseEl,
+                unfurlSealEl
+              ]);
+            }
+          }
+
+          function populateCharter(foundationId) {
+            const charter = FOUNDATIONS_CHARTERS[foundationId];
+            if (!charter) return;
+            if (unfurlNumeralEl) unfurlNumeralEl.innerHTML = charter.numeral;
+            if (unfurlTitleEl) unfurlTitleEl.textContent = charter.title;
+            if (unfurlSummaryEl) unfurlSummaryEl.textContent = charter.summary;
+            if (unfurlClauseEl) unfurlClauseEl.textContent = charter.clause;
+            const scrollBody = document.getElementById('tvz-unfurl-body');
+            if (scrollBody) scrollBody.scrollTop = 0;
+          }
+
+          function open(foundationId, triggerEl) {
+            if (isAnimating || !FOUNDATIONS_CHARTERS[foundationId] || !unfurlOverlay || !unfurlSheet) {
+              return;
+            }
+            isAnimating = true;
+            selectedFoundationId = foundationId;
+            activeTriggerEl = triggerEl || document.activeElement;
+            populateCharter(foundationId);
+
+            if (activeTriggerEl && activeTriggerEl.classList) {
+              activeTriggerEl.classList.add('is-tipping');
+            }
+
+            unfurlOverlay.classList.add('is-open');
+            killActiveTimeline();
+
+            if (reducedMotionQuery.matches || !window.gsap) {
+              if (unfurlBackdrop) unfurlBackdrop.style.opacity = '1';
+              unfurlSheet.style.opacity = '1';
+              unfurlSheet.style.transform = 'none';
+              if (unfurlSummaryEl) unfurlSummaryEl.style.opacity = '1';
+              if (unfurlClauseEl) unfurlClauseEl.style.opacity = '1';
+              if (unfurlSealEl) unfurlSealEl.style.opacity = '1';
+              isAnimating = false;
+              if (unfurlCloseBtn) unfurlCloseBtn.focus();
+              return;
+            }
+
+            const rect = activeTriggerEl
+              ? activeTriggerEl.getBoundingClientRect()
+              : { left: window.innerWidth * 0.5, top: window.innerHeight * 0.5, width: 200, height: 120 };
+            const originOffsetX = (rect.left + rect.width * 0.5) - (window.innerWidth * 0.5);
+            const originOffsetY = (rect.top + rect.height * 0.5) - (window.innerHeight * 0.5);
+
+            window.gsap.set(unfurlBackdrop, { opacity: 0 });
+            window.gsap.set(unfurlSheet, {
+              opacity: 0,
+              x: originOffsetX * 0.35,
+              y: originOffsetY * 0.35 - 12,
+              rotateX: 16,
+              scaleY: 0.25,
+              transformPerspective: 1200
+            });
+            window.gsap.set([unfurlRollerTop, unfurlRollerBottom], { scaleX: 0.55, opacity: 0.75 });
+            window.gsap.set([unfurlSummaryEl, unfurlClauseEl], { opacity: 0, y: 12 });
+            window.gsap.set(unfurlSealEl, { opacity: 0, scale: 1.45, y: -14 });
+
+            activeTimeline = window.gsap.timeline({
+              onComplete: () => {
+                if (activeTriggerEl && activeTriggerEl.classList) {
+                  activeTriggerEl.classList.remove('is-tipping');
+                }
+                isAnimating = false;
+                if (unfurlCloseBtn) unfurlCloseBtn.focus();
+              }
+            });
+
+            activeTimeline
+              .to(unfurlBackdrop, { opacity: 1, duration: 0.28, ease: 'power2.out' }, 0)
+              .to(unfurlSheet, {
+                opacity: 1,
+                x: 0,
+                y: -8,
+                rotateX: 6,
+                scaleY: 0.35,
+                duration: 0.26,
+                ease: 'power2.out'
+              }, 0.04)
+              .to([unfurlRollerTop, unfurlRollerBottom], {
+                scaleX: 1,
+                opacity: 1,
+                duration: 0.24,
+                ease: 'power2.inOut'
+              }, 0.22)
+              .to(unfurlSheet, {
+                y: 0,
+                rotateX: 0,
+                scaleY: 1,
+                duration: 0.45,
+                ease: 'power3.out'
+              }, 0.34)
+              .to(unfurlSummaryEl, {
+                opacity: 1,
+                y: 0,
+                duration: 0.32,
+                ease: 'power2.out'
+              }, 0.68)
+              .to(unfurlClauseEl, {
+                opacity: 1,
+                y: 0,
+                duration: 0.32,
+                ease: 'power2.out'
+              }, 0.84)
+              .to(unfurlSealEl, {
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                duration: 0.28,
+                ease: 'back.out(1.7)'
+              }, 1.05);
+          }
+
+          function close() {
+            if (isAnimating || !selectedFoundationId || !unfurlOverlay || !unfurlSheet) {
+              return;
+            }
+            isAnimating = true;
+            killActiveTimeline();
+
+            const returnTarget = activeTriggerEl;
+
+            const finishClose = () => {
+              unfurlOverlay.classList.remove('is-open');
+              selectedFoundationId = null;
+              activeTriggerEl = null;
+              isAnimating = false;
+              if (returnTarget && typeof returnTarget.focus === 'function') {
+                returnTarget.focus();
+              }
+            };
+
+            if (reducedMotionQuery.matches || !window.gsap) {
+              finishClose();
+              return;
+            }
+
+            activeTimeline = window.gsap.timeline({ onComplete: finishClose });
+            activeTimeline
+              .to(unfurlSealEl, { opacity: 0, scale: 0.85, duration: 0.18, ease: 'power2.in' }, 0)
+              .to([unfurlClauseEl, unfurlSummaryEl], { opacity: 0, y: 8, duration: 0.18, ease: 'power2.in' }, 0.05)
+              .to(unfurlSheet, {
+                scaleY: 0.25,
+                rotateX: 10,
+                opacity: 0,
+                duration: 0.34,
+                ease: 'power2.in'
+              }, 0.16)
+              .to(unfurlBackdrop, { opacity: 0, duration: 0.24, ease: 'power2.in' }, 0.24);
+          }
+
+          return {
+            open,
+            close,
+            isOpen: () => Boolean(selectedFoundationId)
+          };
+        })();
+
+        foundationTriggers.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const foundationKey = btn.getAttribute('data-foundation');
+            UnfurlEngine.open(foundationKey, btn);
+          });
+        });
+
+        if (unfurlCloseBtn) {
+          unfurlCloseBtn.addEventListener('click', () => UnfurlEngine.close());
+        }
+        if (unfurlBackdrop) {
+          unfurlBackdrop.addEventListener('click', () => UnfurlEngine.close());
+        }
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && UnfurlEngine.isOpen()) {
+            e.preventDefault();
+            UnfurlEngine.close();
+          }
+        });
 
         if (passForm) {
           passForm.addEventListener('submit', async (e) => {
