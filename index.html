@@ -12,6 +12,8 @@
     rel="stylesheet"
   />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <!-- ADDED: ScrollTrigger Plugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
 
   <style>
     :root {
@@ -34,10 +36,30 @@
       --font-mono: 'JetBrains Mono', monospace;
     }
 
+    /* ADDED: Property for Specular Edge Animation */
+    @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    /* ADDED: Hide system cursor on fine-pointer devices for custom cursor */
+    @media (hover: hover) and (pointer: fine) {
+      body {
+        cursor: none;
+      }
+      a, button, input, select, textarea, [role="button"] {
+        cursor: none;
+      }
+      input, textarea {
+        cursor: text !important;
+      }
     }
 
     html, body {
@@ -54,9 +76,11 @@
       display: none !important;
     }
 
+    /* MODIFIED: Upgraded Focus Ring to Champagne */
     .tvz-focus-ring:focus-visible {
-      outline: 2px solid var(--champagne-light);
+      outline: 1px solid var(--champagne);
       outline-offset: 3px;
+      box-shadow: 0 0 0 4px rgba(185, 157, 107, 0.2);
     }
 
     .mono-label {
@@ -68,7 +92,7 @@
     }
 
     /* ========================================================================
-       PERSISTENT LIVE BACKGROUND STAGE (IDENTICAL ACROSS PAGE 1 & PAGE 2)
+       PERSISTENT LIVE BACKGROUND STAGE
        ======================================================================== */
     .live-bg-stage {
       position: fixed;
@@ -80,6 +104,74 @@
         radial-gradient(ellipse 68% 62% at 50% 24%, rgba(75, 15, 31, 0.34) 0%, rgba(16, 28, 30, 0.85) 55%, #080909 100%);
     }
 
+    /* === ADDED: DEPTH LAYERS (Z-Index Order Preserved) === */
+    /* Z-INDEX 1: Canvas, 2: Poster, 3: Video, 4: Tint */
+    
+    .tvz-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 4; /* Behind dust/orbs, merges with tint */
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(8,9,9,0.65) 100%);
+      will-change: opacity;
+    }
+
+    .tvz-beam-glow {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 18vw;
+      transform: translateX(-50%);
+      z-index: 5;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(209,185,138,0.12) 50%, transparent 100%);
+      animation: beamBreathe 7s ease-in-out infinite alternate;
+      will-change: opacity;
+    }
+    @keyframes beamBreathe { from { opacity: 0.7; } to { opacity: 1; } }
+
+    .tvz-haze {
+      position: absolute;
+      inset: -50%;
+      z-index: 6;
+      pointer-events: none;
+      background: 
+        radial-gradient(circle at 30% 70%, rgba(75,15,31,0.25) 0%, transparent 40%),
+        radial-gradient(circle at 70% 30%, rgba(185,157,107,0.08) 0%, transparent 40%);
+      animation: driftHaze 120s linear infinite;
+      will-change: transform;
+    }
+    @keyframes driftHaze { 0% { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.1); } 100% { transform: rotate(360deg) scale(1); } }
+
+    .tvz-silhouettes {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      pointer-events: none;
+      will-change: transform;
+    }
+    .tvz-silhouette-path {
+      fill: none;
+      stroke: rgba(209,185,138,0.12);
+      stroke-width: 1px;
+    }
+
+    .tvz-film-grain {
+      position: absolute;
+      inset: -100%;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0.06;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      animation: grainShift 8s steps(10) infinite;
+      will-change: transform;
+    }
+    @keyframes grainShift { 0% { transform: translate(0,0); } 100% { transform: translate(5%, 5%); } }
+
+    /* Z-INDEX 9: Dust, 10: Content Shell */
+
     #hero-skylight-canvas {
       position: absolute;
       inset: 0;
@@ -89,7 +181,7 @@
       z-index: 1;
     }
 
-    #hero-poster-fallback {
+    #hero-poster-fallback, #hero-video {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -99,29 +191,14 @@
       transform: scale(1.04);
       z-index: 2;
       opacity: 0;
-      transition: opacity 0.8s ease;
-    }
-
-    #hero-poster-fallback.is-visible {
-      opacity: 1;
-    }
-
-    #hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 42%;
-      transform: scale(1.04);
-      z-index: 3;
-      opacity: 0;
       transition: opacity 1s ease;
+      will-change: transform, opacity;
     }
 
-    #hero-video.is-ready {
+    #hero-poster-fallback.is-visible, #hero-video.is-ready {
       opacity: 1;
     }
+    #hero-video { z-index: 3; }
 
     .video-tint {
       position: absolute;
@@ -136,8 +213,9 @@
     #dust-container {
       position: absolute;
       inset: 0;
-      z-index: 5;
+      z-index: 9;
       pointer-events: none;
+      will-change: transform;
     }
 
     .gold-dust {
@@ -157,7 +235,7 @@
     }
 
     /* ========================================================================
-       FIXED GLOBAL HEADER
+       FIXED GLOBAL HEADER (Upgraded Glass)
        ======================================================================== */
     .site-header {
       position: fixed;
@@ -169,8 +247,21 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 1rem;
-      padding: 1.25rem 4%;
+      padding: 2rem 4%; /* Changed for scroll transition */
       background: linear-gradient(180deg, rgba(8, 9, 9, 0.62) 0%, rgba(8, 9, 9, 0) 100%);
+      transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, padding, background;
+    }
+    /* Added via JS on scroll */
+    .site-header.is-scrolled {
+      padding: 1rem 4%;
+      background: rgba(8, 9, 9, 0.45);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .site-header.is-hidden {
+      transform: translateY(-100%);
     }
 
     .brand-link {
@@ -200,6 +291,7 @@
       margin-top: 3px;
     }
 
+    /* MODIFIED: Upgraded Glass Styling */
     .tagline-pill {
       justify-self: center;
       display: inline-flex;
@@ -207,11 +299,11 @@
       justify-content: center;
       padding: 0.62rem 1.45rem;
       border-radius: 999px;
-      background: rgba(18, 17, 17, 0.56);
-      backdrop-filter: blur(20px) saturate(135%);
-      -webkit-backdrop-filter: blur(20px) saturate(135%);
-      border: 1px solid var(--border-brass);
-      box-shadow: inset 0 1px 0 rgba(255, 252, 250, 0.14), 0 10px 28px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 100%);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 28px rgba(0, 0, 0, 0.35);
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.26em;
@@ -219,6 +311,8 @@
       color: var(--champagne-light);
       white-space: nowrap;
       user-select: none;
+      position: relative;
+      overflow: hidden;
     }
 
     .header-actions {
@@ -243,12 +337,28 @@
       font-size: 10px;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      cursor: pointer;
-      transition: transform 240ms ease, background 240ms ease, border-color 240ms ease;
+      cursor: none; /* Changed for custom cursor */
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease, border-color 240ms ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ADDED: Hover Light Sweep */
+    .login-pill-btn::after, .cta-primary::after, .cta-secondary::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+      transition: none;
+    }
+    .login-pill-btn:hover::after, .cta-primary:hover::after, .cta-secondary:hover::after {
+      left: 200%;
+      transition: left 0.7s ease-in-out;
     }
 
     .login-pill-btn:hover {
-      transform: translateY(-1px);
       border-color: var(--champagne-light);
       background: linear-gradient(135deg, rgba(209, 185, 138, 0.34) 0%, rgba(122, 63, 86, 0.5) 100%);
     }
@@ -260,6 +370,7 @@
       position: relative;
       z-index: 10;
       min-height: 100vh;
+      will-change: transform;
     }
 
     /* PAGE 1 — HERO ENTRANCE */
@@ -275,6 +386,17 @@
 
     .hero-left {
       max-width: 500px;
+    }
+
+    /* MODIFIED: For text reveals */
+    .tvz-reveal-line {
+      display: block;
+      overflow: hidden;
+    }
+    .tvz-reveal-inner {
+      display: block;
+      transform: translateY(105%);
+      will-change: transform;
     }
 
     .hero-headline {
@@ -302,6 +424,8 @@
       color: rgba(233, 228, 217, 0.86);
       max-width: 42ch;
       margin-bottom: 2rem;
+      opacity: 0; /* JS reveal */
+      transform: translateY(24px);
     }
 
     .hero-cta-row {
@@ -309,6 +433,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.9rem;
+      opacity: 0;
+      transform: translateY(30px);
     }
 
     .cta-primary {
@@ -326,13 +452,14 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       text-decoration: none;
-      cursor: pointer;
+      cursor: none;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
-      transition: transform 240ms ease, filter 240ms ease;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 240ms ease;
+      position: relative;
+      overflow: hidden;
     }
 
     .cta-primary:hover {
-      transform: translateY(-2px);
       filter: brightness(1.06);
     }
 
@@ -352,12 +479,13 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       text-decoration: none;
-      cursor: pointer;
-      transition: transform 240ms ease, border-color 240ms ease, background 240ms ease;
+      cursor: none;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, background 240ms ease;
+      position: relative;
+      overflow: hidden;
     }
 
     .cta-secondary:hover {
-      transform: translateY(-2px);
       border-color: var(--champagne-light);
       background: rgba(75, 15, 31, 0.36);
     }
@@ -400,6 +528,8 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--muted);
+      opacity: 0; /* Reveal */
+      transform: translateY(20px);
     }
 
     .status-dot {
@@ -445,6 +575,7 @@
       border: 1px solid var(--border-hairline);
       color: var(--ivory);
       text-decoration: none;
+      cursor: none;
       transition: border-color 220ms ease, transform 220ms ease;
     }
 
@@ -484,8 +615,10 @@
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 1.05rem;
       align-items: stretch;
+      perspective: 900px; /* Added for tilt */
     }
 
+    /* MODIFIED: Specular Edge and Tilt */
     .horizon-tab {
       position: relative;
       display: flex;
@@ -497,21 +630,57 @@
       background: linear-gradient(180deg, rgba(16, 15, 16, 0.64) 0%, rgba(8, 9, 9, 0.82) 100%);
       backdrop-filter: blur(18px) saturate(130%);
       -webkit-backdrop-filter: blur(18px) saturate(130%);
-      border: 1px solid var(--border-brass);
+      border: 1px solid transparent; /* Hide solid border for pseudo */
       box-shadow: inset 0 1px 0 rgba(255, 252, 250, 0.1), 0 16px 36px rgba(0, 0, 0, 0.36);
       text-decoration: none;
       color: var(--ivory);
-      transition: transform 280ms cubic-bezier(.22, 1, .36, 1),
-                  border-color 260ms ease,
-                  background 260ms ease,
-                  box-shadow 280ms ease;
+      cursor: none;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    
+    .horizon-tab::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px;
+      background: conic-gradient(from var(--angle), transparent 0 70%, rgba(255,255,255,0.45) 85%, transparent 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: rotateEdge 8s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotateEdge { to { --angle: 360deg; } }
+    
+    .horizon-tab:hover::before {
+      background: conic-gradient(from var(--angle), transparent 0 70%, rgba(185, 157, 107, 0.8) 85%, transparent 100%);
     }
 
-    .horizon-tab:hover {
-      transform: translateY(-5px);
-      border-color: var(--champagne-light);
-      background: linear-gradient(180deg, rgba(75, 15, 31, 0.42) 0%, rgba(14, 12, 13, 0.88) 100%);
-      box-shadow: inset 0 1px 0 rgba(232, 201, 208, 0.25), 0 22px 46px rgba(75, 15, 31, 0.38);
+    /* Soft glare on hover */
+    .horizon-tab-glare {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 70%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      mix-blend-mode: screen;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+    }
+    .horizon-tab:hover .horizon-tab-glare { opacity: 1; }
+
+    .horizon-tab > div, .horizon-tab > span {
+      transform: translateZ(0px);
+      transition: transform 0.4s ease;
+    }
+    .horizon-tab:hover > div, .horizon-tab:hover > span {
+      transform: translateZ(14px);
     }
 
     .horizon-tab-index {
@@ -803,7 +972,7 @@
       border-radius: 0;
       box-shadow: none;
       text-align: left;
-      cursor: pointer;
+      cursor: none;
       color: var(--ivory);
       transform-style: preserve-3d;
       will-change: transform, opacity;
@@ -1037,7 +1206,7 @@
       font-size: 9.5px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      cursor: pointer;
+      cursor: none;
     }
 
     .tvz-unfurl-close-btn:hover {
@@ -1205,7 +1374,7 @@
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.16em;
-      cursor: pointer;
+      cursor: none;
     }
 
     .modal-title {
@@ -1241,6 +1410,112 @@
       font-size: 14px;
     }
 
+    /* === ADDED: CUSTOM CURSOR STYLES === */
+    .tvz-cursor-dot {
+      position: fixed;
+      top: 0; left: 0;
+      width: 8px; height: 8px;
+      background: var(--champagne-light);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+      display: none;
+    }
+    .tvz-cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 36px; height: 36px;
+      border: 1px solid var(--champagne-light);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      will-change: transform, width, height, background;
+      display: none;
+      transition: width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    }
+    .tvz-cursor-ring.is-active {
+      width: 56px; height: 56px;
+      background: rgba(209, 185, 138, 0.12);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .tvz-cursor-dot, .tvz-cursor-ring { display: block; }
+    }
+
+    /* === ADDED: SCROLL PROGRESS === */
+    .tvz-scroll-progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 2px;
+      background: var(--champagne);
+      z-index: 101;
+      transform-origin: left;
+      transform: scaleX(0);
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    /* === ADDED: SCENE MARKERS === */
+    .tvz-scene-markers {
+      position: fixed;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      z-index: 50;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .tvz-scene-marker {
+      width: 1px; height: 80px;
+      background: rgba(185, 157, 107, 0.2);
+      position: relative;
+    }
+    .tvz-scene-marker-fill {
+      position: absolute;
+      top: 0; left: -1.5px;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--champagne);
+      transform: translateY(0);
+      will-change: transform;
+    }
+
+    /* === ADDED: ENTRANCE CHOREOGRAPHY === */
+    .tvz-global-entrance-veil {
+      position: fixed;
+      inset: 0;
+      background: #080909;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .tvz-global-entrance-slit {
+      position: fixed;
+      top: 50%; left: 50%;
+      width: 2px; height: 0;
+      background: var(--champagne-light);
+      z-index: 1000;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* === ADDED: DISSOLVE BRIDGE === */
+    .tvz-dissolve-bridge {
+      height: 30vh;
+      background: linear-gradient(180deg, var(--obsidian) 0%, var(--porcelain) 100%);
+      position: relative;
+      pointer-events: none;
+    }
+    .tvz-dissolve-line {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 0; height: 1px;
+      background: var(--champagne);
+      transform: translate(-50%, -50%);
+    }
+
     /* ========================================================================
        RESPONSIVE BREAKPOINTS
        ======================================================================== */
@@ -1258,6 +1533,11 @@
     }
 
     @media (max-width: 900px) {
+      /* MOBILE: Hide hover/custom cursor effects */
+      body { cursor: auto !important; }
+      .tvz-cursor-dot, .tvz-cursor-ring, .tvz-scene-markers { display: none !important; }
+      .login-pill-btn, .cta-primary, .cta-secondary, .horizon-tab, .gateway-back-link, .modal-close { cursor: pointer !important; }
+
       .site-header {
         grid-template-columns: 1fr auto;
         row-gap: 0.75rem;
@@ -1340,14 +1620,31 @@
       }
       #dust-container,
       .sa-entrance-veil,
-      .sa-light-slit {
-        display: none;
+      .sa-light-slit,
+      .tvz-global-entrance-veil,
+      .tvz-global-entrance-slit {
+        display: none !important;
       }
+      .tvz-haze, .tvz-film-grain, .tvz-beam-glow { animation: none !important; }
     }
   </style>
 </head>
 <body>
-  <!-- PERSISTENT SHARED LIVE BACKGROUND STAGE (IDENTICAL ACROSS PAGE 1 & PAGE 2) -->
+
+  <!-- ADDED: CUSTOM CURSOR -->
+  <div class="tvz-cursor-dot" id="tvz-cursor-dot" aria-hidden="true"></div>
+  <div class="tvz-cursor-ring" id="tvz-cursor-ring" aria-hidden="true"></div>
+  <div class="tvz-scroll-progress" id="tvz-scroll-progress" aria-hidden="true"></div>
+
+  <!-- ADDED: ENTRANCE CHOREOGRAPHY -->
+  <div class="tvz-global-entrance-veil" id="tvz-global-entrance-veil" aria-hidden="true"></div>
+  <div class="tvz-global-entrance-slit" id="tvz-global-entrance-slit" aria-hidden="true"></div>
+
+  <!-- ADDED: SCENE MARKERS -->
+  <div class="tvz-scene-markers" id="tvz-scene-markers" aria-hidden="true"></div>
+
+  <!-- PERSISTENT SHARED LIVE BACKGROUND STAGE -->
+  <!-- LAYER Z-INDEX: 1:canvas, 2:poster, 3:video, 4:tint+vignette, 5:beam, 6:haze, 7:silhouettes, 8:grain, 9:dust -->
   <div class="live-bg-stage" aria-hidden="true">
     <canvas id="hero-skylight-canvas"></canvas>
     <img id="hero-poster-fallback" alt="" />
@@ -1360,11 +1657,25 @@
       preload="auto"
     ></video>
     <div class="video-tint"></div>
+    
+    <!-- ADDED: DEPTH LAYERS -->
+    <div class="tvz-vignette"></div>
+    <div class="tvz-beam-glow"></div>
+    <div class="tvz-haze"></div>
+    <div class="tvz-silhouettes" id="tvz-silhouettes">
+      <svg width="100%" height="100%" preserveAspectRatio="none">
+        <path class="tvz-silhouette-path" d="M 10% 0 L 10% 100% M 12% 0 L 12% 100%" />
+        <path class="tvz-silhouette-path" d="M 88% 0 L 88% 100% M 90% 0 L 90% 100%" />
+        <path class="tvz-silhouette-path" d="M 45% 70% L 45% 100% M 55% 70% L 55% 100%" />
+      </svg>
+    </div>
+    <div class="tvz-film-grain"></div>
+
     <div id="dust-container"></div>
   </div>
 
   <!-- GLOBAL FIXED HEADER -->
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <a href="/" data-route="/" class="brand-link tvz-focus-ring" aria-label="TOVENZA Home">
       <svg width="26" height="32" viewBox="0 0 96 120" fill="none" aria-hidden="true">
         <rect x="12" y="10" width="72" height="100" stroke="#B99D6B" stroke-width="1.5" />
@@ -1378,19 +1689,22 @@
       </div>
     </a>
 
-    <div class="tagline-pill">BEYOND BUSINESS. BUILT TO ENDURE.</div>
+    <!-- Nav Pill with Sliding Indicator logic (Generic setup) -->
+    <div class="tagline-pill">
+      BEYOND BUSINESS. BUILT TO ENDURE.
+    </div>
 
     <div class="header-actions">
-      <button type="button" class="login-pill-btn tvz-focus-ring" id="btn-login">LOGIN</button>
+      <button type="button" class="login-pill-btn tvz-focus-ring tvz-magnetic" id="btn-login">LOGIN</button>
     </div>
   </header>
 
   <!-- ROUTE SHELL -->
   <div class="route-shell">
     <!-- PAGE 1: HOMEPAGE ENTRANCE (/) -->
-    <main id="view-home" class="hero">
+    <main id="view-home" class="hero tvz-scene">
       <div class="hero-left">
-        <h1 class="hero-headline">
+        <h1 class="hero-headline tvz-reveal-text">
           Beyond Business.
           <span class="gold-italic">Built to Endure.</span>
         </h1>
@@ -1398,11 +1712,11 @@
           Institutional decision architecture engineered in India for global permanence—uniting Career, Astrology, Fashion, Recruitment, and Real Estate under one sovereign standard.
         </p>
         <div class="hero-cta-row">
-          <button type="button" class="cta-primary tvz-focus-ring" id="btn-open-pass">
+          <button type="button" class="cta-primary tvz-focus-ring tvz-magnetic" id="btn-open-pass">
             <span>GET 7-DAY FREE PASS</span>
             <span aria-hidden="true">&rarr;</span>
           </button>
-          <a href="/horizons" data-route="/horizons" class="cta-secondary tvz-focus-ring">
+          <a href="/horizons" data-route="/horizons" class="cta-secondary tvz-focus-ring tvz-magnetic">
             <span>THE FIVE HORIZONS</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
@@ -1412,7 +1726,7 @@
       <div aria-hidden="true"></div>
 
       <div class="hero-right">
-        <div class="editorial-statement">
+        <div class="editorial-statement tvz-reveal-text">
           <span class="outlined">Five Horizons.</span>
           <span class="solid">One Standard.</span>
         </div>
@@ -1428,23 +1742,23 @@
     </main>
 
     <!-- PAGE 2: THE FIVE HORIZONS GATEWAY (/horizons) -->
-    <section id="view-horizons" class="horizons-gateway" aria-labelledby="five-horizons-heading" hidden>
+    <section id="view-horizons" class="horizons-gateway tvz-scene" aria-labelledby="five-horizons-heading" hidden>
       <div class="gateway-top-bar">
-        <a href="/" data-route="/" class="gateway-back-link tvz-focus-ring">
+        <a href="/" data-route="/" class="gateway-back-link tvz-focus-ring tvz-magnetic">
           <span class="mono-label" style="color: var(--champagne-light);">&larr; Return to Entrance</span>
         </a>
-        <a href="/foundations" data-route="/foundations" class="gateway-back-link tvz-focus-ring">
+        <a href="/foundations" data-route="/foundations" class="gateway-back-link tvz-focus-ring tvz-magnetic">
           <span class="mono-label">Four Foundations</span>
         </a>
       </div>
 
       <header class="gateway-header">
         <span class="mono-label" style="color: var(--champagne-light);">SOVEREIGN ECOSYSTEM &bull; GATEWAY</span>
-        <h1 class="gateway-title" id="five-horizons-heading">THE FIVE HORIZONS</h1>
-        <p class="gateway-tagline">Five distinct paths. One enduring standard.</p>
+        <h1 class="gateway-title tvz-reveal-text" id="five-horizons-heading">THE FIVE HORIZONS</h1>
+        <p class="gateway-tagline tvz-reveal-text">Five distinct paths. One enduring standard.</p>
       </header>
 
-      <nav class="horizons-row" aria-label="Select a TOVENZA Horizon">
+      <nav class="horizons-row" id="horizons-row" aria-label="Select a TOVENZA Horizon">
         <a href="/horizons/recruitment" data-route="/horizons/recruitment" class="horizon-tab tvz-focus-ring">
           <div>
             <div class="horizon-tab-index">01 &mdash;</div>
@@ -1452,6 +1766,7 @@
             <p class="horizon-tab-quote">&ldquo;Where talent meets the right opportunity.&rdquo;</p>
           </div>
           <span class="horizon-tab-enter">Enter Horizon <span aria-hidden="true">&rarr;</span></span>
+          <div class="horizon-tab-glare"></div>
         </a>
 
         <a href="/horizons/career" data-route="/horizons/career" class="horizon-tab tvz-focus-ring">
@@ -1461,6 +1776,7 @@
             <p class="horizon-tab-quote">&ldquo;Clarity for every next move.&rdquo;</p>
           </div>
           <span class="horizon-tab-enter">Enter Horizon <span aria-hidden="true">&rarr;</span></span>
+          <div class="horizon-tab-glare"></div>
         </a>
 
         <a href="/horizons/astrology" data-route="/horizons/astrology" class="horizon-tab tvz-focus-ring">
@@ -1470,6 +1786,7 @@
             <p class="horizon-tab-quote">&ldquo;Ancient wisdom. A deeper perspective.&rdquo;</p>
           </div>
           <span class="horizon-tab-enter">Enter Horizon <span aria-hidden="true">&rarr;</span></span>
+          <div class="horizon-tab-glare"></div>
         </a>
 
         <a href="/horizons/fashion" data-route="/horizons/fashion" class="horizon-tab tvz-focus-ring">
@@ -1479,6 +1796,7 @@
             <p class="horizon-tab-quote">&ldquo;Personal expression. Considered choices.&rdquo;</p>
           </div>
           <span class="horizon-tab-enter">Enter Horizon <span aria-hidden="true">&rarr;</span></span>
+          <div class="horizon-tab-glare"></div>
         </a>
 
         <a href="/horizons/real-estate" data-route="/horizons/real-estate" class="horizon-tab tvz-focus-ring">
@@ -1488,6 +1806,7 @@
             <p class="horizon-tab-quote">&ldquo;See beyond the property.&rdquo;</p>
           </div>
           <span class="horizon-tab-enter">Enter Horizon <span aria-hidden="true">&rarr;</span></span>
+          <div class="horizon-tab-glare"></div>
         </a>
       </nav>
 
@@ -1498,17 +1817,17 @@
     </section>
 
     <!-- DEDICATED HORIZON DESTINATION SHELLS (/horizons/*) -->
-    <section id="view-destination" class="destination-shell" aria-labelledby="destination-title" hidden>
+    <section id="view-destination" class="destination-shell tvz-scene" aria-labelledby="destination-title" hidden>
       <div class="destination-card">
         <span class="mono-label" id="destination-code" style="color: var(--champagne-light);">HORIZON 01</span>
-        <h1 class="destination-title" id="destination-title">RECRUITMENT</h1>
-        <p class="destination-tagline" id="destination-tagline">&ldquo;Where talent meets the right opportunity.&rdquo;</p>
+        <h1 class="destination-title tvz-reveal-text" id="destination-title">RECRUITMENT</h1>
+        <p class="destination-tagline tvz-reveal-text" id="destination-tagline">&ldquo;Where talent meets the right opportunity.&rdquo;</p>
         <p class="mono-label" style="margin-top: 0.5rem;">DEDICATED HORIZON CHAMBER &bull; PRE-REGISTRATION STAGE</p>
         <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;">
-          <a href="/horizons" data-route="/horizons" class="cta-secondary tvz-focus-ring">
+          <a href="/horizons" data-route="/horizons" class="cta-secondary tvz-focus-ring tvz-magnetic">
             <span>&larr; Return to The Five Horizons</span>
           </a>
-          <a href="/" data-route="/" class="gateway-back-link tvz-focus-ring">
+          <a href="/" data-route="/" class="gateway-back-link tvz-focus-ring tvz-magnetic">
             <span class="mono-label">Entrance</span>
           </a>
         </div>
@@ -1516,7 +1835,7 @@
     </section>
 
     <!-- PRESERVED FOUR FOUNDATIONS VIEW (/foundations) — STAGE 4 SOVEREIGN ARCHIVE -->
-    <section id="view-foundations" class="page-foundations" aria-labelledby="foundations-heading" hidden>
+    <section id="view-foundations" class="page-foundations tvz-scene" aria-labelledby="foundations-heading" hidden>
       <!-- Signature Moment 01 — Institutional Entrance Veil & Slit -->
       <div class="sa-entrance-veil" id="sa-entrance-veil" aria-hidden="true"></div>
       <div class="sa-light-slit" id="sa-light-slit" aria-hidden="true"></div>
@@ -1538,18 +1857,18 @@
       </div>
 
       <div class="gateway-top-bar" style="position: relative; z-index: 5;">
-        <a href="/horizons" data-route="/horizons" class="gateway-back-link tvz-focus-ring">
+        <a href="/horizons" data-route="/horizons" class="gateway-back-link tvz-focus-ring tvz-magnetic">
           <span class="mono-label">&larr; The Five Horizons</span>
         </a>
-        <a href="/" data-route="/" class="gateway-back-link tvz-focus-ring">
+        <a href="/" data-route="/" class="gateway-back-link tvz-focus-ring tvz-magnetic">
           <span class="mono-label">Entrance</span>
         </a>
       </div>
 
       <header class="sa-header-chamber">
         <span class="mono-label" style="color: var(--champagne-light);">TOVENZA &bull; THE SOVEREIGN ARCHIVE</span>
-        <h1 class="sa-chamber-title" id="foundations-heading">FOUR FOUNDATIONS</h1>
-        <p class="sa-chamber-sub">&ldquo;Permanent constitutional pillars governing every horizon.&rdquo;</p>
+        <h1 class="sa-chamber-title tvz-reveal-text" id="foundations-heading">FOUR FOUNDATIONS</h1>
+        <p class="sa-chamber-sub tvz-reveal-text">&ldquo;Permanent constitutional pillars governing every horizon.&rdquo;</p>
       </header>
 
       <!-- Four Borderless Institutional Inscriptions Along a Gentle Architectural Arc -->
@@ -1676,7 +1995,7 @@
       <p class="modal-body">
         Authenticated member sign-in is currently in pre-registration staging and is not yet active on the public entrance. Request a Seven-Day Founding Pass below for priority onboarding.
       </p>
-      <button type="button" class="cta-primary tvz-focus-ring" id="btn-login-to-pass" style="width: 100%; justify-content: center;">
+      <button type="button" class="cta-primary tvz-focus-ring tvz-magnetic" id="btn-login-to-pass" style="width: 100%; justify-content: center;">
         <span>REQUEST FOUNDING PASS</span>
         <span aria-hidden="true">&rarr;</span>
       </button>
@@ -1713,7 +2032,7 @@
             <option value="Real Estate">05 &mdash; Real Estate</option>
           </select>
         </div>
-        <button type="submit" class="cta-primary tvz-focus-ring" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+        <button type="submit" class="cta-primary tvz-focus-ring tvz-magnetic" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
           <span>SUBMIT PRE-REGISTRATION</span>
           <span aria-hidden="true">&rarr;</span>
         </button>
@@ -1728,7 +2047,29 @@
 
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      const isDesktopFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const isBlobOrSandbox = window.location.protocol === 'blob:' || window.location.origin === 'null';
+      
+      // GSAP & ScrollTrigger setup
+      if (window.gsap && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+      }
+
+      /* ======================================================================
+         0. TEXT REVEAL WRAPPER (Preserves Content/ARIA)
+         ====================================================================== */
+      function wrapTextForReveal() {
+        document.querySelectorAll('.tvz-reveal-text').forEach(el => {
+          if (el.dataset.wrapped) return;
+          // Wrap the block contents safely
+          const html = el.innerHTML;
+          const text = el.innerText || el.textContent;
+          el.setAttribute('aria-label', text);
+          el.innerHTML = `<span class="tvz-reveal-line"><span class="tvz-reveal-inner" aria-hidden="true">${html}</span></span>`;
+          el.dataset.wrapped = "true";
+        });
+      }
+      wrapTextForReveal();
 
       /* ======================================================================
          1. SHARED LIVE BACKGROUND (SKYLIGHT FISH SWARM + VOLUMETRIC FALLBACK)
@@ -1784,7 +2125,6 @@
           heroVideo.load();
         }
 
-        /* Volumetric Skylight & Luminous Fish Swarm Ambient Backdrop */
         if (skylightCanvas) {
           const ctx = skylightCanvas.getContext('2d');
           let w = 0;
@@ -1810,7 +2150,6 @@
             if (!ctx || !w || !h) return;
             ctx.clearRect(0, 0, w, h);
 
-            /* Overhead skylight aperture & sunbeams */
             const beamGrad = ctx.createLinearGradient(w * 0.5, 0, w * 0.5, h * 0.92);
             beamGrad.addColorStop(0, 'rgba(209, 232, 224, 0.24)');
             beamGrad.addColorStop(0.35, 'rgba(130, 178, 175, 0.11)');
@@ -1827,14 +2166,12 @@
             ctx.fill();
             ctx.restore();
 
-            /* Sunlit skylight frame at top center */
             ctx.save();
             ctx.strokeStyle = 'rgba(209, 185, 138, 0.32)';
             ctx.lineWidth = 1.2;
             ctx.strokeRect(w * 0.41, -4, w * 0.18, h * 0.11);
             ctx.restore();
 
-            /* Luminous swimming fish swarm */
             for (let i = 0; i < fishes.length; i++) {
               const f = fishes[i];
               if (!reducedMotionQuery.matches) {
@@ -1870,34 +2207,14 @@
       }
 
       /* ======================================================================
-         2. CLIENT-SIDE ROUTER (PAGE 1 /, PAGE 2 /horizons, & 5 DESTINATIONS)
+         2. CLIENT-SIDE ROUTER & SCROLLTRIGGER INIT
          ====================================================================== */
       const HORIZON_DESTINATIONS = {
-        '/horizons/recruitment': {
-          code: 'HORIZON 01 — RECRUITMENT',
-          title: 'RECRUITMENT',
-          tagline: '\u201CWhere talent meets the right opportunity.\u201D'
-        },
-        '/horizons/career': {
-          code: 'HORIZON 02 — CAREER',
-          title: 'CAREER',
-          tagline: '\u201CClarity for every next move.\u201D'
-        },
-        '/horizons/astrology': {
-          code: 'HORIZON 03 — ASTROLOGY',
-          title: 'ASTROLOGY',
-          tagline: '\u201CAncient wisdom. A deeper perspective.\u201D'
-        },
-        '/horizons/fashion': {
-          code: 'HORIZON 04 — FASHION',
-          title: 'FASHION',
-          tagline: '\u201CPersonal expression. Considered choices.\u201D'
-        },
-        '/horizons/real-estate': {
-          code: 'HORIZON 05 — REAL ESTATE',
-          title: 'REAL ESTATE',
-          tagline: '\u201CSee beyond the property.\u201D'
-        }
+        '/horizons/recruitment': { code: 'HORIZON 01 — RECRUITMENT', title: 'RECRUITMENT', tagline: '\u201CWhere talent meets the right opportunity.\u201D' },
+        '/horizons/career': { code: 'HORIZON 02 — CAREER', title: 'CAREER', tagline: '\u201CClarity for every next move.\u201D' },
+        '/horizons/astrology': { code: 'HORIZON 03 — ASTROLOGY', title: 'ASTROLOGY', tagline: '\u201CAncient wisdom. A deeper perspective.\u201D' },
+        '/horizons/fashion': { code: 'HORIZON 04 — FASHION', title: 'FASHION', tagline: '\u201CPersonal expression. Considered choices.\u201D' },
+        '/horizons/real-estate': { code: 'HORIZON 05 — REAL ESTATE', title: 'REAL ESTATE', tagline: '\u201CSee beyond the property.\u201D' }
       };
 
       const viewHome = document.getElementById('view-home');
@@ -1909,11 +2226,89 @@
       const destTaglineEl = document.getElementById('destination-tagline');
 
       function getCurrentRoutePath() {
-        if (isBlobOrSandbox) {
-          const hash = window.location.hash.replace(/^#/, '');
-          return hash || '/';
-        }
+        if (isBlobOrSandbox) return window.location.hash.replace(/^#/, '') || '/';
         return window.location.pathname.replace(/\/+$/, '') || '/';
+      }
+
+      function initScrollTriggers() {
+        if (!window.gsap || !window.ScrollTrigger || reducedMotionQuery.matches) return;
+        window.ScrollTrigger.getAll().forEach(t => t.kill());
+        
+        // Setup markers for each scene
+        const scenes = document.querySelectorAll('.tvz-scene');
+        const markerContainer = document.getElementById('tvz-scene-markers');
+        if (markerContainer) {
+          markerContainer.innerHTML = '';
+          scenes.forEach((scene, i) => {
+            const marker = document.createElement('div');
+            marker.className = 'tvz-scene-marker';
+            const fill = document.createElement('div');
+            fill.className = 'tvz-scene-marker-fill';
+            marker.appendChild(fill);
+            markerContainer.appendChild(marker);
+            
+            window.gsap.to(fill, {
+              y: 76,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: scene,
+                start: 'top center',
+                end: 'bottom center',
+                scrub: true
+              }
+            });
+          });
+        }
+
+        // Scroll progress
+        window.gsap.to('#tvz-scroll-progress', {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true }
+        });
+
+        // Hero Parallax Fade
+        if (viewHome && !viewHome.hidden) {
+          window.gsap.to('#hero-video', {
+            scale: 1.18,
+            filter: 'brightness(55%)',
+            ease: 'none',
+            scrollTrigger: { trigger: viewHome, start: 'top top', end: 'bottom top', scrub: 0.6 }
+          });
+          window.gsap.to('.hero-left, .hero-right, .hero-footer-bar', {
+            y: -40, opacity: 0.2,
+            ease: 'none',
+            scrollTrigger: { trigger: viewHome, start: 'top -20%', end: 'bottom top', scrub: 0.6 }
+          });
+        }
+
+        // Sticky Scene (Desktop only)
+        if (isDesktopFine && viewHorizons && !viewHorizons.hidden) {
+          const row = document.getElementById('horizons-row');
+          const cards = document.querySelectorAll('.horizon-tab');
+          if (row && cards.length) {
+            const tl = window.gsap.timeline({
+              scrollTrigger: { trigger: viewHorizons, start: 'center center', end: '+=100%', pin: true, scrub: 0.5 }
+            });
+            cards.forEach((card, i) => {
+               tl.fromTo(card, {z: 0, opacity: 0.55}, {z: 20, opacity: 1, duration: 1})
+                 .to(card, {z: 0, opacity: 0.55, duration: 1}, "+=0.5");
+            });
+          }
+        }
+
+        // Text Reveals
+        scenes.forEach(scene => {
+          if(!scene.hidden) {
+            const inners = scene.querySelectorAll('.tvz-reveal-inner');
+            if (inners.length) {
+              window.gsap.fromTo(inners, 
+                { y: '105%' }, 
+                { y: '0%', duration: 1, ease: 'power4.out', stagger: 0.12, scrollTrigger: { trigger: scene, start: 'top 80%' } }
+              );
+            }
+          }
+        });
       }
 
       function renderRoute(rawPath) {
@@ -1943,11 +2338,12 @@
           document.title = 'TOVENZA | Sovereign Ecosystem';
         }
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        setTimeout(initScrollTriggers, 100);
       }
 
       /* ====================================================================
-         SIGNATURE MOMENT 01 — INSTITUTIONAL ENTRANCE (SLIT -> COLUMN -> 0.35s)
+         SIGNATURE MOMENT 01 — INSTITUTIONAL ENTRANCE
          ==================================================================== */
       const archiveVeil = document.getElementById('sa-entrance-veil');
       const archiveSlit = document.getElementById('sa-light-slit');
@@ -2004,30 +2400,78 @@
 
       document.addEventListener('click', (e) => {
         const link = e.target.closest('a[data-route]');
-        if (!link) return;
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        navigateTo(link.getAttribute('data-route'));
+        if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+          e.preventDefault();
+          
+          // ADDED: Click Ring
+          if (window.gsap && !reducedMotionQuery.matches) {
+            const rect = link.getBoundingClientRect();
+            const ring = document.createElement('div');
+            ring.className = 'sa-seal-ring';
+            ring.style.left = `${e.clientX - rect.left}px`;
+            ring.style.top = `${e.clientY - rect.top}px`;
+            ring.style.position = 'absolute';
+            ring.style.borderColor = 'var(--champagne-light)';
+            ring.style.opacity = '1';
+            link.appendChild(ring);
+            window.gsap.to(ring, {scale: 4, opacity: 0, duration: 0.7, onComplete: () => ring.remove()});
+          }
+          navigateTo(link.getAttribute('data-route'));
+        }
       });
 
       window.addEventListener('popstate', () => renderRoute(getCurrentRoutePath()));
       window.addEventListener('hashchange', () => renderRoute(getCurrentRoutePath()));
 
       /* ======================================================================
-         3. COORDINATED SINGLE ANIMATION LOOP (SKYLIGHT + SUBTLE PARALLAX)
+         3. COORDINATED SINGLE ANIMATION LOOP (SKYLIGHT + PARALLAX + CURSOR)
          ====================================================================== */
-      const mouse = { nx: 0, ny: 0, px: -9999, py: -9999 };
+      const mouse = { nx: 0, ny: 0, px: -9999, py: -9999, isHovering: false };
       const currentMouse = { x: 0, y: 0 };
       let rafId = null;
+      let lastScrollY = window.scrollY;
+
+      const cursorDot = document.getElementById('tvz-cursor-dot');
+      const cursorRing = document.getElementById('tvz-cursor-ring');
+      const header = document.getElementById('site-header');
+      const silhouettes = document.getElementById('tvz-silhouettes');
+      const haze = document.querySelector('.tvz-haze');
+      
+      let cursorDotX = window.innerWidth/2, cursorDotY = window.innerHeight/2;
+      let cursorRingX = window.innerWidth/2, cursorRingY = window.innerHeight/2;
 
       window.addEventListener('pointermove', (e) => {
         mouse.px = e.clientX;
         mouse.py = e.clientY;
         mouse.nx = (e.clientX / window.innerWidth) * 2 - 1;
         mouse.ny = (e.clientY / window.innerHeight) * 2 - 1;
+        
+        if (e.target.closest('a, button, .tvz-magnetic, .horizon-tab')) {
+          mouse.isHovering = true;
+          if (cursorRing) cursorRing.classList.add('is-active');
+        } else {
+          mouse.isHovering = false;
+          if (cursorRing) cursorRing.classList.remove('is-active');
+        }
       }, { passive: true });
 
       function animateFrame(now) {
+        if (document.visibilityState === 'hidden') {
+          rafId = window.requestAnimationFrame(animateFrame);
+          return;
+        }
+
+        // Scroll Logic for Header
+        const currentScrollY = window.scrollY;
+        if (header) {
+          if (currentScrollY > 80) header.classList.add('is-scrolled');
+          else header.classList.remove('is-scrolled');
+          
+          if (currentScrollY > 200 && currentScrollY > lastScrollY) header.classList.add('is-hidden');
+          else header.classList.remove('is-hidden');
+        }
+        lastScrollY = currentScrollY;
+
         if (typeof window.__renderSkylightFrame === 'function') {
           window.__renderSkylightFrame(now || performance.now());
         }
@@ -2036,13 +2480,51 @@
           currentMouse.x += (mouse.nx - currentMouse.x) * 0.04;
           currentMouse.y += (mouse.ny - currentMouse.y) * 0.04;
 
+          // Parallax Layers
           if (heroVideo && heroVideo.classList.contains('is-ready')) {
-            heroVideo.style.transform =
-              'translate3d(' + (currentMouse.x * -12).toFixed(2) + 'px, ' +
-              (currentMouse.y * -8).toFixed(2) + 'px, 0) scale(1.04)';
+            heroVideo.style.transform = `translate3d(${(currentMouse.x * -12).toFixed(2)}px, ${(currentMouse.y * -8).toFixed(2)}px, 0) scale(1.04)`;
+          }
+          if (silhouettes) silhouettes.style.transform = `translate3d(${(currentMouse.x * -20).toFixed(2)}px, ${(currentMouse.y * -15).toFixed(2)}px, 0)`;
+          if (haze) haze.style.transform = `translate3d(${(currentMouse.x * -35).toFixed(2)}px, ${(currentMouse.y * -25).toFixed(2)}px, 0) rotate(${now * 0.003}deg)`;
+          
+          const textCols = document.querySelectorAll('.hero-left, .hero-right');
+          textCols.forEach(el => el.style.transform = `translate3d(${(currentMouse.x * 8).toFixed(2)}px, ${(currentMouse.y * 6).toFixed(2)}px, 0)`);
+
+          // Magnetic Buttons (Desktop)
+          if (isDesktopFine && mouse.px > -5000) {
+            document.querySelectorAll('.tvz-magnetic').forEach(btn => {
+              const rect = btn.getBoundingClientRect();
+              const cx = rect.left + rect.width / 2;
+              const cy = rect.top + rect.height / 2;
+              const dx = mouse.px - cx;
+              const dy = mouse.py - cy;
+              const dist = Math.sqrt(dx*dx + dy*dy);
+              if (dist < 90) {
+                window.gsap.to(btn, { x: dx * 0.3, y: dy * 0.3, duration: 0.3, ease: 'power2.out' });
+              } else {
+                window.gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.6)' });
+              }
+            });
+            
+            // Horizon Card 3D Tilt
+            document.querySelectorAll('.horizon-tab').forEach(card => {
+              const rect = card.getBoundingClientRect();
+              if (mouse.px >= rect.left && mouse.px <= rect.right && mouse.py >= rect.top && mouse.py <= rect.bottom) {
+                const rx = ((mouse.py - rect.top) / rect.height - 0.5) * -16; // Up to 8deg tilt (x2 for effect)
+                const ry = ((mouse.px - rect.left) / rect.width - 0.5) * 16;
+                const glare = card.querySelector('.horizon-tab-glare');
+                window.gsap.to(card, { rotateX: rx, rotateY: ry, duration: 0.3 });
+                if (glare) {
+                   glare.style.left = `${mouse.px - rect.left}px`;
+                   glare.style.top = `${mouse.py - rect.top}px`;
+                }
+              } else {
+                window.gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.5 });
+              }
+            });
           }
 
-          /* Signature Moment 02 — Cursor Inspection Lamp inside Single RAF Loop */
+          // Cursor Lamp
           if (viewFoundations && !viewFoundations.hidden && archiveEngraved && !isTouchDevice && mouse.px > -5000) {
             const box = viewFoundations.getBoundingClientRect();
             const lx = (mouse.px - box.left).toFixed(1) + 'px';
@@ -2054,6 +2536,16 @@
               archiveLampGlow.style.setProperty('--lamp-y', ly);
             }
           }
+
+          // Custom Cursor Interpolation
+          if (isDesktopFine && mouse.px > -5000 && cursorDot && cursorRing) {
+            cursorDotX += (mouse.px - cursorDotX) * 0.2;
+            cursorDotY += (mouse.py - cursorDotY) * 0.2;
+            cursorRingX += (mouse.px - cursorRingX) * 0.1;
+            cursorRingY += (mouse.py - cursorRingY) * 0.1;
+            cursorDot.style.transform = `translate3d(${cursorDotX}px, ${cursorDotY}px, 0) translate(-50%, -50%)`;
+            cursorRing.style.transform = `translate3d(${cursorRingX}px, ${cursorRingY}px, 0) translate(-50%, -50%)`;
+          }
         }
 
         rafId = window.requestAnimationFrame(animateFrame);
@@ -2063,34 +2555,10 @@
          SHARED UNFURL ENGINE FOR THE FOUR FOUNDATIONS
          ==================================================================== */
       const FOUNDATIONS_CHARTERS = {
-        'sovereign-identity': {
-          roman: 'I',
-          numeral: 'FOUNDATION I &bull; SOVEREIGN IDENTITY',
-          title: 'Sovereign Identity',
-          summary: 'Consent-first ethics, epistemic honesty, and timeless institutional craft.',
-          clause: 'TOVENZA never manufactures urgency, disguises demonstration states as live settlements, or treats personal data as an unconsented commodity.'
-        },
-        'architectural-authority': {
-          roman: 'II',
-          numeral: 'FOUNDATION II &bull; ARCHITECTURAL AUTHORITY',
-          title: 'Architectural Authority',
-          summary: 'Stage-gate discipline ensuring every system is verified before commercial scale.',
-          clause: 'Each horizon is engineered with clear boundaries, clean separation of concerns, and deliberate progression from prototype to live operation.'
-        },
-        'financial-sophistication': {
-          roman: 'III',
-          numeral: 'FOUNDATION III &bull; FINANCIAL SOPHISTICATION',
-          title: 'Financial Sophistication',
-          summary: 'Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.',
-          clause: 'All commercial flows remain strictly governed by transparent math and pre-registration safeguards until corporate and banking activation are complete.'
-        },
-        'global-ecosystem': {
-          roman: 'IV',
-          numeral: 'FOUNDATION IV &bull; GLOBAL ECOSYSTEM',
-          title: 'Global Ecosystem',
-          summary: 'India-rooted institutional standards built for enduring global relevance.',
-          clause: 'Built in India with global architectural clarity so every horizon scales coherently across borders without sacrificing local precision.'
-        }
+        'sovereign-identity': { roman: 'I', numeral: 'FOUNDATION I &bull; SOVEREIGN IDENTITY', title: 'Sovereign Identity', summary: 'Consent-first ethics, epistemic honesty, and timeless institutional craft.', clause: 'TOVENZA never manufactures urgency, disguises demonstration states as live settlements, or treats personal data as an unconsented commodity.' },
+        'architectural-authority': { roman: 'II', numeral: 'FOUNDATION II &bull; ARCHITECTURAL AUTHORITY', title: 'Architectural Authority', summary: 'Stage-gate discipline ensuring every system is verified before commercial scale.', clause: 'Each horizon is engineered with clear boundaries, clean separation of concerns, and deliberate progression from prototype to live operation.' },
+        'financial-sophistication': { roman: 'III', numeral: 'FOUNDATION III &bull; FINANCIAL SOPHISTICATION', title: 'Financial Sophistication', summary: 'Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.', clause: 'All commercial flows remain strictly governed by transparent math and pre-registration safeguards until corporate and banking activation are complete.' },
+        'global-ecosystem': { roman: 'IV', numeral: 'FOUNDATION IV &bull; GLOBAL ECOSYSTEM', title: 'Global Ecosystem', summary: 'India-rooted institutional standards built for enduring global relevance.', clause: 'Built in India with global architectural clarity so every horizon scales coherently across borders without sacrificing local precision.' }
       };
 
       const unfurlOverlay = document.getElementById('tvz-unfurl-overlay');
@@ -2120,25 +2588,9 @@
         let activeTimeline = null;
 
         function killActiveTimeline() {
-          if (activeTimeline) {
-            activeTimeline.kill();
-            activeTimeline = null;
-          }
+          if (activeTimeline) { activeTimeline.kill(); activeTimeline = null; }
           if (window.gsap) {
-            window.gsap.killTweensOf([
-              unfurlBackdrop,
-              unfurlSheet,
-              unfurlRollerTop,
-              unfurlRollerBottom,
-              unfurlCapRomanEl,
-              unfurlSummaryEl,
-              unfurlClauseEl,
-              quill1El,
-              quill2El,
-              unfurlSealEl,
-              sealGlintEl,
-              sealRingEl
-            ]);
+            window.gsap.killTweensOf([ unfurlBackdrop, unfurlSheet, unfurlRollerTop, unfurlRollerBottom, unfurlCapRomanEl, unfurlSummaryEl, unfurlClauseEl, quill1El, quill2El, unfurlSealEl, sealGlintEl, sealRingEl ]);
           }
         }
 
@@ -2160,17 +2612,13 @@
         }
 
         function open(foundationId, triggerEl) {
-          if (isAnimating || !FOUNDATIONS_CHARTERS[foundationId] || !unfurlOverlay || !unfurlSheet) {
-            return;
-          }
+          if (isAnimating || !FOUNDATIONS_CHARTERS[foundationId] || !unfurlOverlay || !unfurlSheet) return;
           isAnimating = true;
           selectedFoundationId = foundationId;
           activeTriggerEl = triggerEl || document.activeElement;
           populateCharter(foundationId);
 
-          if (activeTriggerEl && activeTriggerEl.classList) {
-            activeTriggerEl.classList.add('is-tipping');
-          }
+          if (activeTriggerEl && activeTriggerEl.classList) activeTriggerEl.classList.add('is-tipping');
 
           unfurlOverlay.classList.add('is-open');
           killActiveTimeline();
@@ -2194,14 +2642,7 @@
           const originOffsetY = (rect.top + rect.height * 0.5) - (window.innerHeight * 0.5);
 
           window.gsap.set(unfurlBackdrop, { opacity: 0 });
-          window.gsap.set(unfurlSheet, {
-            opacity: 0,
-            x: originOffsetX * 0.42,
-            y: originOffsetY * 0.42 - 14,
-            rotateX: 18,
-            scaleY: 0.22,
-            transformPerspective: 1200
-          });
+          window.gsap.set(unfurlSheet, { opacity: 0, x: originOffsetX * 0.42, y: originOffsetY * 0.42 - 14, rotateX: 18, scaleY: 0.22, transformPerspective: 1200 });
           window.gsap.set([unfurlRollerTop, unfurlRollerBottom], { scaleX: 0.5, opacity: 0.75 });
           window.gsap.set(unfurlCapRomanEl, { scale: 1.5, opacity: 0.35 });
           window.gsap.set([unfurlSummaryEl, unfurlClauseEl], { clipPath: 'inset(0 100% 0 0)' });
@@ -2212,9 +2653,7 @@
 
           activeTimeline = window.gsap.timeline({
             onComplete: () => {
-              if (activeTriggerEl && activeTriggerEl.classList) {
-                activeTriggerEl.classList.remove('is-tipping');
-              }
+              if (activeTriggerEl && activeTriggerEl.classList) activeTriggerEl.classList.remove('is-tipping');
               isAnimating = false;
               if (unfurlCloseBtn) unfurlCloseBtn.focus();
             }
@@ -2222,45 +2661,18 @@
 
           activeTimeline
             .to(unfurlBackdrop, { opacity: 1, duration: 0.28, ease: 'power2.out' }, 0)
-            .to(unfurlSheet, {
-              opacity: 1,
-              x: 0,
-              y: -8,
-              rotateX: 6,
-              scaleY: 0.34,
-              duration: 0.26,
-              ease: 'power2.out'
-            }, 0.04)
-            .to([unfurlRollerTop, unfurlRollerBottom], {
-              scaleX: 1,
-              opacity: 1,
-              duration: 0.24,
-              ease: 'power2.inOut'
-            }, 0.22)
-            .to(unfurlCapRomanEl, {
-              scale: 1,
-              opacity: 1,
-              duration: 0.26,
-              ease: 'power2.out'
-            }, 0.22)
-            .to(unfurlSheet, {
-              y: 0,
-              rotateX: 0,
-              scaleY: 1,
-              duration: 0.44,
-              ease: 'power3.out'
-            }, 0.34)
-            /* Quill-Tip Progressive Ink Reveal Line 1 */
+            .to(unfurlSheet, { opacity: 1, x: 0, y: -8, rotateX: 6, scaleY: 0.34, duration: 0.26, ease: 'power2.out' }, 0.04)
+            .to([unfurlRollerTop, unfurlRollerBottom], { scaleX: 1, opacity: 1, duration: 0.24, ease: 'power2.inOut' }, 0.22)
+            .to(unfurlCapRomanEl, { scale: 1, opacity: 1, duration: 0.26, ease: 'power2.out' }, 0.22)
+            .to(unfurlSheet, { y: 0, rotateX: 0, scaleY: 1, duration: 0.44, ease: 'power3.out' }, 0.34)
             .set(quill1El, { opacity: 1 }, 0.68)
             .to(unfurlSummaryEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.44, ease: 'power1.inOut' }, 0.68)
             .to(quill1El, { left: '96%', duration: 0.44, ease: 'power1.inOut' }, 0.68)
             .to(quill1El, { opacity: 0, duration: 0.12 }, 1.12)
-            /* Quill-Tip Progressive Ink Reveal Line 2 */
             .set(quill2El, { opacity: 1 }, 1.05)
             .to(unfurlClauseEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.48, ease: 'power1.inOut' }, 1.05)
             .to(quill2El, { left: '96%', duration: 0.48, ease: 'power1.inOut' }, 1.05)
             .to(quill2El, { opacity: 0, duration: 0.12 }, 1.53)
-            /* Signature Moment 03 — Descent -> Impact Deformation -> Champagne Glint -> 1px Ring */
             .to(unfurlSealEl, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: 'power3.in' }, 1.50)
             .to(unfurlSealEl, { scaleX: 1.13, scaleY: 0.88, duration: 0.08, ease: 'power2.out' }, 1.74)
             .to(unfurlSealEl, { scaleX: 1, scaleY: 1, duration: 0.16, ease: 'elastic.out(1, 0.5)' }, 1.82)
@@ -2269,12 +2681,9 @@
         }
 
         function close() {
-          if (isAnimating || !selectedFoundationId || !unfurlOverlay || !unfurlSheet) {
-            return;
-          }
+          if (isAnimating || !selectedFoundationId || !unfurlOverlay || !unfurlSheet) return;
           isAnimating = true;
           killActiveTimeline();
-
           const returnTarget = activeTriggerEl;
 
           const finishClose = () => {
@@ -2282,51 +2691,29 @@
             selectedFoundationId = null;
             activeTriggerEl = null;
             isAnimating = false;
-            if (returnTarget && typeof returnTarget.focus === 'function') {
-              returnTarget.focus();
-            }
+            if (returnTarget && typeof returnTarget.focus === 'function') returnTarget.focus();
           };
 
-          if (reducedMotionQuery.matches || !window.gsap) {
-            finishClose();
-            return;
-          }
+          if (reducedMotionQuery.matches || !window.gsap) { finishClose(); return; }
 
           activeTimeline = window.gsap.timeline({ onComplete: finishClose });
           activeTimeline
             .to(unfurlSealEl, { opacity: 0, scale: 0.85, duration: 0.16, ease: 'power2.in' }, 0)
             .to([unfurlClauseEl, unfurlSummaryEl], { clipPath: 'inset(0 100% 0 0)', duration: 0.18, ease: 'power2.in' }, 0.04)
-            .to(unfurlSheet, {
-              scaleY: 0.22,
-              rotateX: 12,
-              opacity: 0,
-              duration: 0.34,
-              ease: 'power2.in'
-            }, 0.16)
+            .to(unfurlSheet, { scaleY: 0.22, rotateX: 12, opacity: 0, duration: 0.34, ease: 'power2.in' }, 0.16)
             .to(unfurlBackdrop, { opacity: 0, duration: 0.24, ease: 'power2.in' }, 0.24);
         }
 
-        return {
-          open,
-          close,
-          isOpen: () => Boolean(selectedFoundationId)
-        };
+        return { open, close, isOpen: () => Boolean(selectedFoundationId) };
       })();
 
       foundationTriggers.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const foundationKey = btn.getAttribute('data-foundation');
-          UnfurlEngine.open(foundationKey, btn);
-        });
-
+        btn.addEventListener('click', () => { UnfurlEngine.open(btn.getAttribute('data-foundation'), btn); });
         btn.addEventListener('pointerenter', () => {
           if (arcGrid) arcGrid.classList.add('has-hover');
           const goldenCurve = btn.querySelector('.sa-golden-curve');
-          if (goldenCurve && window.gsap && !reducedMotionQuery.matches) {
-            window.gsap.fromTo(goldenCurve, { strokeDashoffset: 130 }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' });
-          }
+          if (goldenCurve && window.gsap && !reducedMotionQuery.matches) window.gsap.fromTo(goldenCurve, { strokeDashoffset: 130 }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' });
         });
-
         btn.addEventListener('pointermove', (e) => {
           if (reducedMotionQuery.matches || isTouchDevice) return;
           const box = btn.getBoundingClientRect();
@@ -2335,23 +2722,16 @@
           const depth = parseFloat(btn.getAttribute('data-depth') || '1');
           const arc = btn.getAttribute('data-arc');
           const baseY = (arc === 'outer-left' || arc === 'outer-right') ? 16 : -20;
-          btn.style.transform =
-            'translate3d(' + (nx * 7 * depth).toFixed(2) + 'px, ' + (baseY + ny * 5).toFixed(2) + 'px, ' + (28 * depth).toFixed(1) + 'px) ' +
-            'rotateY(' + (nx * 5 * depth).toFixed(2) + 'deg) rotateX(' + (-ny * 4 * depth).toFixed(2) + 'deg)';
+          btn.style.transform = `translate3d(${(nx * 7 * depth).toFixed(2)}px, ${(baseY + ny * 5).toFixed(2)}px, ${(28 * depth).toFixed(1)}px) rotateY(${(nx * 5 * depth).toFixed(2)}deg) rotateX(${(-ny * 4 * depth).toFixed(2)}deg)`;
         });
-
         btn.addEventListener('pointerleave', () => {
           if (arcGrid) arcGrid.classList.remove('has-hover');
           btn.style.transform = '';
         });
       });
 
-      if (unfurlCloseBtn) {
-        unfurlCloseBtn.addEventListener('click', () => UnfurlEngine.close());
-      }
-      if (unfurlBackdrop) {
-        unfurlBackdrop.addEventListener('click', () => UnfurlEngine.close());
-      }
+      if (unfurlCloseBtn) unfurlCloseBtn.addEventListener('click', () => UnfurlEngine.close());
+      if (unfurlBackdrop) unfurlBackdrop.addEventListener('click', () => UnfurlEngine.close());
 
       /* ======================================================================
          4. MODALS (LOGIN GATEWAY & SEVEN-DAY FOUNDING PASS)
@@ -2369,13 +2749,10 @@
         const closeBtn = modal.querySelector('button');
         if (closeBtn) closeBtn.focus();
       }
-
       function closeModal(modal) {
         if (!modal) return;
         modal.classList.remove('is-open');
-        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
-          lastTriggerEl.focus();
-        }
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') lastTriggerEl.focus();
       }
 
       document.getElementById('btn-login').addEventListener('click', (e) => openModal(loginModal, e.currentTarget));
@@ -2390,9 +2767,7 @@
 
       [loginModal, passModal].forEach((m) => {
         if (!m) return;
-        m.addEventListener('click', (e) => {
-          if (e.target === m) closeModal(m);
-        });
+        m.addEventListener('click', (e) => { if (e.target === m) closeModal(m); });
       });
 
       document.addEventListener('keydown', (e) => {
@@ -2415,11 +2790,45 @@
       }
 
       /* ======================================================================
-         5. INITIALIZE ON LOAD
+         5. ENTRANCE CHOREOGRAPHY
+         ====================================================================== */
+      function runGlobalEntrance() {
+        if (!window.gsap || reducedMotionQuery.matches) {
+          document.querySelectorAll('.tvz-reveal-inner, .hero-subcopy, .hero-cta-row, .hero-footer-bar').forEach(el => el.style.transform = 'none');
+          document.querySelectorAll('.hero-subcopy, .hero-cta-row, .hero-footer-bar').forEach(el => el.style.opacity = '1');
+          return;
+        }
+
+        const tl = window.gsap.timeline();
+        
+        // 1. Black overlay fade out
+        tl.to('#tvz-global-entrance-veil', { opacity: 0, duration: 0.8, ease: 'power2.out' }, 0);
+        
+        // 2. Light slit
+        tl.to('#tvz-global-entrance-slit', { height: '60vh', duration: 0.4, ease: 'power3.inOut' }, 0.2)
+          .to('#tvz-global-entrance-slit', { width: '18vw', opacity: 0, duration: 0.5, ease: 'power2.out' }, 0.6);
+
+        // 3. Header
+        tl.fromTo('#site-header', { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.6);
+
+        // 4. Content Reveals
+        if (viewHome && !viewHome.hidden) {
+          const inners = viewHome.querySelectorAll('.tvz-reveal-inner');
+          if (inners.length) tl.to(inners, { y: '0%', duration: 1, ease: 'power4.out', stagger: 0.12 }, 0.8);
+          
+          tl.to('.hero-subcopy, .hero-cta-row', { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.1 }, 1.0);
+          tl.to('.hero-footer-bar', { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 1.2);
+          tl.fromTo('.gold-dust', { scale: 0.6 }, { scale: 1, duration: 0.8, ease: 'back.out(1.5)', stagger: 0.08 }, 1.0);
+        }
+      }
+
+      /* ======================================================================
+         6. INITIALIZE ON LOAD
          ====================================================================== */
       window.addEventListener('load', () => {
         initSharedLiveBackground();
         renderRoute(getCurrentRoutePath());
+        runGlobalEntrance();
         rafId = window.requestAnimationFrame(animateFrame);
       });
     })();
