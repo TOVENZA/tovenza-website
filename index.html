@@ -12,7 +12,6 @@
     rel="stylesheet"
   />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 
   <style>
@@ -52,8 +51,11 @@
       body {
         cursor: none;
       }
-      a, button, input, select, textarea, [role="button"] {
+      a, button, input, textarea, [role="button"] {
         cursor: none;
+      }
+      select {
+        cursor: pointer !important;
       }
       input, textarea {
         cursor: text !important;
@@ -167,7 +169,7 @@
       width: 100%;
       height: 100%;
       display: block;
-      z-index: 1;
+      z-index: 2;
     }
 
     #hero-poster-fallback, #hero-video {
@@ -178,16 +180,15 @@
       object-fit: cover;
       object-position: 50% 42%;
       transform: scale(1.04);
-      z-index: 2;
+      z-index: 1;
       opacity: 0;
       transition: opacity 1s ease;
       will-change: transform, opacity;
     }
 
-    #hero-poster-fallback.is-visible, #hero-video.is-ready {
-      opacity: 1;
+    #hero-poster-fallback.is-visible {
+      opacity: 0.42;
     }
-    #hero-video { z-index: 3; }
 
     .video-tint {
       position: absolute;
@@ -244,9 +245,6 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .site-header.is-hidden {
-      transform: translateY(-100%);
     }
 
     .brand-link {
@@ -352,36 +350,6 @@
       color: var(--porcelain);
     }
 
-    .auth-mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.45rem;
-      padding: 0.3rem;
-      border-radius: 999px;
-      background: rgba(8, 9, 9, 0.85);
-      border: 1px solid var(--border-hairline);
-      margin-bottom: 1.15rem;
-    }
-
-    .auth-mode-tab {
-      padding: 0.52rem 0.75rem;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 9px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      transition: background 220ms ease, color 220ms ease;
-    }
-
-    .auth-mode-tab.is-active {
-      background: linear-gradient(135deg, rgba(185, 157, 107, 0.28), rgba(75, 15, 31, 0.55));
-      color: var(--porcelain);
-      border: 1px solid rgba(185, 157, 107, 0.45);
-    }
-
     .social-auth-stack {
       display: grid;
       gap: 0.65rem;
@@ -468,11 +436,6 @@
     .tvz-reveal-line {
       display: block;
       overflow: hidden;
-    }
-    .tvz-reveal-inner {
-      display: block;
-      transform: translateY(105%);
-      will-change: transform;
     }
 
     .hero-headline {
@@ -900,24 +863,6 @@
         rgba(209, 185, 138, 0.14) 0%,
         rgba(122, 63, 86, 0.10) 48%,
         rgba(8, 9, 9, 0) 100%
-      );
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .sa-meridian-axis {
-      position: absolute;
-      top: 5.5rem;
-      bottom: 3rem;
-      left: 50%;
-      width: 1px;
-      transform: translateX(-50%);
-      background: linear-gradient(
-        180deg,
-        transparent 0%,
-        rgba(185, 157, 107, 0.34) 22%,
-        rgba(232, 201, 208, 0.22) 55%,
-        transparent 100%
       );
       pointer-events: none;
       z-index: 1;
@@ -1379,31 +1324,6 @@
       will-change: transform;
     }
 
-    .tvz-scene-markers {
-      position: fixed;
-      left: 0; top: 50%;
-      transform: translateY(-50%);
-      z-index: 50;
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .tvz-scene-marker {
-      width: 1px; height: 80px;
-      background: rgba(185, 157, 107, 0.2);
-      position: relative;
-    }
-    .tvz-scene-marker-fill {
-      position: absolute;
-      top: 0; left: -1.5px;
-      width: 4px; height: 4px;
-      border-radius: 50%;
-      background: var(--champagne);
-      transform: translateY(0);
-      will-change: transform;
-    }
-
     .tvz-global-entrance-veil {
       position: fixed;
       inset: 0;
@@ -1548,20 +1468,20 @@
 
     .lm-paired-filament {
       position: absolute;
-      top: 48%;
-      width: 24%;
+      top: 47%;
+      width: 6.5%;
       height: 1px;
       background: linear-gradient(90deg, transparent 0%, #B99D6B 50%, #D1B98A 100%);
       opacity: 0;
       transform: scaleX(0);
     }
     #lm-paired-filament-a {
-      left: 12%;
+      left: 2.5%;
       transform-origin: left center;
     }
     #lm-paired-filament-b {
-      left: 14%;
-      top: 51%;
+      left: 2.5%;
+      top: 50%;
       transform-origin: right center;
     }
 
@@ -1878,8 +1798,8 @@
         min-height: auto;
       }
       .lm-meridian-svg {
-        left: 14px;
-        width: 24px;
+        left: 17px;
+        width: 2px;
         height: 100%;
       }
       .lm-waterline-wrap,
@@ -1891,7 +1811,7 @@
         display: flex;
         flex-direction: column;
         gap: 1.85rem;
-        padding-left: 2.35rem;
+        padding-left: 38px;
       }
       .lm-station,
       .lm-station[data-station-index="0"],
@@ -1912,14 +1832,16 @@
       }
       .lm-station-indicator {
         position: absolute;
-        left: -2.02rem;
+        left: -24px;
         top: 1.15rem;
+        width: 8px;
+        height: 8px;
       }
     }
 
     @media (max-width: 900px) {
       body { cursor: auto !important; }
-      .tvz-cursor-dot, .tvz-cursor-ring, .tvz-scene-markers { display: none !important; }
+      .tvz-cursor-dot, .tvz-cursor-ring { display: none !important; }
       .login-pill-btn, .cta-primary, .cta-secondary, .horizon-tab, .gateway-back-link, .modal-close, .lm-station, .tvz-unfurl-close-btn { cursor: pointer !important; }
 
       .site-header {
@@ -2013,8 +1935,6 @@
 
   <div class="tvz-global-entrance-veil" id="tvz-global-entrance-veil" aria-hidden="true"></div>
   <div class="tvz-global-entrance-slit" id="tvz-global-entrance-slit" aria-hidden="true"></div>
-
-  <div class="tvz-scene-markers" id="tvz-scene-markers" aria-hidden="true"></div>
 
   <div class="live-bg-stage" aria-hidden="true">
     <canvas id="hero-skylight-canvas"></canvas>
@@ -2203,7 +2123,6 @@
       <div class="sa-light-slit" id="sa-light-slit" aria-hidden="true"></div>
 
       <div class="sa-light-column" aria-hidden="true"></div>
-      <div class="sa-meridian-axis" aria-hidden="true"></div>
       <div class="sa-arch-ring" aria-hidden="true"></div>
 
       <div class="sa-lamp-glow" id="sa-lamp-glow" aria-hidden="true"></div>
@@ -2281,12 +2200,12 @@
           <div class="lm-paired-filament" id="lm-paired-filament-a"></div>
           <div class="lm-paired-filament" id="lm-paired-filament-b"></div>
           <svg class="lm-convergence-svg" id="lm-convergence-svg" viewBox="0 0 1000 540" preserveAspectRatio="none">
-            <path class="lm-conv-path" d="M 120 120 Q 420 220 820 330" />
-            <path class="lm-conv-path" d="M 880 140 Q 640 260 820 330" />
-            <path class="lm-conv-path" d="M 220 440 Q 540 370 820 330" />
-            <circle class="lm-conv-node" cx="485" cy="242" r="3.5" />
-            <circle class="lm-conv-node" cx="655" cy="296" r="3.5" />
-            <circle class="lm-conv-node" cx="820" cy="330" r="4.5" />
+            <path class="lm-conv-path" d="M 140 115 Q 460 250 840 405" />
+            <path class="lm-conv-path" d="M 885 155 Q 860 280 840 405" />
+            <path class="lm-conv-path" d="M 240 465 Q 540 435 840 405" />
+            <circle class="lm-conv-node" cx="495" cy="264" r="3.5" />
+            <circle class="lm-conv-node" cx="862" cy="282" r="3.5" />
+            <circle class="lm-conv-node" cx="840" cy="405" r="4.5" />
           </svg>
         </div>
 
@@ -2462,7 +2381,7 @@
 
       <div id="auth-guest-view">
         <p class="modal-body">
-          Continue with Google or Apple, verify via Mobile SMS OTP, or sign in with Email &amp; Password.
+          Continue with Google or sign in with your Email &amp; Password.
         </p>
 
         <div class="social-auth-stack">
@@ -2470,35 +2389,11 @@
             <span aria-hidden="true">G</span>
             <span>CONTINUE WITH GOOGLE</span>
           </button>
-          <button type="button" class="social-auth-btn tvz-focus-ring" id="btn-apple-signin">
-            <span aria-hidden="true">&#63743;</span>
-            <span>CONTINUE WITH APPLE</span>
-          </button>
         </div>
 
         <div class="auth-divider">OR</div>
 
-        <div class="auth-mode-tabs" role="tablist" aria-label="Authentication Method">
-          <button type="button" role="tab" class="auth-mode-tab is-active tvz-focus-ring" id="tab-auth-mobile" aria-selected="true">Mobile OTP</button>
-          <button type="button" role="tab" class="auth-mode-tab tvz-focus-ring" id="tab-auth-password" aria-selected="false">Email &amp; Password</button>
-        </div>
-
-        <form id="auth-mobile-form">
-          <div class="form-field">
-            <label for="auth-mobile-phone" class="mono-label">MOBILE NUMBER (WITH COUNTRY CODE)</label>
-            <input id="auth-mobile-phone" class="form-input tvz-focus-ring" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" />
-          </div>
-          <div class="form-field" id="auth-mobile-otp-wrap" hidden>
-            <label for="auth-mobile-otp-code" class="mono-label">6-DIGIT SMS OTP</label>
-            <input id="auth-mobile-otp-code" class="form-input tvz-focus-ring" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456" />
-          </div>
-          <button type="submit" class="cta-primary tvz-focus-ring tvz-magnetic" id="btn-auth-mobile-submit" style="width: 100%; justify-content: center; margin-top: 0.35rem;">
-            <span id="btn-auth-mobile-label">SEND 6-DIGIT SMS OTP</span>
-            <span aria-hidden="true">&rarr;</span>
-          </button>
-        </form>
-
-        <form id="auth-password-form" hidden>
+        <form id="auth-password-form">
           <div class="form-field" id="auth-pw-name-wrap" hidden>
             <label for="auth-pw-name" class="mono-label">FULL NAME</label>
             <input id="auth-pw-name" class="form-input tvz-focus-ring" type="text" autocomplete="name" placeholder="Aarav Sharma" />
@@ -2571,10 +2466,6 @@
       const isDesktopFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const isBlobOrSandbox = window.location.protocol === 'blob:' || window.location.origin === 'null';
 
-      if (window.gsap && window.ScrollTrigger) {
-        window.gsap.registerPlugin(window.ScrollTrigger);
-      }
-
       const VIDEO_CANDIDATES = ['skylight-fish-swarm.mp4', 'skylight-fish-swarm/skylight-fish-swarm.mp4'];
       const POSTER_CANDIDATES = ['skylight-fish-swarm.webp', 'skylight-fish-swarm/skylight-fish-swarm.webp'];
 
@@ -2583,7 +2474,6 @@
       const skylightCanvas = document.getElementById('hero-skylight-canvas');
       const dustContainer = document.getElementById('dust-container');
       const silhouettesLayer = document.getElementById('tvz-silhouettes');
-      const hazeLayer = document.querySelector('.tvz-haze');
 
       let skylightCtx = skylightCanvas ? skylightCanvas.getContext('2d') : null;
       let canvasWidth = 0;
@@ -3071,7 +2961,7 @@
         });
         drawVolumetricSkylight(performance.now());
 
-        if (!isBlobOrSandbox) {
+        if (!isBlobOrSandbox && !skylightCtx) {
           tryLoadMediaCandidates(heroPoster, POSTER_CANDIDATES);
           tryLoadMediaCandidates(heroVideo, VIDEO_CANDIDATES);
         }
@@ -3192,6 +3082,7 @@
       const LivingMeridianController = (function () {
         const stage = document.getElementById('tvz-monoliths-stage');
         const stationsField = document.getElementById('lm-stations-field');
+        const basePath = document.getElementById('lm-meridian-base-path');
         const travelPath = document.getElementById('lm-meridian-travel-path');
         const rippleLayer = document.getElementById('lm-ripple-layer');
         const causticVeil = document.getElementById('lm-caustic-veil');
@@ -3210,7 +3101,17 @@
         let idleRippleTimer = null;
         let lastClickedBtn = null;
 
+        function syncMeridianGeometry() {
+          const isMobileLayout = window.innerWidth <= 960;
+          const d = isMobileLayout
+            ? 'M 500 12 L 500 528'
+            : 'M 500 12 C 442 128, 562 215, 496 312 C 438 398, 548 472, 500 528';
+          if (basePath) basePath.setAttribute('d', d);
+          if (travelPath) travelPath.setAttribute('d', d);
+        }
+
         function initPath() {
+          syncMeridianGeometry();
           if (!travelPath || typeof travelPath.getTotalLength !== 'function') return;
           try {
             pathLength = travelPath.getTotalLength() || 600;
@@ -3342,9 +3243,55 @@
               const paths = convergenceSvg.querySelectorAll('.lm-conv-path');
               const nodes = convergenceSvg.querySelectorAll('.lm-conv-node');
               window.gsap.fromTo(paths, { strokeDashoffset: 520 }, { strokeDashoffset: 0, duration: 0.8, stagger: 0.08, ease: 'power2.out' });
-              window.gsap.fromTo(nodes, { opacity: 0, scale: 0.5 }, { opacity: 0.95, scale: 1, duration: 0.4, delay: 0.45, stagger: 0.08 });
+              window.gsap.fromTo(nodes, { opacity: 0 }, { opacity: 0.95, duration: 0.4, delay: 0.45, stagger: 0.08 });
             }
           }
+        }
+
+        function previewStation(stationEl) {
+          if (!stationEl) return;
+          const fId = stationEl.getAttribute('data-foundation') || 'sovereign-identity';
+          const stopVal = parseFloat(stationEl.getAttribute('data-meridian-stop') || '0.14');
+          if (viewFoundations) {
+            viewFoundations.setAttribute('data-active-foundation', fId);
+          }
+          stations.forEach((btn) => {
+            const isHighlighted = btn === stationEl || btn.classList.contains('is-selected');
+            const outline = btn.querySelector('.lm-numeral-outline');
+            if (outline && window.gsap && !reducedMotionQuery.matches) {
+              window.gsap.to(outline, {
+                strokeDashoffset: isHighlighted ? 0 : 220,
+                duration: 0.4,
+                ease: 'power3.out',
+                overwrite: 'auto'
+              });
+            }
+          });
+          travelMeridianTo(stopVal, 0.65);
+          updateReflections(fId);
+        }
+
+        function restoreCommittedStation() {
+          const committed = stations.find((s) => s.getAttribute('data-foundation') === activeFoundationId);
+          if (!committed) return;
+          const stopVal = parseFloat(committed.getAttribute('data-meridian-stop') || '0.14');
+          if (viewFoundations) {
+            viewFoundations.setAttribute('data-active-foundation', activeFoundationId);
+          }
+          stations.forEach((btn) => {
+            const isMatch = btn === committed;
+            const outline = btn.querySelector('.lm-numeral-outline');
+            if (outline && window.gsap && !reducedMotionQuery.matches) {
+              window.gsap.to(outline, {
+                strokeDashoffset: isMatch ? 0 : 220,
+                duration: 0.4,
+                ease: 'power3.out',
+                overwrite: 'auto'
+              });
+            }
+          });
+          travelMeridianTo(stopVal, 0.65);
+          updateReflections(activeFoundationId);
         }
 
         function selectStation(stationEl, openCharter) {
@@ -3357,7 +3304,7 @@
           if (viewFoundations) {
             viewFoundations.setAttribute('data-active-foundation', fId);
           }
-          if (stationsField) {
+          if (stationsField && openCharter) {
             stationsField.classList.add('has-active');
           }
 
@@ -3400,6 +3347,9 @@
 
         function onEnter() {
           initPath();
+          if (stationsField) {
+            stationsField.classList.remove('has-active');
+          }
           const defaultStation = stations[0];
           if (defaultStation) {
             selectStation(defaultStation, false);
@@ -3416,11 +3366,19 @@
           }
         }
 
+        window.addEventListener('resize', initPath, { passive: true });
+
         stations.forEach((btn) => {
           btn.addEventListener('mouseenter', () => {
             if (!isDesktopFine) return;
             if (viewFoundations && viewFoundations.classList.contains('is-reading')) return;
-            selectStation(btn, false);
+            previewStation(btn);
+          });
+
+          btn.addEventListener('mouseleave', () => {
+            if (!isDesktopFine) return;
+            if (viewFoundations && viewFoundations.classList.contains('is-reading')) return;
+            restoreCommittedStation();
           });
 
           btn.addEventListener('click', () => {
@@ -3430,6 +3388,10 @@
 
         return {
           onEnter,
+          selectByIndex: (idx) => {
+            const target = stations[idx];
+            if (target) selectStation(target, true);
+          },
           getLastTrigger: () => lastClickedBtn || stations[0]
         };
       })();
@@ -3441,6 +3403,7 @@
         const overlay = document.getElementById('tvz-unfurl-overlay');
         const backdrop = document.getElementById('tvz-unfurl-backdrop');
         const sheet = document.getElementById('tvz-unfurl-sheet');
+        const unfurlBody = document.getElementById('tvz-unfurl-body');
         const closeBtn = document.getElementById('tvz-unfurl-close-btn');
         const capRoman = document.getElementById('tvz-unfurl-cap-roman');
         const numeralEl = document.getElementById('tvz-unfurl-numeral');
@@ -3457,6 +3420,7 @@
 
         let masterTl = null;
         let isOpen = false;
+        let touchStartY = 0;
 
         function populateCharter(foundationId) {
           const data = FOUNDATION_CHARTERS[foundationId] || FOUNDATION_CHARTERS['sovereign-identity'];
@@ -3545,6 +3509,8 @@
             isOpen = false;
             overlay.classList.remove('is-open');
             if (viewFoundations) viewFoundations.classList.remove('is-reading');
+            const stationsFieldEl = document.getElementById('lm-stations-field');
+            if (stationsFieldEl) stationsFieldEl.classList.remove('has-active');
             const trigger = LivingMeridianController.getLastTrigger();
             if (trigger && typeof trigger.focus === 'function') {
               trigger.focus();
@@ -3571,13 +3537,31 @@
           });
         }
 
+        if (sheet) {
+          sheet.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches.length === 1) {
+              touchStartY = e.touches[0].clientY;
+            }
+          }, { passive: true });
+
+          sheet.addEventListener('touchend', (e) => {
+            if (!isOpen || !e.changedTouches || !e.changedTouches.length) return;
+            const deltaY = e.changedTouches[0].clientY - touchStartY;
+            const atTop = !unfurlBody || unfurlBody.scrollTop <= 4;
+            if (atTop && deltaY > 75) {
+              close();
+            }
+          }, { passive: true });
+        }
+
         if (closeBtn) closeBtn.addEventListener('click', close);
         if (backdrop) backdrop.addEventListener('click', close);
 
         return {
           open,
           close,
-          isOpen: () => isOpen
+          isOpen: () => isOpen,
+          getContainer: () => sheet
         };
       })();
 
@@ -3585,7 +3569,7 @@
          MEMBER ACCESS & SEVEN-DAY PASS MODALS (SUPABASE AUTH + PRE-REGISTRATION)
          ========================================================================= */
       const SUPABASE_URL = 'https://awblfqlogfdyfzuxpbma.supabase.co';
-      const SUPABASE_ANON_KEY = '';
+      const SUPABASE_ANON_KEY = 'sb_publishable_if_Ch3LkgZmV0R8d--ph6A_X0NqPSRZ';
       let supabaseClient = null;
       if (window.supabase && SUPABASE_ANON_KEY) {
         try {
@@ -3600,15 +3584,50 @@
       const btnOpenPass = document.getElementById('btn-open-pass');
       const btnClosePass = document.getElementById('btn-close-pass');
       const btnLoginToPass = document.getElementById('btn-login-to-pass');
+      const btnSignOut = document.getElementById('btn-sign-out');
+      const authMemberView = document.getElementById('auth-member-view');
+      const authGuestView = document.getElementById('auth-guest-view');
+      const authMemberEmail = document.getElementById('auth-member-email');
       const authFeedback = document.getElementById('auth-feedback');
 
       let lastModalTrigger = null;
+
+      function syncAuthUI(session) {
+        const user = session && session.user ? session.user : null;
+        if (user) {
+          if (authMemberView) authMemberView.hidden = false;
+          if (authGuestView) authGuestView.hidden = true;
+          if (authMemberEmail) authMemberEmail.textContent = user.email || 'Verified TOVENZA Member';
+          if (btnLogin) {
+            btnLogin.textContent = 'MEMBER';
+            btnLogin.classList.add('is-authenticated');
+          }
+        } else {
+          if (authMemberView) authMemberView.hidden = true;
+          if (authGuestView) authGuestView.hidden = false;
+          if (authMemberEmail) authMemberEmail.textContent = '';
+          if (btnLogin) {
+            btnLogin.textContent = 'LOGIN';
+            btnLogin.classList.remove('is-authenticated');
+          }
+        }
+      }
+
+      if (supabaseClient && supabaseClient.auth) {
+        supabaseClient.auth.getSession().then(({ data }) => {
+          syncAuthUI(data ? data.session : null);
+        }).catch(() => {});
+
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+          syncAuthUI(session);
+        });
+      }
 
       function openModal(modalEl, triggerEl) {
         if (!modalEl) return;
         lastModalTrigger = triggerEl || document.activeElement;
         modalEl.classList.add('is-open');
-        const firstInput = modalEl.querySelector('input, button');
+        const firstInput = modalEl.querySelector('input:not([hidden]), button:not([hidden])');
         if (firstInput) firstInput.focus();
       }
 
@@ -3634,6 +3653,16 @@
         });
       }
 
+      if (btnSignOut) {
+        btnSignOut.addEventListener('click', async () => {
+          if (supabaseClient && supabaseClient.auth) {
+            await supabaseClient.auth.signOut().catch(() => {});
+          }
+          syncAuthUI(null);
+          setAuthFeedback('Signed out of TOVENZA.', false);
+        });
+      }
+
       if (btnOpenPass) btnOpenPass.addEventListener('click', () => openModal(passModal, btnOpenPass));
       if (btnClosePass) btnClosePass.addEventListener('click', () => closeModal(passModal));
       if (btnLoginToPass) {
@@ -3648,37 +3677,11 @@
         });
       }
 
-      // Auth tabs & forms
-      const tabMobile = document.getElementById('tab-auth-mobile');
-      const tabPassword = document.getElementById('tab-auth-password');
-      const formMobile = document.getElementById('auth-mobile-form');
       const formPassword = document.getElementById('auth-password-form');
       const btnToggleSignup = document.getElementById('btn-toggle-signup');
       const pwNameWrap = document.getElementById('auth-pw-name-wrap');
       const pwSubmitLabel = document.getElementById('btn-auth-pw-label');
       let isSignUpMode = false;
-
-      if (tabMobile && tabPassword && formMobile && formPassword) {
-        tabMobile.addEventListener('click', () => {
-          tabMobile.classList.add('is-active');
-          tabMobile.setAttribute('aria-selected', 'true');
-          tabPassword.classList.remove('is-active');
-          tabPassword.setAttribute('aria-selected', 'false');
-          formMobile.hidden = false;
-          formPassword.hidden = true;
-          setAuthFeedback('', false);
-        });
-
-        tabPassword.addEventListener('click', () => {
-          tabPassword.classList.add('is-active');
-          tabPassword.setAttribute('aria-selected', 'true');
-          tabMobile.classList.remove('is-active');
-          tabMobile.setAttribute('aria-selected', 'false');
-          formPassword.hidden = false;
-          formMobile.hidden = true;
-          setAuthFeedback('', false);
-        });
-      }
 
       if (btnToggleSignup) {
         btnToggleSignup.addEventListener('click', () => {
@@ -3691,14 +3694,14 @@
       }
 
       const btnGoogle = document.getElementById('btn-google-signin');
-      const btnApple = document.getElementById('btn-apple-signin');
 
       if (btnGoogle) {
         btnGoogle.addEventListener('click', async () => {
           if (!supabaseClient) {
-            setAuthFeedback('Pre-Registration Mode: Google OAuth gateway is configured for tovenza.in.', false);
+            setAuthFeedback('Google OAuth gateway is configured for tovenza.in.', false);
             return;
           }
+          setAuthFeedback('Redirecting to Google Sign-In...', false);
           const { error } = await supabaseClient.auth.signInWithOAuth({
             provider: 'google',
             options: { redirectTo: window.location.origin }
@@ -3707,45 +3710,34 @@
         });
       }
 
-      if (btnApple) {
-        btnApple.addEventListener('click', () => {
-          setAuthFeedback('Apple Sign-In is scheduled for post-pilot activation. Use Google or Email & Password.', false);
-        });
-      }
-
-      if (formMobile) {
-        formMobile.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const otpWrap = document.getElementById('auth-mobile-otp-wrap');
-          const mobileLabel = document.getElementById('btn-auth-mobile-label');
-          if (otpWrap && otpWrap.hidden) {
-            otpWrap.hidden = false;
-            if (mobileLabel) mobileLabel.textContent = 'VERIFY 6-DIGIT OTP';
-            setAuthFeedback('Pre-Registration Mode: SMS gateway activates post-pilot. Use Email & Password or Request 7-Day Pass.', false);
-          } else {
-            setAuthFeedback('Pre-Registration Mode: SMS verification is locked until pilot release.', false);
-          }
-        });
-      }
-
       if (formPassword) {
         formPassword.addEventListener('submit', async (e) => {
           e.preventDefault();
+          const nameEl = document.getElementById('auth-pw-name');
           const emailEl = document.getElementById('auth-pw-email');
           const pwEl = document.getElementById('auth-pw-password');
+          const fullName = nameEl ? nameEl.value.trim() : '';
           const email = emailEl ? emailEl.value.trim() : '';
           const password = pwEl ? pwEl.value : '';
           if (!supabaseClient) {
-            setAuthFeedback(`Pre-Registration Mode: Credentials noted for ${email || 'member'}. Request your 7-Day Founding Pass for priority onboarding.`, false);
+            setAuthFeedback(`Credentials noted for ${email || 'member'}.`, false);
             return;
           }
+          setAuthFeedback(isSignUpMode ? 'Creating TOVENZA member account...' : 'Verifying credentials...', false);
           const res = isSignUpMode
-            ? await supabaseClient.auth.signUp({ email, password })
+            ? await supabaseClient.auth.signUp({
+                email,
+                password,
+                options: fullName ? { data: { full_name: fullName } } : undefined
+              })
             : await supabaseClient.auth.signInWithPassword({ email, password });
           if (res.error) {
             setAuthFeedback(res.error.message, true);
+          } else if (res.data && res.data.session) {
+            syncAuthUI(res.data.session);
+            setAuthFeedback('Authenticated to TOVENZA.', false);
           } else {
-            setAuthFeedback(isSignUpMode ? 'Verification link dispatched to your inbox.' : 'Authenticated to TOVENZA.', false);
+            setAuthFeedback('Verification link dispatched to your inbox. Please confirm your email to sign in.', false);
           }
         });
       }
@@ -3753,28 +3745,95 @@
       const passForm = document.getElementById('pass-form');
       const passFeedback = document.getElementById('pass-feedback');
       if (passForm) {
-        passForm.addEventListener('submit', (e) => {
+        passForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const nameInput = document.getElementById('pass-name');
+          const emailInput = document.getElementById('pass-email');
           const horizonInput = document.getElementById('pass-horizon');
           const memberName = nameInput ? nameInput.value.trim() : 'Member';
+          const memberEmail = emailInput ? emailInput.value.trim() : '';
           const horizonName = horizonInput ? horizonInput.value : 'Career';
+
+          const leadRecord = {
+            full_name: memberName,
+            email: memberEmail,
+            horizon: horizonName,
+            submitted_at: new Date().toISOString()
+          };
+
+          try {
+            const existing = JSON.parse(window.localStorage.getItem('tovenza_founding_pass_leads') || '[]');
+            existing.push(leadRecord);
+            window.localStorage.setItem('tovenza_founding_pass_leads', JSON.stringify(existing));
+          } catch (_) {}
+
+          if (supabaseClient) {
+            try {
+              await supabaseClient.from('founding_pass_requests').insert([leadRecord]);
+            } catch (_) {}
+          }
+
           if (passFeedback) {
-            passFeedback.textContent = `Thank you, ${memberName}. Your 7-Day Founding Pass interest for ${horizonName} has been recorded in pre-registration mode.`;
+            passFeedback.textContent = `Thank you, ${memberName}. Your 7-Day Founding Pass registration for ${horizonName} has been recorded.`;
           }
           passForm.reset();
         });
       }
 
-      // Global Escape key handling for Unfurl & Modals
+      function trapFocusWithin(containerEl, e) {
+        if (!containerEl || e.key !== 'Tab') return;
+        const focusables = Array.from(
+          containerEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => !el.hidden && el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+
+      // Global keyboard handling: Escape, Focus Trap & Foundations 1–4 shortcuts
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (UnfurlEngine.isOpen()) {
+        if (UnfurlEngine.isOpen()) {
+          if (e.key === 'Escape') {
             UnfurlEngine.close();
-          } else if (loginModal && loginModal.classList.contains('is-open')) {
+          } else {
+            trapFocusWithin(UnfurlEngine.getContainer(), e);
+          }
+          return;
+        }
+        if (loginModal && loginModal.classList.contains('is-open')) {
+          if (e.key === 'Escape') {
             closeModal(loginModal);
-          } else if (passModal && passModal.classList.contains('is-open')) {
+          } else {
+            trapFocusWithin(loginModal.querySelector('.modal-card'), e);
+          }
+          return;
+        }
+        if (passModal && passModal.classList.contains('is-open')) {
+          if (e.key === 'Escape') {
             closeModal(passModal);
+          } else {
+            trapFocusWithin(passModal.querySelector('.modal-card'), e);
+          }
+          return;
+        }
+        if (
+          currentRoute === '/foundations' &&
+          !e.metaKey &&
+          !e.ctrlKey &&
+          !e.altKey &&
+          ['1', '2', '3', '4'].includes(e.key)
+        ) {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
+            e.preventDefault();
+            LivingMeridianController.selectByIndex(parseInt(e.key, 10) - 1);
           }
         }
       });
