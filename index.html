@@ -1655,20 +1655,536 @@
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+    /* =========================================================================
+       THE LIVING MERIDIAN — SCOPED TO #view-foundations ONLY
+       Protected systems untouched: .live-bg-stage, #hero-skylight-canvas,
+       #view-home, #view-horizons, #view-destination, header, auth modals.
+       ========================================================================= */
+    #view-foundations {
+      --lm-light-x: 32%;
+      --lm-light-y: 18%;
+      --lm-active-accent: #B99D6B;
+      --lm-active-accent-soft: rgba(185, 157, 107, 0.28);
+      --lm-waterline-y: 62%;
+      background:
+        radial-gradient(ellipse 62% 54% at 50% 42%, rgba(75, 15, 31, 0.24) 0%, rgba(20, 16, 17, 0.56) 58%, rgba(8, 9, 9, 0.72) 100%);
+    }
+
+    #view-foundations[data-active-foundation="sovereign-identity"] {
+      --lm-active-accent: #E8C9D0;
+      --lm-active-accent-soft: rgba(232, 201, 208, 0.26);
+    }
+    #view-foundations[data-active-foundation="architectural-authority"] {
+      --lm-active-accent: #D1B98A;
+      --lm-active-accent-soft: rgba(209, 185, 138, 0.28);
+    }
+    #view-foundations[data-active-foundation="financial-sophistication"] {
+      --lm-active-accent: #B99D6B;
+      --lm-active-accent-soft: rgba(185, 157, 107, 0.26);
+    }
+    #view-foundations[data-active-foundation="global-ecosystem"] {
+      --lm-active-accent: #E8C9D0;
+      --lm-active-accent-soft: rgba(122, 63, 86, 0.32);
+    }
+
+    .lm-master-definition {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: rgba(233, 228, 217, 0.86);
+      max-width: 58ch;
+      margin: 0.75rem auto 0;
+    }
+
+    .lm-stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1320px;
+      min-height: 540px;
+      margin: 0 auto;
+      perspective: 1400px;
+      transform-style: preserve-3d;
+    }
+
+    /* 06B.1 — Single continuous gentle S-curve Champagne Meridian */
+    .lm-meridian-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+
+    @keyframes lmMeridianBreathe {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.85; }
+    }
+
+    .lm-meridian-base {
+      fill: none;
+      stroke: #B99D6B;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      animation: lmMeridianBreathe 8s ease-in-out infinite;
+    }
+
+    .lm-meridian-travel {
+      fill: none;
+      stroke: var(--lm-active-accent, #D1B98A);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      opacity: 0.92;
+      filter: drop-shadow(0 0 8px rgba(209, 185, 138, 0.42));
+    }
+
+    /* Signature effect layer (max 2 prominent moving elements at once) */
+    .lm-signature-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    /* Foundation I: Caustic Calligraphy contour sheen */
+    .lm-caustic-veil {
+      position: absolute;
+      width: 300px;
+      height: 220px;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 38% 42%, rgba(232, 201, 208, 0.24) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 40% at 66% 58%, rgba(209, 185, 138, 0.20) 0%, transparent 68%);
+      transform: translate(-50%, -50%);
+    }
+
+    /* Foundation II: Architectural vertical filament */
+    .lm-arch-filament {
+      position: absolute;
+      top: 4%;
+      bottom: 8%;
+      width: 1px;
+      opacity: 0;
+      background: linear-gradient(180deg, transparent 0%, #D1B98A 22%, #FFFCFA 50%, #D1B98A 78%, transparent 100%);
+      box-shadow: 0 0 14px rgba(209, 185, 138, 0.35);
+    }
+
+    /* Foundation III: Balanced paired geometric filaments */
+    .lm-paired-filament {
+      position: absolute;
+      height: 1px;
+      width: 240px;
+      opacity: 0;
+      background: linear-gradient(90deg, transparent 0%, #B99D6B 30%, #D1B98A 50%, #B99D6B 70%, transparent 100%);
+    }
+
+    /* Foundation IV: Convergence pathways & intersection nodes */
+    .lm-convergence-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+    .lm-conv-path {
+      fill: none;
+      stroke: #E8C9D0;
+      stroke-width: 1.1;
+      stroke-linecap: round;
+      opacity: 0.72;
+    }
+    .lm-conv-node {
+      fill: #FFFCFA;
+      stroke: #7A3F56;
+      stroke-width: 1.2;
+      opacity: 0;
+    }
+
+    /* 07 — Selector-scoped 62% Waterline & delayed Reflections (<= 35% opacity) */
+    .lm-waterline-wrap {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      top: var(--lm-waterline-y);
+      height: 1px;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.45s ease;
+    }
+    #view-foundations.is-reading .lm-waterline-wrap {
+      opacity: 0.08;
+    }
+    .lm-waterline {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(185, 157, 107, 0.16) 18%,
+        rgba(209, 185, 138, 0.38) 50%,
+        rgba(185, 157, 107, 0.16) 82%,
+        transparent 100%
+      );
+      transform-origin: center;
+    }
+
+    .lm-reflections-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--lm-waterline-y) + 8px);
+      height: 140px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 92%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 92%);
+      transition: opacity 0.45s ease;
+    }
+    #view-foundations.is-reading .lm-reflections-band {
+      opacity: 0;
+    }
+
+    .lm-reflection-echo {
+      position: absolute;
+      transform: scaleY(-0.56);
+      transform-origin: top center;
+      opacity: 0.26;
+      max-width: 240px;
+      text-align: center;
+      transition: transform 80ms ease-out, opacity 320ms ease;
+      filter: url(#lm-water-ripple-filter);
+    }
+    .lm-reflection-echo.is-active {
+      opacity: 0.34;
+    }
+    .lm-reflection-echo-roman {
+      display: block;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.55rem;
+      line-height: 1;
+      color: var(--champagne-light);
+    }
+    .lm-reflection-echo-title {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      margin-top: 0.25rem;
+    }
+
+    /* 08 — One Shared Ripple Engine container */
+    .lm-ripple-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: visible;
+    }
+    .lm-ripple-ring {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #B99D6B;
+      transform: translate(-50%, -50%) scale(0.35);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* 06B.1 & 10 — Staggered stations along the S-curve (no cards, no boxes) */
+    .lm-stations-field {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      min-height: 540px;
+    }
+
+    .lm-station {
+      position: absolute;
+      width: min(320px, 34vw);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.35rem 0.5rem;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      text-align: left;
+      color: var(--ivory);
+      cursor: none;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      transition: opacity 380ms cubic-bezier(.22, 1, .36, 1),
+                  transform 420ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    /* Staggered positions hugging the gentle central S-curve */
+    .lm-station[data-station-index="0"] {
+      top: 3%;
+      left: 11%;
+    }
+    .lm-station[data-station-index="1"] {
+      top: 19%;
+      right: 11%;
+      align-items: flex-end;
+      text-align: right;
+    }
+    .lm-station[data-station-index="2"] {
+      top: 39%;
+      left: 14%;
+    }
+    .lm-station[data-station-index="3"] {
+      top: 52%;
+      right: 13%;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    /* 10 — Depth & Station Hierarchy without CSS blur */
+    .lm-stations-field.has-selection .lm-station:not(.is-selected),
+    .lm-stations-field.has-hover .lm-station:not(:hover):not(.is-selected) {
+      opacity: 0.60;
+      transform: translate3d(0, 0, -40px) scale(0.97);
+    }
+
+    .lm-station.is-selected,
+    .lm-station:hover {
+      opacity: 1 !important;
+      transform: translate3d(0, 0, 18px) scale(1);
+    }
+
+    .lm-station-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .lm-station[data-station-index="1"] .lm-station-header,
+    .lm-station[data-station-index="3"] .lm-station-header {
+      flex-direction: row-reverse;
+    }
+
+    /* Small illumination indicator on the Meridian */
+    .lm-station-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid #B99D6B;
+      background: rgba(8, 9, 9, 0.85);
+      box-shadow: 0 0 0 3px rgba(185, 157, 107, 0.14);
+      transition: background 280ms ease, border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
+      flex-shrink: 0;
+    }
+    .lm-station:hover .lm-station-indicator,
+    .lm-station.is-selected .lm-station-indicator {
+      background: var(--lm-active-accent, #D1B98A);
+      border-color: #FFFCFA;
+      box-shadow: 0 0 14px var(--lm-active-accent-soft, rgba(209, 185, 138, 0.45));
+      transform: scale(1.22);
+    }
+
+    /* 09 — Engraved Brass Roman Numerals (Two-Pass Outline + Fill) */
+    .lm-engraved-numeral {
+      width: 68px;
+      height: 44px;
+      overflow: visible;
+      display: block;
+    }
+    .lm-numeral-groove {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 38px;
+      fill: #141011;
+      stroke: rgba(8, 9, 9, 0.9);
+      stroke-width: 2.2px;
+      transform: translate(1px, 1.5px);
+    }
+    .lm-numeral-outline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 38px;
+      fill: transparent;
+      stroke: #D1B98A;
+      stroke-width: 1px;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+    }
+    .lm-numeral-fill {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 38px;
+      fill: #B99D6B;
+      opacity: 0.82;
+      transition: fill 360ms ease, opacity 360ms ease;
+    }
+    .lm-station:hover .lm-numeral-fill,
+    .lm-station.is-selected .lm-numeral-fill {
+      fill: #E9E4D9;
+      opacity: 1;
+    }
+
+    .lm-station-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--porcelain);
+      transition: color 280ms ease;
+    }
+    .lm-station:hover .lm-station-name,
+    .lm-station.is-selected .lm-station-name {
+      color: var(--lm-active-accent, var(--champagne-light));
+    }
+
+    .lm-station-desc {
+      font-family: var(--font-body);
+      font-weight: 300;
+      font-size: 0.88rem;
+      line-height: 1.62;
+      color: var(--ivory);
+      opacity: 0.72;
+      transition: opacity 280ms ease, color 280ms ease;
+    }
+    .lm-station:hover .lm-station-desc,
+    .lm-station.is-selected .lm-station-desc {
+      opacity: 0.98;
+      color: var(--porcelain);
+    }
+
+    .lm-station-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--champagne-light);
+    }
+    .lm-station-action-rule {
+      display: inline-block;
+      width: 16px;
+      height: 1px;
+      background: currentColor;
+      transition: width 300ms cubic-bezier(.22, 1, .36, 1);
+    }
+    .lm-station:hover .lm-station-action-rule,
+    .lm-station.is-selected .lm-station-action-rule {
+      width: 34px;
+    }
+
+    /* Reduce Meridian to secondary presence while reading Unfurl charter */
+    #view-foundations.is-reading .lm-stage {
+      opacity: 0.42;
+      transition: opacity 0.4s ease;
+    }
+
+    /* 14 — Enhanced Physical Depth & Parchment Material on Unfurl Sheet */
+    .tvz-unfurl-sheet {
+      background:
+        radial-gradient(circle at 24% 12%, rgba(255, 252, 250, 0.99), rgba(233, 228, 217, 0.96) 64%, rgba(209, 185, 138, 0.88) 100%);
+      box-shadow:
+        0 34px 84px rgba(8, 9, 9, 0.72),
+        0 0 38px rgba(75, 15, 31, 0.24),
+        inset 0 0 24px rgba(185, 157, 107, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform-style: preserve-3d;
+    }
+    .tvz-unfurl-sheet::after {
+      content: '';
+      position: absolute;
+      top: 22px;
+      bottom: 22px;
+      right: 0;
+      width: 3px;
+      background: linear-gradient(180deg, rgba(142, 114, 66, 0.45), rgba(75, 15, 31, 0.35));
+      pointer-events: none;
+    }
+    .tvz-unfurl-definition {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.52;
+      color: var(--wine);
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(122, 63, 86, 0.18);
+    }
+    .tvz-unfurl-ink-line {
+      color: #1c0c10;
+    }
+
+    /* 17 — Tablet & Mobile Left-Edge Vertical Meridian Layout */
+    @media (max-width: 960px) {
+      .lm-stage {
+        min-height: auto;
       }
-      #dust-container,
-      .sa-entrance-veil,
-      .sa-light-slit,
-      .tvz-global-entrance-veil,
-      .tvz-global-entrance-slit {
+      .lm-meridian-svg {
+        left: 14px;
+        width: 24px;
+        height: 100%;
+      }
+      .lm-waterline-wrap,
+      .lm-reflections-band {
+        display: none;
+      }
+      .lm-stations-field {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.85rem;
+        padding-left: 2.35rem;
+      }
+      .lm-station,
+      .lm-station[data-station-index="0"],
+      .lm-station[data-station-index="1"],
+      .lm-station[data-station-index="2"],
+      .lm-station[data-station-index="3"] {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        width: 100%;
+        align-items: flex-start;
+        text-align: left;
+      }
+      .lm-station[data-station-index="1"] .lm-station-header,
+      .lm-station[data-station-index="3"] .lm-station-header {
+        flex-direction: row;
+      }
+      .lm-station-indicator {
+        position: absolute;
+        left: -2.02rem;
+        top: 1.15rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .lm-meridian-base {
+        animation: none !important;
+        opacity: 0.72 !important;
+      }
+      .lm-numeral-outline {
+        stroke-dashoffset: 0 !important;
+      }
+      .lm-ripple-layer,
+      .lm-signature-layer {
         display: none !important;
       }
-      .tvz-haze, .tvz-film-grain, .tvz-beam-glow { animation: none !important; }
     }
   </style>
 </head>
@@ -1893,72 +2409,142 @@
       </div>
 
       <header class="sa-header-chamber">
-        <span class="mono-label" style="color: var(--champagne-light);">TOVENZA &bull; THE SOVEREIGN ARCHIVE</span>
+        <span class="mono-label" style="color: var(--champagne-light);">TOVENZA &bull; THE LIVING MERIDIAN</span>
         <h1 class="sa-chamber-title tvz-reveal-text" id="foundations-heading">FOUR FOUNDATIONS</h1>
-        <p class="sa-chamber-sub tvz-reveal-text">&ldquo;Permanent constitutional pillars governing every horizon.&rdquo;</p>
+        <p class="sa-chamber-sub tvz-reveal-text">&ldquo;Individual journeys. One institutional direction. Four enduring principles.&rdquo;</p>
+        <p class="lm-master-definition">The Foundations of TOVENZA are the four governing principles that define how the institution is built, structured, financed and expanded.</p>
       </header>
 
-      <div class="sa-arc-grid" id="tvz-monoliths-stage">
-        <button type="button" class="sa-inscription tvz-foundation-trigger tvz-focus-ring" data-foundation="sovereign-identity" data-roman="I" data-arc="outer-left" data-depth="1.15">
-          <div class="sa-inscription-top">
-            <span class="sa-roman">I</span>
-            <svg class="sa-motif-svg" viewBox="0 0 48 48" aria-hidden="true">
-              <circle class="sa-motif-stroke sa-draw-path" cx="24" cy="24" r="19" />
-              <circle class="sa-motif-stroke sa-draw-path" cx="24" cy="24" r="11" />
-              <path class="sa-motif-stroke sa-draw-path" d="M24 5V43M15 14H33" />
-            </svg>
-          </div>
-          <div class="sa-inscription-name">SOVEREIGN IDENTITY</div>
-          <p class="sa-inscription-desc">Consent-first ethics, epistemic honesty, and timeless institutional craft.</p>
-          <span class="sa-inscription-cue"><span class="sa-cue-line"></span><span>Unfurl Charter</span></span>
-        </button>
+      <!-- Lightweight SVG filter for subtle waterline reflection displacement -->
+      <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+        <defs>
+          <filter id="lm-water-ripple-filter" x="-5%" y="-10%" width="110%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.015 0.08" numOctaves="1" seed="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
 
-        <button type="button" class="sa-inscription tvz-foundation-trigger tvz-focus-ring" data-foundation="architectural-authority" data-roman="II" data-arc="inner-left" data-depth="0.9">
-          <div class="sa-inscription-top">
-            <span class="sa-roman">II</span>
-            <svg class="sa-motif-svg" viewBox="0 0 48 48" aria-hidden="true">
-              <line class="sa-motif-stroke sa-draw-path" x1="24" y1="4" x2="24" y2="44" />
-              <path class="sa-motif-stroke sa-draw-path" d="M16 10H24M12 18H24M16 26H24M12 34H24M18 42H30" />
-            </svg>
-          </div>
-          <div class="sa-inscription-name">ARCHITECTURAL AUTHORITY</div>
-          <p class="sa-inscription-desc">Stage-gate discipline ensuring every system is verified before commercial scale.</p>
-          <span class="sa-inscription-cue"><span class="sa-cue-line"></span><span>Unfurl Charter</span></span>
-        </button>
+      <div class="lm-stage" id="tvz-monoliths-stage">
+        <!-- 06B.1 — Single continuous gentle S-curve Champagne Meridian -->
+        <svg class="lm-meridian-svg" id="lm-meridian-svg" viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            id="lm-meridian-base-path"
+            class="lm-meridian-base"
+            d="M 500 12 C 442 128, 562 215, 496 312 C 438 398, 548 472, 500 528"
+          />
+          <path
+            id="lm-meridian-travel-path"
+            class="lm-meridian-travel"
+            d="M 500 12 C 442 128, 562 215, 496 312 C 438 398, 548 472, 500 528"
+          />
+        </svg>
 
-        <button type="button" class="sa-inscription tvz-foundation-trigger tvz-focus-ring" data-foundation="financial-sophistication" data-roman="III" data-arc="inner-right" data-depth="0.95">
-          <div class="sa-inscription-top">
-            <span class="sa-roman">III</span>
-            <svg class="sa-motif-svg" viewBox="0 0 48 48" aria-hidden="true">
-              <line class="sa-motif-stroke sa-draw-path" x1="6" y1="40" x2="42" y2="40" />
-              <path class="sa-motif-stroke sa-draw-path sa-golden-curve" d="M8 38C8 20 20 8 36 8C41 8 43 12 43 16C43 21 39 24 35 24C32 24 30 22 30 19" />
-            </svg>
-          </div>
-          <div class="sa-inscription-name">FINANCIAL SOPHISTICATION</div>
-          <p class="sa-inscription-desc">Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.</p>
-          <span class="sa-inscription-cue"><span class="sa-cue-line"></span><span>Unfurl Charter</span></span>
-        </button>
+        <!-- 11 — Foundation Signature Effect Layer (max 2 moving elements) -->
+        <div class="lm-signature-layer" id="lm-signature-layer" aria-hidden="true">
+          <div class="lm-caustic-veil" id="lm-caustic-veil"></div>
+          <div class="lm-arch-filament" id="lm-arch-filament"></div>
+          <div class="lm-paired-filament" id="lm-paired-filament-a"></div>
+          <div class="lm-paired-filament" id="lm-paired-filament-b"></div>
+          <svg class="lm-convergence-svg" id="lm-convergence-svg" viewBox="0 0 1000 540" preserveAspectRatio="none">
+            <path class="lm-conv-path" d="M 120 120 Q 420 220 820 330" />
+            <path class="lm-conv-path" d="M 880 140 Q 640 260 820 330" />
+            <path class="lm-conv-path" d="M 220 440 Q 540 370 820 330" />
+            <circle class="lm-conv-node" cx="485" cy="242" r="3.5" />
+            <circle class="lm-conv-node" cx="655" cy="296" r="3.5" />
+            <circle class="lm-conv-node" cx="820" cy="330" r="4.5" />
+          </svg>
+        </div>
 
-        <button type="button" class="sa-inscription tvz-foundation-trigger tvz-focus-ring" data-foundation="global-ecosystem" data-roman="IV" data-arc="outer-right" data-depth="1.2">
-          <div class="sa-inscription-top">
-            <span class="sa-roman">IV</span>
-            <svg class="sa-motif-svg" viewBox="0 0 48 48" aria-hidden="true">
-              <circle class="sa-motif-stroke sa-draw-path" cx="24" cy="24" r="18" />
-              <ellipse class="sa-motif-stroke sa-draw-path" cx="24" cy="24" rx="18" ry="7" />
-              <circle class="sa-orbital-node" cx="24" cy="6" r="2.2" fill="currentColor" />
-              <circle class="sa-orbital-node" cx="42" cy="24" r="2.2" fill="currentColor" style="animation-delay: 0.8s;" />
-              <circle class="sa-orbital-node" cx="6" cy="24" r="2.2" fill="currentColor" style="animation-delay: 1.6s;" />
-            </svg>
+        <!-- 07 — Waterline at 62% height & delayed Reflections (<= 35% opacity) -->
+        <div class="lm-waterline-wrap" aria-hidden="true">
+          <div class="lm-waterline" id="lm-waterline"></div>
+        </div>
+        <div class="lm-reflections-band" id="lm-reflections-band" aria-hidden="true">
+          <div class="lm-reflection-echo" data-reflect-for="sovereign-identity" style="left: 11%;">
+            <span class="lm-reflection-echo-roman">I</span>
+            <span class="lm-reflection-echo-title">Sovereign Identity</span>
           </div>
-          <div class="sa-inscription-name">GLOBAL ECOSYSTEM</div>
-          <p class="sa-inscription-desc">India-rooted institutional standards built for enduring global relevance.</p>
-          <span class="sa-inscription-cue"><span class="sa-cue-line"></span><span>Unfurl Charter</span></span>
-        </button>
+          <div class="lm-reflection-echo" data-reflect-for="architectural-authority" style="right: 11%;">
+            <span class="lm-reflection-echo-roman">II</span>
+            <span class="lm-reflection-echo-title">Architectural Authority</span>
+          </div>
+          <div class="lm-reflection-echo" data-reflect-for="financial-sophistication" style="left: 14%;">
+            <span class="lm-reflection-echo-roman">III</span>
+            <span class="lm-reflection-echo-title">Financial Sophistication</span>
+          </div>
+          <div class="lm-reflection-echo" data-reflect-for="global-ecosystem" style="right: 13%;">
+            <span class="lm-reflection-echo-roman">IV</span>
+            <span class="lm-reflection-echo-title">Global Ecosystem</span>
+          </div>
+        </div>
+
+        <!-- 08 — One Shared Ripple Layer -->
+        <div class="lm-ripple-layer" id="lm-ripple-layer" aria-hidden="true"></div>
+
+        <!-- 06B.1 — Four Staggered Stations along the Living Meridian -->
+        <div class="lm-stations-field" id="lm-stations-field">
+          <button type="button" class="lm-station tvz-foundation-trigger tvz-focus-ring" data-foundation="sovereign-identity" data-roman="I" data-station-index="0" data-meridian-stop="0.14">
+            <div class="lm-station-header">
+              <span class="lm-station-indicator" aria-hidden="true"></span>
+              <svg class="lm-engraved-numeral" viewBox="0 0 68 44" aria-hidden="true">
+                <text class="lm-numeral-groove" x="4" y="34">I</text>
+                <text class="lm-numeral-outline" x="4" y="34">I</text>
+                <text class="lm-numeral-fill" x="4" y="34">I</text>
+              </svg>
+            </div>
+            <div class="lm-station-name">SOVEREIGN IDENTITY</div>
+            <p class="lm-station-desc">Consent-first ethics, epistemic honesty, and timeless institutional craft.</p>
+            <span class="lm-station-action"><span class="lm-station-action-rule"></span><span>Unfurl Charter</span></span>
+          </button>
+
+          <button type="button" class="lm-station tvz-foundation-trigger tvz-focus-ring" data-foundation="architectural-authority" data-roman="II" data-station-index="1" data-meridian-stop="0.38">
+            <div class="lm-station-header">
+              <span class="lm-station-indicator" aria-hidden="true"></span>
+              <svg class="lm-engraved-numeral" viewBox="0 0 68 44" aria-hidden="true">
+                <text class="lm-numeral-groove" x="4" y="34">II</text>
+                <text class="lm-numeral-outline" x="4" y="34">II</text>
+                <text class="lm-numeral-fill" x="4" y="34">II</text>
+              </svg>
+            </div>
+            <div class="lm-station-name">ARCHITECTURAL AUTHORITY</div>
+            <p class="lm-station-desc">Stage-gate discipline ensuring every system is verified before commercial scale.</p>
+            <span class="lm-station-action"><span class="lm-station-action-rule"></span><span>Unfurl Charter</span></span>
+          </button>
+
+          <button type="button" class="lm-station tvz-foundation-trigger tvz-focus-ring" data-foundation="financial-sophistication" data-roman="III" data-station-index="2" data-meridian-stop="0.64">
+            <div class="lm-station-header">
+              <span class="lm-station-indicator" aria-hidden="true"></span>
+              <svg class="lm-engraved-numeral" viewBox="0 0 68 44" aria-hidden="true">
+                <text class="lm-numeral-groove" x="4" y="34">III</text>
+                <text class="lm-numeral-outline" x="4" y="34">III</text>
+                <text class="lm-numeral-fill" x="4" y="34">III</text>
+              </svg>
+            </div>
+            <div class="lm-station-name">FINANCIAL SOPHISTICATION</div>
+            <p class="lm-station-desc">Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.</p>
+            <span class="lm-station-action"><span class="lm-station-action-rule"></span><span>Unfurl Charter</span></span>
+          </button>
+
+          <button type="button" class="lm-station tvz-foundation-trigger tvz-focus-ring" data-foundation="global-ecosystem" data-roman="IV" data-station-index="3" data-meridian-stop="0.88">
+            <div class="lm-station-header">
+              <span class="lm-station-indicator" aria-hidden="true"></span>
+              <svg class="lm-engraved-numeral" viewBox="0 0 68 44" aria-hidden="true">
+                <text class="lm-numeral-groove" x="4" y="34">IV</text>
+                <text class="lm-numeral-outline" x="4" y="34">IV</text>
+                <text class="lm-numeral-fill" x="4" y="34">IV</text>
+              </svg>
+            </div>
+            <div class="lm-station-name">GLOBAL ECOSYSTEM</div>
+            <p class="lm-station-desc">India-rooted institutional standards built for enduring global relevance.</p>
+            <span class="lm-station-action"><span class="lm-station-action-rule"></span><span>Unfurl Charter</span></span>
+          </button>
+        </div>
       </div>
 
       <footer class="gateway-footer-bar" style="position: relative; z-index: 5;">
-        <span class="mono-label">THE SOVEREIGN ARCHIVE &bull; FOUR FOUNDATIONS</span>
-        <span>Select an inscription to unfurl its institutional charter</span>
+        <span class="mono-label">THE LIVING MERIDIAN &bull; FOUR FOUNDATIONS</span>
+        <span>Select any station along the Meridian to unfurl its charter</span>
       </footer>
     </section>
   </div>
@@ -1978,6 +2564,9 @@
       </div>
       <div class="tvz-unfurl-body" id="tvz-unfurl-body">
         <h2 class="tvz-unfurl-title" id="tvz-unfurl-title">Sovereign Identity</h2>
+        <p class="tvz-unfurl-definition">
+          The Foundations of TOVENZA are the four governing principles that define how the institution is built, structured, financed and expanded.
+        </p>
         <div class="tvz-ink-line-wrap">
           <p class="tvz-unfurl-ink-line" id="tvz-unfurl-summary">
             <span class="tvz-drop-cap" id="tvz-unfurl-dropcap">C</span><span id="tvz-unfurl-summary-rest">onsent-first ethics, epistemic honesty, and timeless institutional craft.</span>
@@ -2337,33 +2926,35 @@
       function runSovereignArchiveEntrance() {
         const veil = document.getElementById('sa-entrance-veil');
         const slit = document.getElementById('sa-light-slit');
-        const inscriptions = document.querySelectorAll('#view-foundations .sa-inscription');
-        const drawPaths = document.querySelectorAll('#view-foundations .sa-draw-path');
-
-        drawPaths.forEach((p) => {
-          try {
-            const len = typeof p.getTotalLength === 'function' ? p.getTotalLength() : 120;
-            p.style.strokeDasharray = `${len}`;
-            p.style.strokeDashoffset = reducedMotionQuery.matches ? '0' : `${len}`;
-          } catch (_) {}
-        });
+        const stations = document.querySelectorAll('#view-foundations .lm-station');
+        const numeralOutlines = document.querySelectorAll('#view-foundations .lm-numeral-outline');
+        const numeralFills = document.querySelectorAll('#view-foundations .lm-numeral-fill');
 
         if (!window.gsap || reducedMotionQuery.matches) {
           if (veil) veil.style.opacity = '0';
           if (slit) slit.style.opacity = '0';
-          inscriptions.forEach((el) => { el.style.opacity = '1'; });
+          stations.forEach((el) => { el.style.opacity = '1'; });
+          numeralOutlines.forEach((el) => { el.style.strokeDashoffset = '0'; });
+          numeralFills.forEach((el) => { el.style.opacity = '0.88'; });
+          LivingMeridianController.startIdle();
           return;
         }
 
-        const tl = window.gsap.timeline();
+        const tl = window.gsap.timeline({
+          onComplete: () => LivingMeridianController.startIdle()
+        });
         tl.set(veil, { opacity: 1 })
           .set(slit, { opacity: 1, scaleY: 0 })
-          .set(inscriptions, { opacity: 0 })
-          .to(slit, { scaleY: 1, duration: 0.45, ease: 'power3.inOut' })
-          .to(veil, { opacity: 0, duration: 0.55, ease: 'power2.out' }, '-=0.15')
-          .to(slit, { opacity: 0, duration: 0.35, ease: 'power2.out' }, '-=0.25')
-          .to(inscriptions, { opacity: 1, duration: 0.55, stagger: 0.35, ease: 'power2.out' }, '-=0.2')
-          .to(drawPaths, { strokeDashoffset: 0, duration: 0.95, stagger: 0.06, ease: 'power2.out' }, '-=1.1');
+          .set(stations, { opacity: 0 })
+          .set(numeralOutlines, { strokeDashoffset: 220 })
+          .set(numeralFills, { opacity: 0.12 })
+          .to(slit, { scaleY: 1, duration: 0.42, ease: 'power3.inOut' })
+          .to(veil, { opacity: 0, duration: 0.5, ease: 'power2.out' }, '-=0.14')
+          .to(slit, { opacity: 0, duration: 0.32, ease: 'power2.out' }, '-=0.22')
+          .to(stations, { opacity: 1, duration: 0.48, stagger: 0.14, ease: 'power2.out' }, '-=0.18')
+          /* Two-pass engraved numeral reveal: Pass 1 outline stroke-draw, Pass 2 fill transition */
+          .to(numeralOutlines, { strokeDashoffset: 0, duration: 0.72, stagger: 0.12, ease: 'power2.out' }, '-=0.45')
+          .to(numeralFills, { opacity: 0.85, duration: 0.52, stagger: 0.12, ease: 'power2.out' }, '-=0.42');
       }
 
       function renderRoute(rawPath) {
@@ -2372,6 +2963,7 @@
         if (viewHorizons) viewHorizons.hidden = true;
         if (viewDestination) viewDestination.hidden = true;
         if (viewFoundations) viewFoundations.hidden = true;
+        LivingMeridianController.stopIdle();
 
         if (path === '/horizons') {
           if (viewHorizons) viewHorizons.hidden = false;
@@ -2385,7 +2977,7 @@
           document.title = `${dest.title} | TOVENZA`;
         } else if (path === '/foundations') {
           if (viewFoundations) viewFoundations.hidden = false;
-          document.title = 'THE SOVEREIGN ARCHIVE — FOUR FOUNDATIONS | TOVENZA';
+          document.title = 'THE LIVING MERIDIAN — FOUR FOUNDATIONS | TOVENZA';
           runSovereignArchiveEntrance();
         } else {
           if (viewHome) viewHome.hidden = false;
@@ -2534,8 +3126,9 @@
           if (clauseEl) clauseEl.textContent = data.clause;
           if (bodyScroll) bodyScroll.scrollTop = 0;
 
+          if (viewFoundations) viewFoundations.classList.add('is-reading');
           overlay.classList.add('is-open');
-          if (activeTrigger) activeTrigger.classList.add('is-tipping');
+          if (activeTrigger) activeTrigger.classList.add('is-selected');
 
           if (!window.gsap || reducedMotionQuery.matches) {
             backdrop.style.opacity = '1';
@@ -2557,30 +3150,34 @@
           });
 
           activeTimeline
+            /* A. LEVITATE & B. TIP */
             .set(backdrop, { opacity: 0 })
-            .set(sheet, { opacity: 0, y: 24, scaleY: 0.16, rotateX: -18 })
+            .set(sheet, { opacity: 0, y: 34, scaleY: 0.14, rotateX: 8, rotateY: -6 })
             .set([summaryLine, clauseEl], { clipPath: 'inset(0 100% 0 0)' })
             .set([quill1, quill2], { opacity: 0, left: '0%' })
-            .set(waxSeal, { opacity: 0, scale: 1.5, y: -18 })
+            .set(waxSeal, { opacity: 0, scale: 1.45, y: -22 })
             .set(sealGlint, { xPercent: -120 })
             .set(sealRing, { opacity: 0, scale: 0.85 })
-            .to(backdrop, { opacity: 1, duration: 0.35, ease: 'power2.out' }, 0)
-            .to(sheet, { opacity: 1, y: 0, rotateX: 0, duration: 0.38, ease: 'power3.out' }, 0.08)
-            .to(sheet, { scaleY: 1, duration: 0.52, ease: 'power3.inOut' }, 0.28)
-            .to(quill1, { opacity: 1, duration: 0.1 }, 0.72)
-            .to(summaryLine, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'power1.inOut' }, 0.72)
-            .to(quill1, { left: '96%', duration: 0.55, ease: 'power1.inOut' }, 0.72)
-            .to(quill1, { opacity: 0, duration: 0.12 }, 1.24)
-            .to(quill2, { opacity: 1, duration: 0.1 }, 1.18)
-            .to(clauseEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'power1.inOut' }, 1.18)
-            .to(quill2, { left: '96%', duration: 0.55, ease: 'power1.inOut' }, 1.18)
-            .to(quill2, { opacity: 0, duration: 0.12 }, 1.7)
-            .to(waxSeal, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'power3.in' }, 1.68)
-            .to(waxSeal, { scaleX: 1.13, scaleY: 0.88, duration: 0.09, ease: 'power1.out' }, 1.96)
-            .to(waxSeal, { scaleX: 1, scaleY: 1, duration: 0.18, ease: 'back.out(2)' }, 2.05)
-            .to(sealGlint, { xPercent: 140, duration: 0.45, ease: 'power2.inOut' }, 2.1)
-            .to(sealRing, { opacity: 0.75, scale: 1, duration: 0.12 }, 2.02)
-            .to(sealRing, { opacity: 0, scale: 1.55, duration: 0.48, ease: 'power2.out' }, 2.14);
+            .to(backdrop, { opacity: 1, duration: 0.32, ease: 'power2.out' }, 0)
+            .to(sheet, { opacity: 1, y: 0, rotateX: 0, rotateY: 0, duration: 0.42, ease: 'power3.out' }, 0.06)
+            /* C. ROLL & D. UNFURL */
+            .to(sheet, { scaleY: 1, duration: 0.56, ease: 'power2.inOut' }, 0.28)
+            /* E. INK */
+            .to(quill1, { opacity: 1, duration: 0.1 }, 0.76)
+            .to(summaryLine, { clipPath: 'inset(0 0% 0 0)', duration: 0.54, ease: 'power1.inOut' }, 0.76)
+            .to(quill1, { left: '96%', duration: 0.54, ease: 'power1.inOut' }, 0.76)
+            .to(quill1, { opacity: 0, duration: 0.12 }, 1.28)
+            .to(quill2, { opacity: 1, duration: 0.1 }, 1.22)
+            .to(clauseEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.54, ease: 'power1.inOut' }, 1.22)
+            .to(quill2, { left: '96%', duration: 0.54, ease: 'power1.inOut' }, 1.22)
+            .to(quill2, { opacity: 0, duration: 0.12 }, 1.74)
+            /* F. SEAL */
+            .to(waxSeal, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 1.72)
+            .to(waxSeal, { scaleX: 1.08, scaleY: 0.88, duration: 0.08, ease: 'power1.out' }, 2.0)
+            .to(waxSeal, { scaleX: 1, scaleY: 1, duration: 0.18, ease: 'power2.out' }, 2.08)
+            .to(sealGlint, { xPercent: 140, duration: 0.48, ease: 'power2.inOut' }, 2.12)
+            .to(sealRing, { opacity: 0.72, scale: 1, duration: 0.12 }, 2.04)
+            .to(sealRing, { opacity: 0, scale: 1.55, duration: 0.52, ease: 'power2.out' }, 2.16);
         }
 
         function close() {
@@ -2590,11 +3187,12 @@
 
           const finishClose = () => {
             overlay.classList.remove('is-open');
-            if (activeTrigger) {
-              activeTrigger.classList.remove('is-tipping');
-              if (typeof activeTrigger.focus === 'function') activeTrigger.focus();
+            if (viewFoundations) viewFoundations.classList.remove('is-reading');
+            if (activeTrigger && typeof activeTrigger.focus === 'function') {
+              activeTrigger.focus();
             }
             isAnimating = false;
+            LivingMeridianController.resumeAfterReading();
           };
 
           if (!window.gsap || reducedMotionQuery.matches) {
@@ -2604,10 +3202,10 @@
 
           activeTimeline = window.gsap.timeline({ onComplete: finishClose });
           activeTimeline
-            .to(waxSeal, { opacity: 0, scale: 0.8, duration: 0.18, ease: 'power2.in' }, 0)
+            .to(waxSeal, { opacity: 0, scale: 0.85, duration: 0.18, ease: 'power2.in' }, 0)
             .to([summaryLine, clauseEl], { clipPath: 'inset(0 100% 0 0)', duration: 0.24, ease: 'power2.in' }, 0.05)
             .to(sheet, { scaleY: 0.14, opacity: 0, y: 18, duration: 0.34, ease: 'power3.in' }, 0.18)
-            .to(backdrop, { opacity: 0, duration: 0.25, ease: 'power2.in' }, 0.26);
+            .to(backdrop, { opacity: 0, duration: 0.24, ease: 'power2.in' }, 0.24);
         }
 
         if (closeBtn) closeBtn.addEventListener('click', close);
@@ -2617,6 +3215,272 @@
           open,
           close,
           isOpen: () => Boolean(overlay && overlay.classList.contains('is-open'))
+        };
+      })();
+
+      /* =======================================================================
+         THE LIVING MERIDIAN CONTROLLER
+         - Continuous S-curve filament travel (0.9s)
+         - One Shared Ripple Engine (max 3 concentric 1px Champagne rings, 1.4s)
+         - Delayed Waterline Reflection response (80ms)
+         - Four Foundation Signature Experiences (max 2 moving elements)
+         ======================================================================= */
+      const LivingMeridianController = (function () {
+        const stage = document.getElementById('tvz-monoliths-stage');
+        const stationsField = document.getElementById('lm-stations-field');
+        const travelPath = document.getElementById('lm-meridian-travel-path');
+        const rippleLayer = document.getElementById('lm-ripple-layer');
+        const waterlineEl = document.getElementById('lm-waterline');
+        const causticVeil = document.getElementById('lm-caustic-veil');
+        const archFilament = document.getElementById('lm-arch-filament');
+        const pairedFilamentA = document.getElementById('lm-paired-filament-a');
+        const pairedFilamentB = document.getElementById('lm-paired-filament-b');
+        const convergenceSvg = document.getElementById('lm-convergence-svg');
+        const stations = Array.from(document.querySelectorAll('#lm-stations-field .lm-station'));
+        const reflections = Array.from(document.querySelectorAll('#lm-reflections-band .lm-reflection-echo'));
+
+        let activeFoundationId = 'sovereign-identity';
+        let currentStop = 0.14;
+        let idleIntervalId = null;
+        let activeSignatureTl = null;
+        let activeTravelTween = null;
+
+        const PATH_TOTAL = 620;
+        if (travelPath) {
+          travelPath.style.strokeDasharray = `115 ${PATH_TOTAL}`;
+          travelPath.style.strokeDashoffset = `${-currentStop * (PATH_TOTAL - 115)}`;
+        }
+
+        function triggerSharedRipple(originX, originY, options = {}) {
+          if (!rippleLayer || reducedMotionQuery.matches) return;
+          const ringCount = Math.min(3, Math.max(1, options.rings || 3));
+          const maxScale = options.scale || 4.2;
+          const peakOpacity = options.opacity || 0.58;
+          const strokeColor = options.color || '#B99D6B';
+
+          for (let i = 0; i < ringCount; i++) {
+            const ring = document.createElement('span');
+            ring.className = 'lm-ripple-ring';
+            ring.style.left = `${originX}px`;
+            ring.style.top = `${originY}px`;
+            ring.style.borderColor = strokeColor;
+            rippleLayer.appendChild(ring);
+
+            const decay = Math.pow(0.74, i);
+            if (window.gsap) {
+              window.gsap.fromTo(
+                ring,
+                { scale: 0.35, opacity: peakOpacity * decay },
+                {
+                  scale: maxScale * (1 - i * 0.14),
+                  opacity: 0,
+                  duration: 1.4,
+                  delay: i * 0.16,
+                  ease: 'power2.out',
+                  onComplete: () => ring.remove()
+                }
+              );
+            } else {
+              window.setTimeout(() => ring.remove(), 1400);
+            }
+          }
+        }
+
+        function getStationOrigin(stationEl) {
+          if (!stage || !stationEl) return { x: 400, y: 240 };
+          const stageRect = stage.getBoundingClientRect();
+          const indicator = stationEl.querySelector('.lm-station-indicator') || stationEl;
+          const indRect = indicator.getBoundingClientRect();
+          return {
+            x: indRect.left - stageRect.left + indRect.width * 0.5,
+            y: indRect.top - stageRect.top + indRect.height * 0.5
+          };
+        }
+
+        function syncReflections(foundationId, offsetY = 0) {
+          window.setTimeout(() => {
+            reflections.forEach((ref) => {
+              const match = ref.getAttribute('data-reflect-for') === foundationId;
+              ref.classList.toggle('is-active', match);
+              ref.style.transform = match
+                ? `translate3d(0, ${offsetY}px, 0) scaleY(-0.58)`
+                : 'translate3d(0, 0, 0) scaleY(-0.56)';
+            });
+          }, 80);
+        }
+
+        function clearSignatureEffects() {
+          if (activeSignatureTl) {
+            activeSignatureTl.kill();
+            activeSignatureTl = null;
+          }
+          if (causticVeil) causticVeil.style.opacity = '0';
+          if (archFilament) archFilament.style.opacity = '0';
+          if (pairedFilamentA) pairedFilamentA.style.opacity = '0';
+          if (pairedFilamentB) pairedFilamentB.style.opacity = '0';
+          if (convergenceSvg) convergenceSvg.style.opacity = '0';
+        }
+
+        function travelMeridianTo(targetStop) {
+          if (!travelPath) return;
+          const targetOffset = -targetStop * (PATH_TOTAL - 115);
+          if (activeTravelTween) activeTravelTween.kill();
+          if (!window.gsap || reducedMotionQuery.matches) {
+            travelPath.style.strokeDashoffset = `${targetOffset}`;
+            currentStop = targetStop;
+            return;
+          }
+          activeTravelTween = window.gsap.to(travelPath, {
+            strokeDashoffset: targetOffset,
+            duration: 0.9,
+            ease: 'power2.inOut',
+            onComplete: () => { currentStop = targetStop; }
+          });
+        }
+
+        function playSignatureExperience(foundationId, stationEl) {
+          clearSignatureEffects();
+          const origin = getStationOrigin(stationEl);
+          const outlineEl = stationEl.querySelector('.lm-numeral-outline');
+
+          if (outlineEl && window.gsap && !reducedMotionQuery.matches) {
+            window.gsap.fromTo(
+              outlineEl,
+              { strokeDashoffset: 220 },
+              { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out' }
+            );
+          }
+
+          if (reducedMotionQuery.matches || !window.gsap) return;
+
+          if (foundationId === 'sovereign-identity') {
+            /* I. Current-Bound Inscription + Caustic Calligraphy + Shared Ripple */
+            if (causticVeil) {
+              causticVeil.style.left = `${origin.x + 80}px`;
+              causticVeil.style.top = `${origin.y + 32}px`;
+              activeSignatureTl = window.gsap.timeline();
+              activeSignatureTl
+                .fromTo(causticVeil, { opacity: 0, scale: 0.86 }, { opacity: 0.85, scale: 1.04, duration: 0.55, ease: 'power2.out' })
+                .to(causticVeil, { opacity: 0, duration: 0.55, ease: 'power2.in' }, '+=0.15');
+            }
+            triggerSharedRipple(origin.x, origin.y, { rings: 3, scale: 4.4, opacity: 0.62, color: '#E8C9D0' });
+          } else if (foundationId === 'architectural-authority') {
+            /* II. Light Filament as Vertical Line + Suspended Waterline + Low-intensity Ripple */
+            if (archFilament) {
+              archFilament.style.left = `${origin.x}px`;
+              activeSignatureTl = window.gsap.timeline();
+              activeSignatureTl
+                .fromTo(archFilament, { opacity: 0, scaleY: 0.2 }, { opacity: 0.85, scaleY: 1, duration: 0.55, ease: 'power2.out' })
+                .to(archFilament, { opacity: 0, duration: 0.45, ease: 'power2.in' }, '+=0.2');
+            }
+            if (waterlineEl) {
+              window.gsap.fromTo(waterlineEl, { scaleX: 0.94, opacity: 0.5 }, { scaleX: 1.02, opacity: 1, duration: 0.65, ease: 'power2.out' });
+            }
+            triggerSharedRipple(origin.x, origin.y, { rings: 2, scale: 3.2, opacity: 0.38, color: '#D1B98A' });
+          } else if (foundationId === 'financial-sophistication') {
+            /* III. Infinite Reflection (80ms delay) + Balanced Paired Filaments */
+            syncReflections(foundationId, 5);
+            if (pairedFilamentA && pairedFilamentB) {
+              pairedFilamentA.style.left = `${Math.max(24, origin.x - 20)}px`;
+              pairedFilamentA.style.top = `${origin.y - 10}px`;
+              pairedFilamentB.style.left = `${Math.max(24, origin.x - 20)}px`;
+              pairedFilamentB.style.top = `${origin.y + 42}px`;
+              activeSignatureTl = window.gsap.timeline();
+              activeSignatureTl
+                .fromTo([pairedFilamentA, pairedFilamentB], { opacity: 0, scaleX: 0.2 }, { opacity: 0.82, scaleX: 1, duration: 0.55, ease: 'power2.out' })
+                .to([pairedFilamentA, pairedFilamentB], { opacity: 0, duration: 0.45, ease: 'power2.in' }, '+=0.2');
+            }
+            triggerSharedRipple(origin.x, origin.y, { rings: 2, scale: 3.4, opacity: 0.42, color: '#B99D6B' });
+          } else if (foundationId === 'global-ecosystem') {
+            /* IV. Convergence Moment + Current-Bound Inscription */
+            if (convergenceSvg) {
+              const nodes = convergenceSvg.querySelectorAll('.lm-conv-node');
+              activeSignatureTl = window.gsap.timeline();
+              activeSignatureTl
+                .fromTo(convergenceSvg, { opacity: 0 }, { opacity: 0.85, duration: 0.45, ease: 'power2.out' })
+                .fromTo(nodes, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.08 }, '-=0.2')
+                .to(convergenceSvg, { opacity: 0, duration: 0.45, ease: 'power2.in' }, '+=0.2');
+            }
+            triggerSharedRipple(origin.x, origin.y, { rings: 3, scale: 4.0, opacity: 0.52, color: '#E8C9D0' });
+          }
+        }
+
+        function selectStation(stationEl, shouldOpenCharter) {
+          if (!stationEl) return;
+          const foundationId = stationEl.getAttribute('data-foundation');
+          const stop = parseFloat(stationEl.getAttribute('data-meridian-stop') || '0.5');
+
+          activeFoundationId = foundationId;
+          if (viewFoundations) viewFoundations.setAttribute('data-active-foundation', foundationId);
+          if (stationsField) stationsField.classList.add('has-selection');
+
+          stations.forEach((st) => {
+            const isMatch = st === stationEl;
+            st.classList.toggle('is-selected', isMatch);
+            st.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+          });
+
+          travelMeridianTo(stop);
+          syncReflections(foundationId, 3);
+          playSignatureExperience(foundationId, stationEl);
+
+          if (shouldOpenCharter) {
+            window.setTimeout(() => {
+              UnfurlEngine.open(foundationId, stationEl);
+            }, reducedMotionQuery.matches ? 0 : 420);
+          }
+        }
+
+        function startIdle() {
+          stopIdle();
+          if (reducedMotionQuery.matches) return;
+          /* 06B.1 Idle behaviour: one slow ripple at active station every 12 seconds */
+          idleIntervalId = window.setInterval(() => {
+            if (document.hidden || !viewFoundations || viewFoundations.hidden || UnfurlEngine.isOpen()) return;
+            const activeEl = stations.find((s) => s.getAttribute('data-foundation') === activeFoundationId) || stations[0];
+            if (activeEl) {
+              const origin = getStationOrigin(activeEl);
+              triggerSharedRipple(origin.x, origin.y, { rings: 2, scale: 3.1, opacity: 0.36 });
+            }
+          }, 12000);
+        }
+
+        function stopIdle() {
+          if (idleIntervalId) {
+            window.clearInterval(idleIntervalId);
+            idleIntervalId = null;
+          }
+        }
+
+        function resumeAfterReading() {
+          clearSignatureEffects();
+          startIdle();
+        }
+
+        stations.forEach((stationEl) => {
+          stationEl.addEventListener('mouseenter', () => {
+            if (stationsField) stationsField.classList.add('has-hover');
+            const stop = parseFloat(stationEl.getAttribute('data-meridian-stop') || '0.5');
+            const fid = stationEl.getAttribute('data-foundation');
+            if (viewFoundations) viewFoundations.setAttribute('data-active-foundation', fid);
+            travelMeridianTo(stop);
+            syncReflections(fid, 2);
+          });
+
+          stationEl.addEventListener('mouseleave', () => {
+            if (stationsField) stationsField.classList.remove('has-hover');
+          });
+
+          stationEl.addEventListener('click', () => {
+            selectStation(stationEl, true);
+          });
+        });
+
+        return {
+          startIdle,
+          stopIdle,
+          resumeAfterReading,
+          selectStation
         };
       })();
 
