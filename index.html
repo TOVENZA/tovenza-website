@@ -401,6 +401,56 @@
       border: 1px solid rgba(185, 157, 107, 0.45);
     }
 
+    .social-auth-stack {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .social-auth-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.78rem 1.15rem;
+      border-radius: 999px;
+      background: rgba(255, 252, 250, 0.06);
+      border: 1px solid var(--border-brass);
+      color: var(--porcelain);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: transform 240ms ease, border-color 240ms ease, background 240ms ease;
+    }
+
+    .social-auth-btn:hover {
+      background: rgba(185, 157, 107, 0.18);
+      border-color: var(--champagne-light);
+      transform: translateY(-1px);
+    }
+
+    .auth-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.85rem 0 1.05rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-hairline);
+    }
+
     .auth-status-banner {
       margin-top: 0.9rem;
       font-size: 12.5px;
@@ -2067,31 +2117,44 @@
       <!-- Guest Sign-In / Sign-Up View -->
       <div id="auth-guest-view">
         <p class="modal-body">
-          Sign in with a 6-digit email verification code or your member password.
+          Continue with Google or Apple, verify via Mobile SMS OTP, or sign in with Email &amp; Password.
         </p>
 
+        <div class="social-auth-stack">
+          <button type="button" class="social-auth-btn tvz-focus-ring" id="btn-google-signin">
+            <span aria-hidden="true">G</span>
+            <span>CONTINUE WITH GOOGLE</span>
+          </button>
+          <button type="button" class="social-auth-btn tvz-focus-ring" id="btn-apple-signin">
+            <span aria-hidden="true">&#63743;</span>
+            <span>CONTINUE WITH APPLE</span>
+          </button>
+        </div>
+
+        <div class="auth-divider">OR</div>
+
         <div class="auth-mode-tabs" role="tablist" aria-label="Authentication Method">
-          <button type="button" role="tab" class="auth-mode-tab is-active tvz-focus-ring" id="tab-auth-otp" aria-selected="true">6-Digit Email Code</button>
+          <button type="button" role="tab" class="auth-mode-tab is-active tvz-focus-ring" id="tab-auth-mobile" aria-selected="true">Mobile OTP</button>
           <button type="button" role="tab" class="auth-mode-tab tvz-focus-ring" id="tab-auth-password" aria-selected="false">Email &amp; Password</button>
         </div>
 
-        <!-- Mode A: Passwordless 6-Digit Email OTP -->
-        <form id="auth-otp-form">
+        <!-- Mode A: 6-Digit SMS OTP Strictly for Mobile Numbers -->
+        <form id="auth-mobile-form">
           <div class="form-field">
-            <label for="auth-otp-email" class="mono-label">EMAIL ADDRESS</label>
-            <input id="auth-otp-email" class="form-input tvz-focus-ring" type="email" required autocomplete="email" placeholder="member@domain.com" />
+            <label for="auth-mobile-phone" class="mono-label">MOBILE NUMBER (WITH COUNTRY CODE)</label>
+            <input id="auth-mobile-phone" class="form-input tvz-focus-ring" type="tel" required autocomplete="tel" placeholder="+91 98765 43210" />
           </div>
-          <div class="form-field" id="auth-otp-code-wrap" hidden>
-            <label for="auth-otp-code" class="mono-label">6-DIGIT VERIFICATION CODE</label>
-            <input id="auth-otp-code" class="form-input tvz-focus-ring" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456" />
+          <div class="form-field" id="auth-mobile-otp-wrap" hidden>
+            <label for="auth-mobile-otp-code" class="mono-label">6-DIGIT SMS OTP</label>
+            <input id="auth-mobile-otp-code" class="form-input tvz-focus-ring" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456" />
           </div>
-          <button type="submit" class="cta-primary tvz-focus-ring tvz-magnetic" id="btn-auth-otp-submit" style="width: 100%; justify-content: center; margin-top: 0.35rem;">
-            <span id="btn-auth-otp-label">SEND 6-DIGIT ACCESS CODE</span>
+          <button type="submit" class="cta-primary tvz-focus-ring tvz-magnetic" id="btn-auth-mobile-submit" style="width: 100%; justify-content: center; margin-top: 0.35rem;">
+            <span id="btn-auth-mobile-label">SEND 6-DIGIT SMS OTP</span>
             <span aria-hidden="true">&rarr;</span>
           </button>
         </form>
 
-        <!-- Mode B: Email + Password Sign In / Create Account -->
+        <!-- Mode B: Email + Password Sign In / Create Account (No Email OTP) -->
         <form id="auth-password-form" hidden>
           <div class="form-field" id="auth-pw-name-wrap" hidden>
             <label for="auth-pw-name" class="mono-label">FULL NAME</label>
@@ -2789,13 +2852,15 @@
       const authMemberEmail = document.getElementById('auth-member-email');
       const authFeedback = document.getElementById('auth-feedback');
 
-      const tabAuthOtp = document.getElementById('tab-auth-otp');
+      const btnGoogleSignin = document.getElementById('btn-google-signin');
+      const btnAppleSignin = document.getElementById('btn-apple-signin');
+      const tabAuthMobile = document.getElementById('tab-auth-mobile');
       const tabAuthPassword = document.getElementById('tab-auth-password');
-      const authOtpForm = document.getElementById('auth-otp-form');
-      const authOtpEmailInput = document.getElementById('auth-otp-email');
-      const authOtpCodeWrap = document.getElementById('auth-otp-code-wrap');
-      const authOtpCodeInput = document.getElementById('auth-otp-code');
-      const btnAuthOtpLabel = document.getElementById('btn-auth-otp-label');
+      const authMobileForm = document.getElementById('auth-mobile-form');
+      const authMobilePhoneInput = document.getElementById('auth-mobile-phone');
+      const authMobileOtpWrap = document.getElementById('auth-mobile-otp-wrap');
+      const authMobileOtpCodeInput = document.getElementById('auth-mobile-otp-code');
+      const btnAuthMobileLabel = document.getElementById('btn-auth-mobile-label');
 
       const authPasswordForm = document.getElementById('auth-password-form');
       const authPwNameWrap = document.getElementById('auth-pw-name-wrap');
@@ -2806,8 +2871,16 @@
       const btnToggleSignup = document.getElementById('btn-toggle-signup');
       const btnSignOut = document.getElementById('btn-sign-out');
 
-      let otpSentToEmail = '';
+      let mobileOtpSentToPhone = '';
       let isSignUpMode = false;
+
+      function normalizePhoneE164(rawPhone) {
+        const compact = (rawPhone || '').replace(/[^\d+]/g, '');
+        if (!compact) return '';
+        if (compact.startsWith('+')) return compact;
+        if (compact.length === 10) return `+91${compact}`;
+        return `+${compact}`;
+      }
 
       function setAuthMessage(msg, isError) {
         if (!authFeedback) return;
@@ -2818,10 +2891,10 @@
       function updateAuthUI(user) {
         currentAuthUser = user || null;
         if (currentAuthUser) {
-          const email = currentAuthUser.email || 'Member';
+          const identityLabel = currentAuthUser.email || currentAuthUser.phone || 'Member';
           const handle = (currentAuthUser.user_metadata && currentAuthUser.user_metadata.full_name)
             ? currentAuthUser.user_metadata.full_name.split(' ')[0].toUpperCase()
-            : email.split('@')[0].slice(0, 12).toUpperCase();
+            : identityLabel.split('@')[0].slice(-10).toUpperCase();
 
           if (btnLoginHeader) {
             btnLoginHeader.textContent = `${handle} \u2022 MEMBER`;
@@ -2829,10 +2902,10 @@
           }
           if (authGuestView) authGuestView.hidden = true;
           if (authMemberView) authMemberView.hidden = false;
-          if (authMemberEmail) authMemberEmail.textContent = email;
+          if (authMemberEmail) authMemberEmail.textContent = identityLabel;
 
           const passEmailEl = document.getElementById('pass-email');
-          if (passEmailEl && !passEmailEl.value) passEmailEl.value = email;
+          if (passEmailEl && !passEmailEl.value && currentAuthUser.email) passEmailEl.value = currentAuthUser.email;
           const passNameEl = document.getElementById('pass-name');
           if (passNameEl && !passNameEl.value && currentAuthUser.user_metadata && currentAuthUser.user_metadata.full_name) {
             passNameEl.value = currentAuthUser.user_metadata.full_name;
@@ -2870,13 +2943,49 @@
         }
       }
 
-      if (tabAuthOtp && tabAuthPassword) {
-        tabAuthOtp.addEventListener('click', () => {
-          tabAuthOtp.classList.add('is-active');
-          tabAuthOtp.setAttribute('aria-selected', 'true');
+      if (btnGoogleSignin) {
+        btnGoogleSignin.addEventListener('click', async () => {
+          if (!supabaseClient) {
+            setAuthMessage('Supabase SDK still loading—please try again in a moment.', true);
+            return;
+          }
+          setAuthMessage('Redirecting to Google sign-in...');
+          const redirectTo = (!isBlobOrSandbox && window.location.origin) ? window.location.origin : undefined;
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: redirectTo ? { redirectTo } : undefined
+          });
+          if (error) {
+            setAuthMessage(error.message, true);
+          }
+        });
+      }
+
+      if (btnAppleSignin) {
+        btnAppleSignin.addEventListener('click', async () => {
+          if (!supabaseClient) {
+            setAuthMessage('Supabase SDK still loading—please try again in a moment.', true);
+            return;
+          }
+          setAuthMessage('Redirecting to Apple sign-in...');
+          const redirectTo = (!isBlobOrSandbox && window.location.origin) ? window.location.origin : undefined;
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: 'apple',
+            options: redirectTo ? { redirectTo } : undefined
+          });
+          if (error) {
+            setAuthMessage('Apple Sign-In requires Apple provider setup in Supabase. Use Google, Mobile OTP, or Email & Password.', true);
+          }
+        });
+      }
+
+      if (tabAuthMobile && tabAuthPassword) {
+        tabAuthMobile.addEventListener('click', () => {
+          tabAuthMobile.classList.add('is-active');
+          tabAuthMobile.setAttribute('aria-selected', 'true');
           tabAuthPassword.classList.remove('is-active');
           tabAuthPassword.setAttribute('aria-selected', 'false');
-          if (authOtpForm) authOtpForm.hidden = false;
+          if (authMobileForm) authMobileForm.hidden = false;
           if (authPasswordForm) authPasswordForm.hidden = true;
           setAuthMessage('');
         });
@@ -2884,10 +2993,10 @@
         tabAuthPassword.addEventListener('click', () => {
           tabAuthPassword.classList.add('is-active');
           tabAuthPassword.setAttribute('aria-selected', 'true');
-          tabAuthOtp.classList.remove('is-active');
-          tabAuthOtp.setAttribute('aria-selected', 'false');
+          tabAuthMobile.classList.remove('is-active');
+          tabAuthMobile.setAttribute('aria-selected', 'false');
           if (authPasswordForm) authPasswordForm.hidden = false;
-          if (authOtpForm) authOtpForm.hidden = true;
+          if (authMobileForm) authMobileForm.hidden = true;
           setAuthMessage('');
         });
       }
@@ -2905,54 +3014,57 @@
         });
       }
 
-      if (authOtpForm) {
-        authOtpForm.addEventListener('submit', async (e) => {
+      if (authMobileForm) {
+        authMobileForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           if (!supabaseClient) {
             setAuthMessage('Supabase SDK still loading—please try again in a moment.', true);
             return;
           }
-          const email = authOtpEmailInput.value.trim();
-          if (!email) return;
+          const phone = normalizePhoneE164(authMobilePhoneInput.value);
+          if (!phone) {
+            setAuthMessage('Please enter a valid mobile number (e.g., +91 98765 43210).', true);
+            return;
+          }
 
-          if (!otpSentToEmail || otpSentToEmail !== email) {
-            setAuthMessage('Sending 6-digit verification code...');
+          if (!mobileOtpSentToPhone || mobileOtpSentToPhone !== phone) {
+            setAuthMessage('Sending 6-digit SMS OTP...');
             const { error } = await supabaseClient.auth.signInWithOtp({
-              email,
+              phone,
               options: { shouldCreateUser: true }
             });
             if (error) {
-              setAuthMessage(error.message, true);
+              setAuthMessage('Mobile SMS OTP requires an SMS gateway (Twilio/MSG91) enabled in Supabase Phone Auth. Use Google or Email & Password in the meantime.', true);
               return;
             }
-            otpSentToEmail = email;
-            if (authOtpCodeWrap) authOtpCodeWrap.hidden = false;
-            if (authOtpCodeInput) {
-              authOtpCodeInput.required = true;
-              authOtpCodeInput.focus();
+            mobileOtpSentToPhone = phone;
+            if (authMobileOtpWrap) authMobileOtpWrap.hidden = false;
+            if (authMobileOtpCodeInput) {
+              authMobileOtpCodeInput.required = true;
+              authMobileOtpCodeInput.focus();
             }
-            if (btnAuthOtpLabel) btnAuthOtpLabel.textContent = 'VERIFY CODE & SIGN IN';
-            setAuthMessage(`6-digit code sent to ${email}. Check your inbox (or spam folder).`);
+            if (btnAuthMobileLabel) btnAuthMobileLabel.textContent = 'VERIFY SMS OTP & SIGN IN';
+            setAuthMessage(`6-digit SMS OTP sent to ${phone}.`);
           } else {
-            const token = authOtpCodeInput.value.trim();
+            const token = authMobileOtpCodeInput.value.trim();
             if (!token) return;
-            setAuthMessage('Verifying code...');
+            setAuthMessage('Verifying 6-digit SMS OTP...');
             const { data, error } = await supabaseClient.auth.verifyOtp({
-              email,
+              phone,
               token,
-              type: 'email'
+              type: 'sms'
             });
             if (error) {
               setAuthMessage(error.message, true);
               return;
             }
-            otpSentToEmail = '';
-            if (authOtpCodeWrap) authOtpCodeWrap.hidden = true;
-            if (authOtpCodeInput) {
-              authOtpCodeInput.value = '';
-              authOtpCodeInput.required = false;
+            mobileOtpSentToPhone = '';
+            if (authMobileOtpWrap) authMobileOtpWrap.hidden = true;
+            if (authMobileOtpCodeInput) {
+              authMobileOtpCodeInput.value = '';
+              authMobileOtpCodeInput.required = false;
             }
-            if (btnAuthOtpLabel) btnAuthOtpLabel.textContent = 'SEND 6-DIGIT ACCESS CODE';
+            if (btnAuthMobileLabel) btnAuthMobileLabel.textContent = 'SEND 6-DIGIT SMS OTP';
             setAuthMessage('');
             updateAuthUI(data && data.user ? data.user : null);
           }
