@@ -12,7 +12,7 @@
     rel="stylesheet"
   />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     :root {
@@ -3844,11 +3844,20 @@
       const SUPABASE_URL = 'https://awblfqlogfdyfzuxpbma.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_if_Ch3LkgZmV0R8d--ph6A_X0NqPSRZ';
       let supabaseClient = null;
-      if (window.supabase && SUPABASE_ANON_KEY) {
-        try {
-          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        } catch (_) {}
+      let authListenerAttached = false;
+
+      function ensureSupabaseClient() {
+        if (!supabaseClient && window.supabase && SUPABASE_ANON_KEY) {
+          try {
+            supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+          } catch (e) {
+            console.error('[TOVENZA] Supabase init failed:', e);
+          }
+        }
+        return supabaseClient;
       }
+
+      ensureSupabaseClient();
 
       const loginModal = document.getElementById('login-modal');
       const passModal = document.getElementById('pass-modal');
@@ -3865,7 +3874,23 @@
 
       let lastModalTrigger = null;
 
+      function bindAuthStateListener() {
+        const client = ensureSupabaseClient();
+        if (authListenerAttached || !client || !client.auth) return;
+        authListenerAttached = true;
+
+        client.auth.getSession().then(({ data }) => {
+          syncAuthUI(data ? data.session : null);
+        }).catch(() => {});
+
+        client.auth.onAuthStateChange((_event, session) => {
+          syncAuthUI(session);
+        });
+      }
+
       function syncAuthUI(session) {
+        ensureSupabaseClient();
+        bindAuthStateListener();
         const user = session && session.user ? session.user : null;
         if (user) {
           if (authMemberView) authMemberView.hidden = false;
@@ -3886,15 +3911,7 @@
         }
       }
 
-      if (supabaseClient && supabaseClient.auth) {
-        supabaseClient.auth.getSession().then(({ data }) => {
-          syncAuthUI(data ? data.session : null);
-        }).catch(() => {});
-
-        supabaseClient.auth.onAuthStateChange((_event, session) => {
-          syncAuthUI(session);
-        });
-      }
+      bindAuthStateListener();
 
       function openModal(modalEl, triggerEl) {
         if (!modalEl) return;
@@ -3928,8 +3945,9 @@
 
       if (btnSignOut) {
         btnSignOut.addEventListener('click', async () => {
-          if (supabaseClient && supabaseClient.auth) {
-            await supabaseClient.auth.signOut().catch(() => {});
+          const client = ensureSupabaseClient();
+          if (client && client.auth) {
+            await client.auth.signOut().catch(() => {});
           }
           syncAuthUI(null);
           setAuthFeedback('Signed out of TOVENZA.', false);
@@ -3970,12 +3988,13 @@
 
       if (btnGoogle) {
         btnGoogle.addEventListener('click', async () => {
-          if (!supabaseClient) {
+          const client = ensureSupabaseClient();
+          if (!client) {
             setAuthFeedback('Google OAuth gateway is configured for tovenza.in.', false);
             return;
           }
           setAuthFeedback('Redirecting to Google Sign-In...', false);
-          const { error } = await supabaseClient.auth.signInWithOAuth({
+          const { error } = await client.auth.signInWithOAuth({
             provider: 'google',
             options: { redirectTo: window.location.origin }
           });
@@ -3992,18 +4011,19 @@
           const fullName = nameEl ? nameEl.value.trim() : '';
           const email = emailEl ? emailEl.value.trim() : '';
           const password = pwEl ? pwEl.value : '';
-          if (!supabaseClient) {
+          const client = ensureSupabaseClient();
+          if (!client) {
             setAuthFeedback(`Credentials noted for ${email || 'member'}.`, false);
             return;
           }
           setAuthFeedback(isSignUpMode ? 'Creating TOVENZA member account...' : 'Verifying credentials...', false);
           const res = isSignUpMode
-            ? await supabaseClient.auth.signUp({
+            ? await client.auth.signUp({
                 email,
                 password,
                 options: fullName ? { data: { full_name: fullName } } : undefined
               })
-            : await supabaseClient.auth.signInWithPassword({ email, password });
+            : await client.auth.signInWithPassword({ email, password });
           if (res.error) {
             setAuthFeedback(res.error.message, true);
           } else if (res.data && res.data.session) {
@@ -4040,7 +4060,8 @@
             window.localStorage.setItem('tovenza_founding_pass_leads', JSON.stringify(existing));
           } catch (_) {}
 
-          if (!supabaseClient) {
+          const client = ensureSupabaseClient();
+          if (!client) {
             console.error('[TOVENZA] Founding pass submit failed: supabaseClient is null.');
             if (passFeedback) {
               passFeedback.style.color = 'var(--rose-quartz)';
@@ -4049,7 +4070,7 @@
             return;
           }
 
-          const { error } = await supabaseClient.from('founding_pass_requests').insert([leadRecord]);
+          const { error } = await client.from('founding_pass_requests').insert([leadRecord]);
           if (error) {
             console.error('[TOVENZA] Founding pass insert error:', error);
             if (passFeedback) {
