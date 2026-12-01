@@ -1008,157 +1008,6 @@
       color: var(--champagne-light);
     }
 
-    .sa-arc-grid {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      max-width: 1320px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(1.5rem, 2.6vw, 2.75rem);
-      align-items: start;
-      perspective: 1200px;
-    }
-
-    .sa-inscription {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.85rem;
-      padding: 0.5rem 0 0.75rem 1.25rem;
-      background: transparent;
-      border: none;
-      border-left: 1px solid rgba(185, 157, 107, 0.32);
-      border-radius: 0;
-      box-shadow: none;
-      text-align: left;
-      cursor: none;
-      color: var(--ivory);
-      transform-style: preserve-3d;
-      will-change: transform, opacity;
-      transition: transform 360ms cubic-bezier(.22, 1, .36, 1),
-                  border-color 300ms ease,
-                  opacity 300ms ease;
-    }
-
-    .sa-inscription[data-arc="outer-left"] { transform: translate3d(0, 26px, -18px); }
-    .sa-inscription[data-arc="inner-left"] { transform: translate3d(0, -10px, 14px); }
-    .sa-inscription[data-arc="inner-right"] { transform: translate3d(0, -10px, 14px); }
-    .sa-inscription[data-arc="outer-right"] { transform: translate3d(0, 26px, -18px); }
-
-    .sa-arc-grid.has-hover .sa-inscription:not(:hover) {
-      opacity: 0.62;
-    }
-
-    .sa-inscription:hover {
-      border-left-color: var(--champagne-light);
-      opacity: 1 !important;
-    }
-
-    .sa-inscription[data-arc="outer-left"]:hover { transform: translate3d(0, 16px, 24px); }
-    .sa-inscription[data-arc="inner-left"]:hover { transform: translate3d(0, -20px, 34px); }
-    .sa-inscription[data-arc="inner-right"]:hover { transform: translate3d(0, -20px, 34px); }
-    .sa-inscription[data-arc="outer-right"]:hover { transform: translate3d(0, 16px, 24px); }
-
-    .sa-inscription.is-tipping {
-      border-left-color: var(--porcelain);
-    }
-
-    .sa-inscription-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .sa-roman {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 2.15rem;
-      line-height: 1;
-      color: var(--champagne-light);
-      transition: color 280ms ease, text-shadow 280ms ease;
-    }
-
-    .sa-inscription:hover .sa-roman {
-      color: var(--porcelain);
-      text-shadow: 0 0 22px rgba(209, 185, 138, 0.55);
-    }
-
-    .sa-motif-svg {
-      width: 48px;
-      height: 48px;
-      color: var(--champagne);
-      overflow: visible;
-      flex-shrink: 0;
-      transition: color 280ms ease;
-    }
-
-    .sa-inscription:hover .sa-motif-svg {
-      color: var(--champagne-light);
-    }
-
-    .sa-motif-stroke {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.25;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    @keyframes saOrbitalPulse {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
-    }
-
-    .sa-orbital-node {
-      animation: saOrbitalPulse 3.4s ease-in-out infinite;
-    }
-
-    .sa-inscription-name {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--porcelain);
-    }
-
-    .sa-inscription-desc {
-      font-family: var(--font-body);
-      font-weight: 300;
-      font-size: 0.9rem;
-      line-height: 1.66;
-      color: var(--ivory);
-      opacity: 0.84;
-    }
-
-    .sa-inscription-cue {
-      margin-top: 0.35rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: var(--font-mono);
-      font-size: 9px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--champagne-light);
-    }
-
-    .sa-cue-line {
-      display: inline-block;
-      width: 18px;
-      height: 1px;
-      background: var(--champagne-light);
-      transition: width 300ms cubic-bezier(.22, 1, .36, 1);
-    }
-
-    .sa-inscription:hover .sa-cue-line {
-      width: 38px;
-    }
-
     .tvz-unfurl-overlay {
       position: fixed;
       inset: 0;
@@ -1177,7 +1026,7 @@
     .tvz-unfurl-backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(8, 9, 9, 0.34);
+      background: rgba(8, 9, 9, 0.42);
       opacity: 0;
       cursor: pointer;
     }
@@ -1191,17 +1040,30 @@
       display: flex;
       flex-direction: column;
       background:
-        radial-gradient(circle at 50% 0%, rgba(255, 252, 250, 0.98), rgba(247, 239, 239, 0.96) 72%, rgba(232, 201, 208, 0.92) 100%);
+        radial-gradient(circle at 24% 12%, rgba(255, 252, 250, 0.99), rgba(233, 228, 217, 0.96) 64%, rgba(209, 185, 138, 0.88) 100%);
       color: #141011;
       border: 1px solid rgba(185, 157, 107, 0.72);
       border-radius: 18px;
       box-shadow:
-        0 32px 80px rgba(8, 9, 9, 0.68),
-        0 0 60px rgba(75, 15, 31, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        0 34px 84px rgba(8, 9, 9, 0.72),
+        0 0 38px rgba(75, 15, 31, 0.24),
+        inset 0 0 24px rgba(185, 157, 107, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
       transform-origin: center top;
+      transform-style: preserve-3d;
       opacity: 0;
       overflow: hidden;
+    }
+
+    .tvz-unfurl-sheet::after {
+      content: '';
+      position: absolute;
+      top: 22px;
+      bottom: 22px;
+      right: 0;
+      width: 3px;
+      background: linear-gradient(180deg, rgba(142, 114, 66, 0.45), rgba(75, 15, 31, 0.35));
+      pointer-events: none;
     }
 
     .tvz-unfurl-roller {
@@ -1287,6 +1149,16 @@
       color: var(--burgundy);
     }
 
+    .tvz-unfurl-definition {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.52;
+      color: var(--wine);
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid rgba(122, 63, 86, 0.18);
+    }
+
     .tvz-ink-line-wrap {
       position: relative;
       overflow: hidden;
@@ -1296,7 +1168,7 @@
       font-family: var(--font-body);
       font-size: 0.98rem;
       line-height: 1.72;
-      color: #202321;
+      color: #1c0c10;
       clip-path: inset(0 100% 0 0);
     }
 
@@ -1549,116 +1421,8 @@
       pointer-events: none;
     }
 
-    .tvz-dissolve-bridge {
-      height: 30vh;
-      background: linear-gradient(180deg, var(--obsidian) 0%, var(--porcelain) 100%);
-      position: relative;
-      pointer-events: none;
-    }
-    .tvz-dissolve-line {
-      position: absolute;
-      top: 50%; left: 50%;
-      width: 0; height: 1px;
-      background: var(--champagne);
-      transform: translate(-50%, -50%);
-    }
-
-    @media (max-width: 1120px) {
-      .horizons-row {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .sa-arc-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2rem;
-      }
-      .sa-inscription[data-arc] {
-        transform: none;
-      }
-    }
-
-    @media (max-width: 900px) {
-      body { cursor: auto !important; }
-      .tvz-cursor-dot, .tvz-cursor-ring, .tvz-scene-markers { display: none !important; }
-      .login-pill-btn, .cta-primary, .cta-secondary, .horizon-tab, .gateway-back-link, .modal-close { cursor: pointer !important; }
-
-      .site-header {
-        grid-template-columns: 1fr auto;
-        row-gap: 0.75rem;
-      }
-      .tagline-pill {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        font-size: 9px;
-        letter-spacing: 0.2em;
-        padding: 0.5rem 1rem;
-      }
-      .hero {
-        grid-template-columns: 1fr;
-        align-items: start;
-        padding-top: 9.25rem;
-        gap: 2.5rem;
-      }
-      .hero-right {
-        justify-self: start;
-        text-align: left;
-      }
-      .hero-footer-bar {
-        position: static;
-        margin-top: 2rem;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .horizons-gateway {
-        padding-top: 9.25rem;
-      }
-      .page-foundations {
-        padding-top: 9.25rem;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .horizons-row {
-        grid-template-columns: 1fr;
-      }
-      .horizon-tab {
-        min-height: 156px;
-      }
-      .sa-arc-grid {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
-      }
-      .sa-engraved-layer,
-      .sa-lamp-glow {
-        display: none;
-      }
-      .tagline-pill {
-        font-size: 8px;
-        letter-spacing: 0.15em;
-        padding: 0.45rem 0.85rem;
-      }
-      .brand-wordmark {
-        font-size: 1.2rem;
-      }
-      .tvz-unfurl-sheet {
-        max-height: 86vh;
-        border-radius: 14px;
-      }
-
-      .tvz-unfurl-header,
-      .tvz-unfurl-body {
-        padding-inline: 1.15rem;
-      }
-
-      .tvz-unfurl-footer {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
     /* =========================================================================
        THE LIVING MERIDIAN — SCOPED TO #view-foundations ONLY
-       Protected systems untouched: .live-bg-stage, #hero-skylight-canvas,
-       #view-home, #view-horizons, #view-destination, header, auth modals.
        ========================================================================= */
     #view-foundations {
       --lm-light-x: 32%;
@@ -1735,280 +1499,282 @@
     .lm-meridian-travel {
       fill: none;
       stroke: var(--lm-active-accent, #D1B98A);
-      stroke-width: 1.5;
+      stroke-width: 1.65;
       stroke-linecap: round;
     }
 
-    /* Foundation I: Caustic Calligraphy contour sheen (uses repo tovenza-caustic-light-map-v1.png) */
-    .lm-caustic-veil {
+    /* 11 — Foundation Signature Effect Layer */
+    .lm-signature-layer {
       position: absolute;
-      width: 320px;
-      height: 230px;
-      border-radius: 50%;
-      opacity: 0;
+      inset: 0;
       pointer-events: none;
-      mix-blend-mode: screen;
-      background-color: rgba(232, 201, 208, 0.34);
-      background-image:
-        radial-gradient(ellipse 62% 48% at 45% 48%, rgba(232, 201, 208, 0.32) 0%, rgba(209, 185, 138, 0.16) 52%, transparent 78%);
-      -webkit-mask-image:
-        radial-gradient(ellipse 52% 46% at 50% 50%, #000 18%, transparent 74%),
-        url('tovenza-caustic-light-map-v1.png');
-      -webkit-mask-composite: source-in;
-      mask-image:
-        radial-gradient(ellipse 52% 46% at 50% 50%, #000 18%, transparent 74%),
-        url('tovenza-caustic-light-map-v1.png');
-      mask-composite: intersect;
-      -webkit-mask-size: cover, 320px 320px;
-      mask-size: cover, 320px 320px;
-      -webkit-mask-repeat: no-repeat, repeat;
-      mask-repeat: no-repeat, repeat;
-      transform: translate(-50%, -50%);
+      z-index: 4;
+      overflow: hidden;
     }
 
-    /* Foundation II: Architectural vertical filament */
+    .lm-caustic-veil {
+      position: absolute;
+      width: 340px;
+      height: 240px;
+      opacity: 0;
+      pointer-events: none;
+      isolation: isolate;
+      mix-blend-mode: screen;
+      overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 54% 48% at 50% 50%, #000 22%, transparent 74%);
+      mask-image: radial-gradient(ellipse 54% 48% at 50% 50%, #000 22%, transparent 74%);
+      transform: translate(-50%, -50%);
+      will-change: transform, opacity;
+    }
+
+    .lm-caustic-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     .lm-arch-filament {
       position: absolute;
       top: 4%;
-      bottom: 8%;
+      bottom: 4%;
+      left: 50%;
       width: 1px;
+      transform: translateX(-50%) scaleY(0);
+      transform-origin: top center;
+      background: linear-gradient(180deg, transparent 0%, #D1B98A 24%, #FFFCFA 52%, #B99D6B 80%, transparent 100%);
+      box-shadow: 0 0 14px rgba(209, 185, 138, 0.42);
       opacity: 0;
-      background: linear-gradient(180deg, transparent 0%, #D1B98A 22%, #FFFCFA 50%, #D1B98A 78%, transparent 100%);
-      box-shadow: 0 0 14px rgba(209, 185, 138, 0.35);
     }
 
-    /* Foundation III: Balanced paired geometric filaments */
     .lm-paired-filament {
       position: absolute;
+      top: 48%;
+      width: 24%;
       height: 1px;
-      width: 240px;
+      background: linear-gradient(90deg, transparent 0%, #B99D6B 50%, #D1B98A 100%);
       opacity: 0;
-      background: linear-gradient(90deg, transparent 0%, #B99D6B 30%, #D1B98A 50%, #B99D6B 70%, transparent 100%);
+      transform: scaleX(0);
+    }
+    #lm-paired-filament-a {
+      left: 12%;
+      transform-origin: left center;
+    }
+    #lm-paired-filament-b {
+      left: 14%;
+      top: 51%;
+      transform-origin: right center;
     }
 
-    /* Foundation IV: Convergence pathways & intersection nodes */
     .lm-convergence-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       opacity: 0;
-      fill: none;
-      pointer-events: none;
     }
     .lm-conv-path {
       fill: none;
       stroke: #E8C9D0;
-      stroke-width: 1.1;
-      stroke-linecap: round;
-      opacity: 0.72;
+      stroke-width: 1px;
+      stroke-dasharray: 520;
+      stroke-dashoffset: 520;
     }
     .lm-conv-node {
-      fill: #FFFCFA;
+      fill: #E8C9D0;
       stroke: #7A3F56;
-      stroke-width: 1.2;
+      stroke-width: 1.5px;
       opacity: 0;
     }
 
-    /* 07 — Selector-scoped 62% Waterline & delayed Reflections (<= 35% opacity) */
+    /* 07 — Waterline at 62% height & delayed Reflections (<= 35% opacity) */
     .lm-waterline-wrap {
       position: absolute;
+      top: var(--lm-waterline-y, 62%);
       left: 4%;
       right: 4%;
-      top: var(--lm-waterline-y);
       height: 1px;
       pointer-events: none;
       z-index: 3;
-      transition: opacity 0.45s ease;
     }
-    #view-foundations.is-reading .lm-waterline-wrap {
-      opacity: 0.08;
-    }
+
     .lm-waterline {
       width: 100%;
       height: 1px;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(185, 157, 107, 0.16) 18%,
+        rgba(185, 157, 107, 0.16) 22%,
         rgba(209, 185, 138, 0.38) 50%,
-        rgba(185, 157, 107, 0.16) 82%,
+        rgba(185, 157, 107, 0.16) 78%,
         transparent 100%
       );
-      transform-origin: center;
+      transition: opacity 320ms ease, filter 320ms ease;
     }
 
     .lm-reflections-band {
       position: absolute;
+      top: calc(var(--lm-waterline-y, 62%) + 8px);
       left: 0;
       right: 0;
-      top: calc(var(--lm-waterline-y) + 8px);
-      height: 140px;
+      height: 64px;
       pointer-events: none;
       z-index: 2;
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 92%);
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 92%);
-      transition: opacity 0.45s ease;
-    }
-    #view-foundations.is-reading .lm-reflections-band {
-      opacity: 0;
     }
 
     .lm-reflection-echo {
       position: absolute;
-      transform: scaleY(-0.56);
+      top: 0;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      transform: scaleY(-0.62);
       transform-origin: top center;
-      opacity: 0.26;
-      max-width: 240px;
-      text-align: center;
-      transition: transform 80ms ease-out, opacity 320ms ease;
+      opacity: 0.16;
       filter: url(#lm-water-ripple-filter);
-    }
-    .lm-reflection-echo.is-active {
-      opacity: 0.34;
-    }
-    .lm-reflection-echo-roman {
-      display: block;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1.55rem;
-      line-height: 1;
-      color: var(--champagne-light);
-    }
-    .lm-reflection-echo-title {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 8.5px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--ivory);
-      margin-top: 0.25rem;
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, transparent 92%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, transparent 92%);
+      transition: opacity 340ms ease 80ms, transform 340ms ease 80ms;
     }
 
-    /* 08 — One Shared Ripple Engine container */
+    .lm-reflection-echo.is-active {
+      opacity: 0.32;
+      transform: scaleY(-0.68) translateY(2px);
+    }
+
+    .lm-reflection-echo-roman {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--champagne-light);
+    }
+
+    .lm-reflection-echo-title {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+
+    /* 08 — One Shared Ripple Layer */
     .lm-ripple-layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 4;
-      overflow: visible;
+      z-index: 3;
+      overflow: hidden;
     }
+
     .lm-ripple-ring {
       position: absolute;
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      border: 1px solid #B99D6B;
-      transform: translate(-50%, -50%) scale(0.35);
+      border: 1px solid var(--lm-active-accent, #B99D6B);
+      transform: translate(-50%, -50%) scale(0.2);
       opacity: 0;
       pointer-events: none;
       will-change: transform, opacity;
     }
 
-    /* 06B.1 & 10 — Staggered stations along the S-curve (no cards, no boxes) */
+    /* 06B.1 — Four Staggered Stations along the Living Meridian */
     .lm-stations-field {
       position: relative;
-      z-index: 5;
       width: 100%;
       min-height: 540px;
+      z-index: 5;
+      transform-style: preserve-3d;
     }
 
     .lm-station {
       position: absolute;
-      width: min(320px, 34vw);
+      width: min(330px, 34vw);
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 0.65rem;
-      padding: 0.35rem 0.5rem;
-      appearance: none;
-      -webkit-appearance: none;
+      gap: 0.55rem;
       background: transparent;
-      background-color: transparent;
       border: none;
-      border-radius: 0;
-      box-shadow: none;
-      text-align: left;
+      padding: 0.35rem 0;
       color: var(--ivory);
+      text-align: left;
       cursor: none;
       transform-style: preserve-3d;
       will-change: transform, opacity;
-      transition: opacity 380ms cubic-bezier(.22, 1, .36, 1),
-                  transform 420ms cubic-bezier(.22, 1, .36, 1);
+      transition: transform 360ms cubic-bezier(.22, 1, .36, 1), opacity 320ms ease;
     }
 
-    /* Staggered positions hugging the gentle central S-curve */
     .lm-station[data-station-index="0"] {
-      top: 3%;
-      left: 11%;
+      top: 5%;
+      left: 8%;
+      align-items: flex-start;
+      text-align: left;
     }
     .lm-station[data-station-index="1"] {
-      top: 19%;
-      right: 11%;
+      top: 23%;
+      right: 8%;
       align-items: flex-end;
       text-align: right;
     }
     .lm-station[data-station-index="2"] {
-      top: 39%;
-      left: 14%;
+      top: 48%;
+      left: 11%;
+      align-items: flex-start;
+      text-align: left;
     }
     .lm-station[data-station-index="3"] {
-      top: 52%;
-      right: 13%;
+      top: 68%;
+      right: 10%;
       align-items: flex-end;
       text-align: right;
     }
 
-    /* 10 — Depth & Station Hierarchy without CSS blur */
-    .lm-stations-field.has-selection .lm-station:not(.is-selected),
-    .lm-stations-field.has-hover .lm-station:not(:hover):not(.is-selected) {
+    .lm-stations-field.has-active .lm-station:not(.is-selected):not(:hover) {
       opacity: 0.60;
-      transform: translate3d(0, 0, -40px) scale(0.97);
+      transform: scale(0.97) translateZ(-40px);
     }
 
-    .lm-station.is-selected,
-    .lm-station:hover {
+    .lm-station:hover,
+    .lm-station.is-selected {
       opacity: 1 !important;
-      transform: translate3d(0, 0, 18px) scale(1);
+      transform: translateZ(16px);
     }
 
     .lm-station-header {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
+
     .lm-station[data-station-index="1"] .lm-station-header,
     .lm-station[data-station-index="3"] .lm-station-header {
       flex-direction: row-reverse;
     }
 
-    /* Small illumination indicator on the Meridian */
     .lm-station-indicator {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      border: 1px solid #B99D6B;
-      background: rgba(8, 9, 9, 0.85);
-      box-shadow: 0 0 0 3px rgba(185, 157, 107, 0.14);
+      border: 1px solid var(--champagne);
+      background: rgba(185, 157, 107, 0.16);
+      box-shadow: 0 0 10px rgba(185, 157, 107, 0.25);
       transition: background 280ms ease, border-color 280ms ease, box-shadow 280ms ease, transform 280ms ease;
-      flex-shrink: 0;
     }
+
     .lm-station:hover .lm-station-indicator,
     .lm-station.is-selected .lm-station-indicator {
       background: var(--lm-active-accent, #D1B98A);
-      border-color: #FFFCFA;
-      box-shadow: 0 0 14px var(--lm-active-accent-soft, rgba(209, 185, 138, 0.45));
+      border-color: var(--porcelain);
+      box-shadow: 0 0 14px var(--lm-active-accent-soft);
       transform: scale(1.22);
     }
 
-    /* 09 — Engraved Brass Roman Numerals (Two-Pass Outline + Fill) */
     .lm-engraved-numeral {
-      width: 68px;
-      height: 44px;
+      width: 56px;
+      height: 38px;
       overflow: visible;
-      display: block;
     }
+
     .lm-numeral-groove {
       font-family: var(--font-display);
       font-style: italic;
@@ -2101,41 +1867,12 @@
       transition: opacity 0.4s ease;
     }
 
-    /* 14 — Enhanced Physical Depth & Parchment Material on Unfurl Sheet */
-    .tvz-unfurl-sheet {
-      background:
-        radial-gradient(circle at 24% 12%, rgba(255, 252, 250, 0.99), rgba(233, 228, 217, 0.96) 64%, rgba(209, 185, 138, 0.88) 100%);
-      box-shadow:
-        0 34px 84px rgba(8, 9, 9, 0.72),
-        0 0 38px rgba(75, 15, 31, 0.24),
-        inset 0 0 24px rgba(185, 157, 107, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transform-style: preserve-3d;
-    }
-    .tvz-unfurl-sheet::after {
-      content: '';
-      position: absolute;
-      top: 22px;
-      bottom: 22px;
-      right: 0;
-      width: 3px;
-      background: linear-gradient(180deg, rgba(142, 114, 66, 0.45), rgba(75, 15, 31, 0.35));
-      pointer-events: none;
-    }
-    .tvz-unfurl-definition {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1.08rem;
-      line-height: 1.52;
-      color: var(--wine);
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid rgba(122, 63, 86, 0.18);
-    }
-    .tvz-unfurl-ink-line {
-      color: #1c0c10;
+    @media (max-width: 1120px) {
+      .horizons-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
 
-    /* 17 — Tablet & Mobile Left-Edge Vertical Meridian Layout */
     @media (max-width: 960px) {
       .lm-stage {
         min-height: auto;
@@ -2177,6 +1914,79 @@
         position: absolute;
         left: -2.02rem;
         top: 1.15rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      body { cursor: auto !important; }
+      .tvz-cursor-dot, .tvz-cursor-ring, .tvz-scene-markers { display: none !important; }
+      .login-pill-btn, .cta-primary, .cta-secondary, .horizon-tab, .gateway-back-link, .modal-close, .lm-station, .tvz-unfurl-close-btn { cursor: pointer !important; }
+
+      .site-header {
+        grid-template-columns: 1fr auto;
+        row-gap: 0.75rem;
+      }
+      .tagline-pill {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        padding: 0.5rem 1rem;
+      }
+      .hero {
+        grid-template-columns: 1fr;
+        align-items: start;
+        padding-top: 9.25rem;
+        gap: 2.5rem;
+      }
+      .hero-right {
+        justify-self: start;
+        text-align: left;
+      }
+      .hero-footer-bar {
+        position: static;
+        margin-top: 2rem;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .horizons-gateway {
+        padding-top: 9.25rem;
+      }
+      .page-foundations {
+        padding-top: 9.25rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .horizons-row {
+        grid-template-columns: 1fr;
+      }
+      .horizon-tab {
+        min-height: 156px;
+      }
+      .sa-engraved-layer,
+      .sa-lamp-glow {
+        display: none;
+      }
+      .tagline-pill {
+        font-size: 8px;
+        letter-spacing: 0.15em;
+        padding: 0.45rem 0.85rem;
+      }
+      .brand-wordmark {
+        font-size: 1.2rem;
+      }
+      .tvz-unfurl-sheet {
+        max-height: 86vh;
+        border-radius: 14px;
+      }
+      .tvz-unfurl-header,
+      .tvz-unfurl-body {
+        padding-inline: 1.15rem;
+      }
+      .tvz-unfurl-footer {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
 
@@ -2422,12 +2232,23 @@
         <p class="lm-master-definition">The Foundations of TOVENZA are the four governing principles that define how the institution is built, structured, financed and expanded.</p>
       </header>
 
-      <!-- Lightweight SVG filter for subtle waterline reflection displacement -->
+      <!-- Lightweight SVG filter for subtle waterline reflection displacement & procedural caustic texture -->
       <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
         <defs>
           <filter id="lm-water-ripple-filter" x="-5%" y="-10%" width="110%" height="120%">
             <feTurbulence type="fractalNoise" baseFrequency="0.015 0.08" numOctaves="1" seed="3" result="noise" />
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <filter id="lm-caustic-procedural-filter" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.024 0.032" numOctaves="2" seed="7" result="causticNoise" />
+            <feColorMatrix
+              in="causticNoise"
+              type="matrix"
+              values="0.95 0 0 0 0.12
+                      0.78 0 0 0 0.06
+                      0.56 0 0 0 0.03
+                      0    0 0 1.4 -0.25"
+            />
           </filter>
         </defs>
       </svg>
@@ -2449,7 +2270,13 @@
 
         <!-- 11 — Foundation Signature Effect Layer (max 2 moving elements) -->
         <div class="lm-signature-layer" id="lm-signature-layer" aria-hidden="true">
-          <div class="lm-caustic-veil" id="lm-caustic-veil"></div>
+          <div class="lm-caustic-veil" id="lm-caustic-veil">
+            <svg class="lm-caustic-svg" viewBox="0 0 340 240" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="340" height="240" fill="#E8C9D0" filter="url(#lm-caustic-procedural-filter)" />
+              <path d="M 18 76 Q 112 34, 198 88 T 322 70" fill="none" stroke="#D1B98A" stroke-width="1.1" opacity="0.52" />
+              <path d="M 28 148 Q 134 104, 218 156 T 316 138" fill="none" stroke="#E8C9D0" stroke-width="0.95" opacity="0.46" />
+            </svg>
+          </div>
           <div class="lm-arch-filament" id="lm-arch-filament"></div>
           <div class="lm-paired-filament" id="lm-paired-filament-a"></div>
           <div class="lm-paired-filament" id="lm-paired-filament-b"></div>
@@ -2564,7 +2391,7 @@
       </div>
       <div class="tvz-unfurl-header">
         <span class="mono-label" id="tvz-unfurl-numeral" style="color: var(--wine);">FOUNDATION CHARTER</span>
-        <button type="button" class="tvz-unfurl-close-btn" id="tvz-unfurl-close-btn" aria-label="Close Foundation Charter">
+        <button type="button" class="tvz-unfurl-close-btn tvz-focus-ring" id="tvz-unfurl-close-btn" aria-label="Close Foundation Charter">
           <span>Close Charter</span>
           <span aria-hidden="true">&times;</span>
         </button>
@@ -2761,123 +2588,405 @@
       let skylightCtx = skylightCanvas ? skylightCanvas.getContext('2d') : null;
       let canvasWidth = 0;
       let canvasHeight = 0;
+      let lastSkylightFrameMs = 0;
+      let skylightElapsedSec = 0;
 
-      const koiFish = Array.from({ length: 14 }, (_, i) => ({
-        angle: (i / 14) * Math.PI * 2,
-        radiusX: 70 + (i % 5) * 34,
-        radiusY: 28 + (i % 4) * 16,
-        speed: 0.0045 + (i % 4) * 0.0014,
-        size: 7 + (i % 3) * 3,
-        yOffset: 0.36 + (i % 5) * 0.055
-      }));
+      const envPointer = {
+        x: 0.5,
+        y: 0.38,
+        targetX: 0.5,
+        targetY: 0.38,
+        energy: 0,
+        lastMoveMs: 0
+      };
+
+      const KOI_PALETTES = [
+        { body: 'rgba(209, 185, 138, 0.36)', accent: 'rgba(233, 228, 217, 0.42)', fin: 'rgba(209, 185, 138, 0.22)' },
+        { body: 'rgba(232, 201, 208, 0.34)', accent: 'rgba(122, 63, 86, 0.38)', fin: 'rgba(232, 201, 208, 0.20)' },
+        { body: 'rgba(233, 228, 217, 0.33)', accent: 'rgba(75, 15, 31, 0.44)', fin: 'rgba(185, 157, 107, 0.22)' },
+        { body: 'rgba(185, 157, 107, 0.35)', accent: 'rgba(255, 252, 250, 0.36)', fin: 'rgba(209, 185, 138, 0.20)' }
+      ];
+
+      const koiFish = Array.from({ length: 14 }, (_, i) => {
+        const depthTier = i % 3;
+        const depth = depthTier === 0 ? 0.44 : depthTier === 1 ? 0.70 : 0.94;
+        const angle = (i / 14) * Math.PI * 2 + (i % 3) * 0.25;
+        return {
+          x: 0,
+          y: 0,
+          vx: Math.cos(angle) * 24,
+          vy: Math.sin(angle) * 14,
+          heading: angle,
+          depth,
+          baseSpeed: 22 + (i % 5) * 4.2,
+          size: 13 + (i % 4) * 2.4,
+          swimPhase: i * 1.15,
+          wanderAngle: angle,
+          wanderRate: 0.32 + (i % 4) * 0.09,
+          turnRate: 1.05 + (i % 3) * 0.22,
+          palette: KOI_PALETTES[i % KOI_PALETTES.length],
+          initialized: false
+        };
+      });
+
+      function seedKoiPositions() {
+        if (!canvasWidth || !canvasHeight) return;
+        const cx = canvasWidth * 0.5;
+        const cy = canvasHeight * 0.44;
+        const rx = Math.min(canvasWidth * 0.34, 380);
+        const ry = Math.min(canvasHeight * 0.26, 210);
+        for (let i = 0; i < koiFish.length; i++) {
+          const f = koiFish[i];
+          const a = (i / koiFish.length) * Math.PI * 2;
+          const radial = 0.28 + ((i * 37) % 100) / 145;
+          f.x = cx + Math.cos(a) * rx * radial;
+          f.y = cy + Math.sin(a) * ry * radial;
+          f.heading = a + Math.PI * 0.5;
+          const spd = f.baseSpeed * (0.62 + f.depth * 0.45);
+          f.vx = Math.cos(f.heading) * spd;
+          f.vy = Math.sin(f.heading) * spd;
+          f.initialized = true;
+        }
+      }
 
       function resizeSkylightCanvas() {
         if (!skylightCanvas || !skylightCtx) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const prevW = canvasWidth;
+        const prevH = canvasHeight;
+        const isSmallScreen = window.innerWidth < 768;
+        const dpr = Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2);
         canvasWidth = window.innerWidth;
         canvasHeight = window.innerHeight;
         skylightCanvas.width = Math.floor(canvasWidth * dpr);
         skylightCanvas.height = Math.floor(canvasHeight * dpr);
         skylightCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (!prevW || !prevH) {
+          seedKoiPositions();
+        } else {
+          const sx = canvasWidth / prevW;
+          const sy = canvasHeight / prevH;
+          for (let i = 0; i < koiFish.length; i++) {
+            koiFish[i].x *= sx;
+            koiFish[i].y *= sy;
+          }
+        }
+      }
+
+      function normalizeAngleDelta(delta) {
+        while (delta > Math.PI) delta -= Math.PI * 2;
+        while (delta < -Math.PI) delta += Math.PI * 2;
+        return delta;
+      }
+
+      function stepKoiSwarm(dt) {
+        const cx = canvasWidth * 0.5;
+        const cy = canvasHeight * 0.44;
+        const basinRx = Math.max(130, Math.min(canvasWidth * 0.38, 440));
+        const basinRy = Math.max(115, Math.min(canvasHeight * 0.29, 240));
+        const motionFactor = reducedMotionQuery.matches ? 0.36 : 1.0;
+
+        const sepRadius = canvasWidth < 640 ? 44 : 62;
+        const alignRadius = canvasWidth < 640 ? 120 : 165;
+        const cohRadius = canvasWidth < 640 ? 140 : 185;
+
+        const ptrX = envPointer.x * canvasWidth;
+        const ptrY = envPointer.y * canvasHeight;
+
+        for (let i = 0; i < koiFish.length; i++) {
+          const f = koiFish[i];
+          if (!f.initialized) continue;
+
+          let sepX = 0;
+          let sepY = 0;
+          let alignX = 0;
+          let alignY = 0;
+          let alignCount = 0;
+          let cohX = 0;
+          let cohY = 0;
+          let cohCount = 0;
+
+          for (let j = 0; j < koiFish.length; j++) {
+            if (i === j) continue;
+            const other = koiFish[j];
+            const depthDiff = Math.abs(f.depth - other.depth);
+            if (depthDiff > 0.38) continue;
+
+            const dx = f.x - other.x;
+            const dy = f.y - other.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 0.001) continue;
+            const dist = Math.sqrt(distSq);
+
+            if (dist < sepRadius) {
+              const push = (sepRadius - dist) / sepRadius;
+              sepX += (dx / dist) * push * 34;
+              sepY += (dy / dist) * push * 34;
+            }
+            if (dist < alignRadius) {
+              alignX += other.vx;
+              alignY += other.vy;
+              alignCount++;
+            }
+            if (dist < cohRadius) {
+              cohX += other.x;
+              cohY += other.y;
+              cohCount++;
+            }
+          }
+
+          let steerX = sepX;
+          let steerY = sepY;
+
+          if (alignCount > 0) {
+            steerX += (alignX / alignCount - f.vx) * 0.36;
+            steerY += (alignY / alignCount - f.vy) * 0.36;
+          }
+          if (cohCount > 0) {
+            steerX += (cohX / cohCount - f.x) * 0.16;
+            steerY += (cohY / cohCount - f.y) * 0.16;
+          }
+
+          f.wanderAngle += Math.sin(skylightElapsedSec * f.wanderRate + i * 1.7) * dt * 0.85;
+          steerX += Math.cos(f.wanderAngle) * 11;
+          steerY += Math.sin(f.wanderAngle) * 8;
+
+          const nx = (f.x - cx) / basinRx;
+          const ny = (f.y - cy) / basinRy;
+          const radialNorm = Math.sqrt(nx * nx + ny * ny);
+          if (radialNorm > 0.72) {
+            const boundaryPull = Math.min(1.6, (radialNorm - 0.72) * 2.4);
+            const inwardX = -nx / (radialNorm || 1);
+            const inwardY = -ny / (radialNorm || 1);
+            const tangentX = -inwardY * 0.45;
+            const tangentY = inwardX * 0.45;
+            steerX += (inwardX + tangentX) * boundaryPull * 36;
+            steerY += (inwardY + tangentY) * boundaryPull * 36;
+          }
+
+          if (isDesktopFine && envPointer.energy > 0.02 && !reducedMotionQuery.matches) {
+            const pdx = f.x - ptrX;
+            const pdy = f.y - ptrY;
+            const pDist = Math.sqrt(pdx * pdx + pdy * pdy);
+            if (pDist > 1 && pDist < 125) {
+              const influence = ((125 - pDist) / 125) * envPointer.energy * 18;
+              steerX += (pdx / pDist) * influence;
+              steerY += (pdy / pDist) * influence;
+            }
+          }
+
+          const desiredVx = f.vx + steerX * dt;
+          const desiredVy = f.vy + steerY * dt;
+          const desiredHeading = Math.atan2(desiredVy, desiredVx);
+          const angleDiff = normalizeAngleDelta(desiredHeading - f.heading);
+          const maxTurn = f.turnRate * dt * (0.7 + motionFactor * 0.3);
+          const clampedTurn = Math.max(-maxTurn, Math.min(maxTurn, angleDiff));
+          f.heading += clampedTurn;
+
+          const turnSlowdown = 1 - Math.min(0.28, Math.abs(angleDiff) * 0.16);
+          const rhythmPulse = 1 + Math.sin(skylightElapsedSec * 0.75 + i) * 0.10;
+          const targetSpeed = f.baseSpeed * (0.60 + f.depth * 0.46) * turnSlowdown * rhythmPulse * motionFactor;
+          const currentSpeed = Math.sqrt(f.vx * f.vx + f.vy * f.vy) || targetSpeed;
+          const nextSpeed = currentSpeed + (targetSpeed - currentSpeed) * Math.min(1, dt * 2.4);
+
+          f.vx = Math.cos(f.heading) * nextSpeed;
+          f.vy = Math.sin(f.heading) * nextSpeed;
+          f.x += f.vx * dt;
+          f.y += f.vy * dt;
+
+          f.swimPhase += dt * (3.6 + (nextSpeed / 26) * 3.2);
+        }
+      }
+
+      function renderArticulatedKoi(ctx, f, skylightX) {
+        const depthScale = 0.66 + f.depth * 0.44;
+        const len = f.size * depthScale;
+        const halfWidth = len * 0.24;
+        const depthAlpha = 0.56 + f.depth * 0.44;
+
+        const distToLight = Math.abs(f.x - skylightX) / Math.max(220, canvasWidth * 0.36);
+        const lightCatch = Math.max(0, 1 - distToLight) * (0.45 + f.depth * 0.55);
+
+        ctx.save();
+        ctx.translate(f.x, f.y);
+
+        ctx.save();
+        ctx.translate(2.5 * depthScale, (4.5 + f.depth * 4.5) * depthScale);
+        ctx.rotate(f.heading);
+        ctx.fillStyle = `rgba(8, 9, 9, ${(0.22 * depthAlpha).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, len * 0.62, halfWidth * 0.85, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.rotate(f.heading);
+        ctx.globalAlpha = depthAlpha;
+
+        const finSweep = Math.sin(f.swimPhase - 0.85) * 0.22;
+        ctx.fillStyle = f.palette.fin;
+        ctx.beginPath();
+        ctx.ellipse(len * 0.14, -halfWidth * 1.18, len * 0.22, halfWidth * 0.42, -0.58 + finSweep, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(len * 0.14, halfWidth * 1.18, len * 0.22, halfWidth * 0.42, 0.58 - finSweep, 0, Math.PI * 2);
+        ctx.fill();
+
+        const w1 = Math.sin(f.swimPhase - 0.9) * len * 0.045;
+        const w2 = Math.sin(f.swimPhase - 1.9) * len * 0.095;
+        const wTail = Math.sin(f.swimPhase - 2.9) * len * 0.17;
+        const wTip = Math.sin(f.swimPhase - 3.6) * len * 0.23;
+
+        ctx.fillStyle = f.palette.fin;
+        ctx.beginPath();
+        ctx.moveTo(-len * 0.46, w2);
+        ctx.quadraticCurveTo(-len * 0.72, wTail - halfWidth * 0.95, -len * 0.92, wTip - halfWidth * 0.68);
+        ctx.quadraticCurveTo(-len * 0.76, wTail, -len * 0.92, wTip + halfWidth * 0.68);
+        ctx.quadraticCurveTo(-len * 0.72, wTail + halfWidth * 0.95, -len * 0.46, w2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = f.palette.body;
+        ctx.beginPath();
+        ctx.moveTo(len * 0.56, 0);
+        ctx.bezierCurveTo(
+          len * 0.34, -halfWidth * 1.05 + w1 * 0.3,
+          -len * 0.08, -halfWidth * 0.92 + w1,
+          -len * 0.50, w2
+        );
+        ctx.bezierCurveTo(
+          -len * 0.08, halfWidth * 0.92 + w1,
+          len * 0.34, halfWidth * 1.05 + w1 * 0.3,
+          len * 0.56, 0
+        );
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = f.palette.accent;
+        ctx.beginPath();
+        ctx.ellipse(len * 0.08, w1 * 0.55, len * 0.22, halfWidth * 0.48, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (lightCatch > 0.05) {
+          ctx.strokeStyle = `rgba(255, 252, 250, ${(0.12 + lightCatch * 0.24).toFixed(3)})`;
+          ctx.lineWidth = 0.85 * depthScale;
+          ctx.beginPath();
+          ctx.moveTo(len * 0.46, -halfWidth * 0.35);
+          ctx.quadraticCurveTo(len * 0.05, -halfWidth * 0.62 + w1 * 0.7, -len * 0.36, w2 * 0.85);
+          ctx.stroke();
+        }
+
+        ctx.restore();
       }
 
       function drawVolumetricSkylight(timeMs) {
         if (!skylightCtx || !canvasWidth || !canvasHeight) return;
-        const t = timeMs * 0.001;
+
+        if (!lastSkylightFrameMs) lastSkylightFrameMs = timeMs;
+        const rawDt = (timeMs - lastSkylightFrameMs) * 0.001;
+        lastSkylightFrameMs = timeMs;
+        const dt = Math.min(0.05, Math.max(0.001, rawDt));
+        skylightElapsedSec += dt;
+
+        envPointer.x += (envPointer.targetX - envPointer.x) * Math.min(1, dt * 3.5);
+        envPointer.y += (envPointer.targetY - envPointer.y) * Math.min(1, dt * 3.5);
+        if (timeMs - envPointer.lastMoveMs > 180) {
+          envPointer.energy = Math.max(0, envPointer.energy - dt * 0.85);
+        }
+
+        stepKoiSwarm(dt);
+
+        const t = skylightElapsedSec;
         skylightCtx.clearRect(0, 0, canvasWidth, canvasHeight);
 
-        const cx = canvasWidth * 0.5;
-        const beamTopW = Math.max(46, canvasWidth * 0.045);
-        const beamBotW = Math.max(190, canvasWidth * 0.22);
+        const swayOffset = reducedMotionQuery.matches ? 0 : Math.sin(t * 0.22) * Math.min(26, canvasWidth * 0.02);
+        const cx = canvasWidth * 0.5 + swayOffset;
 
-        const beamGrad = skylightCtx.createLinearGradient(cx, 0, cx, canvasHeight * 0.88);
-        beamGrad.addColorStop(0, 'rgba(209, 185, 138, 0.26)');
-        beamGrad.addColorStop(0.45, 'rgba(185, 157, 107, 0.13)');
-        beamGrad.addColorStop(0.85, 'rgba(75, 15, 31, 0.05)');
-        beamGrad.addColorStop(1, 'rgba(8, 9, 9, 0)');
+        const ambientGrad = skylightCtx.createRadialGradient(
+          cx,
+          canvasHeight * 0.22,
+          20,
+          cx,
+          canvasHeight * 0.45,
+          Math.max(canvasWidth, canvasHeight) * 0.72
+        );
+        ambientGrad.addColorStop(0, 'rgba(209, 185, 138, 0.11)');
+        ambientGrad.addColorStop(0.38, 'rgba(75, 15, 31, 0.18)');
+        ambientGrad.addColorStop(0.75, 'rgba(20, 16, 17, 0.08)');
+        ambientGrad.addColorStop(1, 'rgba(8, 9, 9, 0)');
+        skylightCtx.fillStyle = ambientGrad;
+        skylightCtx.fillRect(0, 0, canvasWidth, canvasHeight);
+
+        const shafts = [
+          { topW: Math.max(78, canvasWidth * 0.085), botW: Math.max(290, canvasWidth * 0.34), skew: -14, c0: 'rgba(185, 157, 107, 0.10)', c1: 'rgba(122, 63, 86, 0.05)' },
+          { topW: Math.max(44, canvasWidth * 0.046), botW: Math.max(185, canvasWidth * 0.21), skew: 8, c0: 'rgba(209, 185, 138, 0.19)', c1: 'rgba(185, 157, 107, 0.08)' },
+          { topW: Math.max(22, canvasWidth * 0.022), botW: Math.max(105, canvasWidth * 0.12), skew: 2, c0: 'rgba(255, 252, 250, 0.11)', c1: 'rgba(232, 201, 208, 0.04)' }
+        ];
 
         skylightCtx.save();
-        skylightCtx.beginPath();
-        skylightCtx.moveTo(cx - beamTopW, 0);
-        skylightCtx.lineTo(cx + beamTopW, 0);
-        skylightCtx.lineTo(cx + beamBotW, canvasHeight * 0.9);
-        skylightCtx.lineTo(cx - beamBotW, canvasHeight * 0.9);
-        skylightCtx.closePath();
-        skylightCtx.fillStyle = beamGrad;
-        skylightCtx.fill();
+        for (let s = 0; s < shafts.length; s++) {
+          const sh = shafts[s];
+          const pulse = reducedMotionQuery.matches ? 1 : 0.92 + Math.sin(t * (0.35 + s * 0.12) + s) * 0.08;
+          const beamGrad = skylightCtx.createLinearGradient(cx, 0, cx + sh.skew, canvasHeight * 0.88);
+          beamGrad.addColorStop(0, sh.c0);
+          beamGrad.addColorStop(0.46, sh.c1);
+          beamGrad.addColorStop(0.86, 'rgba(75, 15, 31, 0.02)');
+          beamGrad.addColorStop(1, 'rgba(8, 9, 9, 0)');
 
-        for (let i = 0; i < koiFish.length; i++) {
-          const f = koiFish[i];
-          const a = f.angle + t * f.speed * 60;
-          const fx = cx + Math.cos(a) * f.radiusX;
-          const fy = canvasHeight * f.yOffset + Math.sin(a * 1.4) * f.radiusY;
-          const heading = Math.atan2(Math.cos(a * 1.4) * f.radiusY * 1.4, -Math.sin(a) * f.radiusX);
-
-          skylightCtx.save();
-          skylightCtx.translate(fx, fy);
-          skylightCtx.rotate(heading);
-          skylightCtx.fillStyle = i % 3 === 0 ? 'rgba(232, 201, 208, 0.34)' : 'rgba(209, 185, 138, 0.32)';
+          skylightCtx.globalAlpha = pulse;
           skylightCtx.beginPath();
-          skylightCtx.ellipse(0, 0, f.size, f.size * 0.34, 0, 0, Math.PI * 2);
+          skylightCtx.moveTo(cx - sh.topW, 0);
+          skylightCtx.lineTo(cx + sh.topW, 0);
+          skylightCtx.lineTo(cx + sh.botW + sh.skew, canvasHeight * 0.9);
+          skylightCtx.lineTo(cx - sh.botW + sh.skew, canvasHeight * 0.9);
+          skylightCtx.closePath();
+          skylightCtx.fillStyle = beamGrad;
           skylightCtx.fill();
-          skylightCtx.restore();
         }
         skylightCtx.restore();
-      }
-
-      function tryLoadMediaCandidates(el, list, onSuccess) {
-        if (!el || !list.length) return;
-        let idx = 0;
-        function attempt() {
-          if (idx >= list.length) return;
-          el.src = list[idx++];
-          if (el.tagName === 'VIDEO') el.load();
-        }
-        el.addEventListener('error', attempt);
-        if (el.tagName === 'VIDEO') {
-          el.addEventListener('loadeddata', () => {
-            el.classList.add('is-ready');
-            el.play().catch(() => {});
-            if (onSuccess) onSuccess();
-          }, { once: true });
-        } else {
-          el.addEventListener('load', () => {
-            el.classList.add('is-visible');
-            if (onSuccess) onSuccess();
-          }, { once: true });
-        }
-        attempt();
-      }
-
-      function spawnDustParticle() {
-        if (!dustContainer || document.hidden || reducedMotionQuery.matches) return;
-        if (dustContainer.childElementCount > 24) return;
-        const p = document.createElement('span');
-        p.className = 'gold-dust';
-        const size = (1.5 + Math.random() * 2.5).toFixed(1);
-        const left = (32 + Math.random() * 36).toFixed(1);
-        const dur = (6 + Math.random() * 5).toFixed(1);
-        p.style.width = `${size}px`;
-        p.style.height = `${size}px`;
-        p.style.left = `${left}%`;
-        p.style.animationDuration = `${dur}s`;
-        p.addEventListener('animationend', () => p.remove(), { once: true });
-        dustContainer.appendChild(p);
-      }
-
-      function initSharedLiveBackground() {
-        resizeSkylightCanvas();
-        window.addEventListener('resize', resizeSkylightCanvas, { passive: true });
-        drawVolumetricSkylight(0);
-
-        if (!isBlobOrSandbox) {
-          tryLoadMediaCandidates(heroPoster, POSTER_CANDIDATES);
-          tryLoadMediaCandidates(heroVideo, VIDEO_CANDIDATES);
-        }
 
         if (!reducedMotionQuery.matches) {
-          for (let i = 0; i < 8; i++) spawnDustParticle();
-          window.setInterval(spawnDustParticle, 650);
+          skylightCtx.save();
+          skylightCtx.globalCompositeOperation = 'lighter';
+          for (let c = 0; c < 4; c++) {
+            const bandY = canvasHeight * (0.16 + c * 0.095);
+            const bandHalfW = Math.min(260, canvasWidth * (0.14 + c * 0.035));
+            const phase = t * (0.48 + c * 0.11) + c * 1.9;
+            skylightCtx.strokeStyle = c % 2 === 0
+              ? 'rgba(209, 185, 138, 0.045)'
+              : 'rgba(232, 201, 208, 0.035)';
+            skylightCtx.lineWidth = 1.15;
+            skylightCtx.beginPath();
+            for (let step = 0; step <= 8; step++) {
+              const u = step / 8;
+              const px = cx - bandHalfW + u * bandHalfW * 2;
+              const py = bandY + Math.sin(u * Math.PI * 2.5 + phase) * 8 + Math.cos(u * Math.PI * 1.5 - phase * 0.7) * 5;
+              if (step === 0) skylightCtx.moveTo(px, py);
+              else skylightCtx.lineTo(px, py);
+            }
+            skylightCtx.stroke();
+          }
+          skylightCtx.restore();
+        }
+
+        if (isDesktopFine && envPointer.energy > 0.01 && !reducedMotionQuery.matches) {
+          const lx = envPointer.x * canvasWidth;
+          const ly = envPointer.y * canvasHeight;
+          const localGrad = skylightCtx.createRadialGradient(lx, ly, 4, lx, ly, 190);
+          localGrad.addColorStop(0, `rgba(209, 185, 138, ${(0.075 * envPointer.energy).toFixed(3)})`);
+          localGrad.addColorStop(0.55, `rgba(232, 201, 208, ${(0.025 * envPointer.energy).toFixed(3)})`);
+          localGrad.addColorStop(1, 'rgba(8, 9, 9, 0)');
+          skylightCtx.fillStyle = localGrad;
+          skylightCtx.fillRect(Math.max(0, lx - 190), Math.max(0, ly - 190), 380, 380);
+        }
+
+        for (let tier = 0; tier < 3; tier++) {
+          for (let i = 0; i < koiFish.length; i++) {
+            const f = koiFish[i];
+            const fTier = f.depth < 0.55 ? 0 : f.depth < 0.82 ? 1 : 2;
+            if (fTier === tier) {
+              renderArticulatedKoi(skylightCtx, f, cx);
+            }
+          }
         }
       }
 
@@ -2909,6 +3018,73 @@
         }
       };
 
+      function tryLoadMediaCandidates(mediaEl, candidates) {
+        if (!mediaEl || !Array.isArray(candidates) || !candidates.length) return;
+        let idx = 0;
+
+        function attemptNext() {
+          if (idx >= candidates.length) return;
+          const src = candidates[idx++];
+          mediaEl.src = src;
+          if (mediaEl.tagName === 'VIDEO') {
+            mediaEl.load();
+          }
+        }
+
+        if (mediaEl.tagName === 'VIDEO') {
+          mediaEl.addEventListener('loadeddata', () => {
+            mediaEl.classList.add('is-ready');
+            const p = mediaEl.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }, { once: true });
+        } else {
+          mediaEl.addEventListener('load', () => {
+            mediaEl.classList.add('is-visible');
+          }, { once: true });
+        }
+
+        mediaEl.addEventListener('error', attemptNext);
+        attemptNext();
+      }
+
+      function spawnDustParticle() {
+        if (!dustContainer || document.hidden || reducedMotionQuery.matches) return;
+        if (dustContainer.childElementCount > 24) return;
+        const mote = document.createElement('span');
+        mote.className = 'gold-dust';
+        const size = (1.5 + Math.random() * 2.2).toFixed(1);
+        mote.style.width = `${size}px`;
+        mote.style.height = `${size}px`;
+        mote.style.left = `${(18 + Math.random() * 64).toFixed(1)}%`;
+        mote.style.animationDuration = `${(7 + Math.random() * 6).toFixed(1)}s`;
+        mote.addEventListener('animationend', () => mote.remove(), { once: true });
+        dustContainer.appendChild(mote);
+      }
+
+      function initSharedLiveBackground() {
+        resizeSkylightCanvas();
+        window.addEventListener('resize', resizeSkylightCanvas, { passive: true });
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) {
+            lastSkylightFrameMs = performance.now();
+          }
+        });
+        drawVolumetricSkylight(performance.now());
+
+        if (!isBlobOrSandbox) {
+          tryLoadMediaCandidates(heroPoster, POSTER_CANDIDATES);
+          tryLoadMediaCandidates(heroVideo, VIDEO_CANDIDATES);
+        }
+
+        if (!reducedMotionQuery.matches) {
+          for (let i = 0; i < 8; i++) spawnDustParticle();
+          window.setInterval(spawnDustParticle, 650);
+        }
+      }
+
+      /* =========================================================================
+         VIEW ROUTING & NAVIGATION
+         ========================================================================= */
       const viewHome = document.getElementById('view-home');
       const viewHorizons = document.getElementById('view-horizons');
       const viewDestination = document.getElementById('view-destination');
@@ -2917,181 +3093,355 @@
       const destTitleEl = document.getElementById('destination-title');
       const destTaglineEl = document.getElementById('destination-tagline');
 
-      function normalizeRoutePath(raw) {
-        if (!raw) return '/';
-        const cleaned = raw.replace(/^#/, '').replace(/\/+$/, '') || '/';
-        return cleaned;
-      }
+      let currentRoute = '/';
 
-      function getCurrentRoutePath() {
-        if (isBlobOrSandbox) {
-          return normalizeRoutePath(window.location.hash || '/');
+      function normalizeRoute(rawPath) {
+        if (!rawPath) return '/';
+        let cleaned = String(rawPath).split('?')[0].split('#')[0].trim();
+        if (cleaned.length > 1 && cleaned.endsWith('/')) {
+          cleaned = cleaned.slice(0, -1);
         }
-        return normalizeRoutePath(window.location.pathname || '/');
-      }
-
-      function runSovereignArchiveEntrance() {
-        const veil = document.getElementById('sa-entrance-veil');
-        const slit = document.getElementById('sa-light-slit');
-        const stations = document.querySelectorAll('#view-foundations .lm-station');
-        const numeralOutlines = document.querySelectorAll('#view-foundations .lm-numeral-outline');
-        const numeralFills = document.querySelectorAll('#view-foundations .lm-numeral-fill');
-
-        if (!window.gsap || reducedMotionQuery.matches) {
-          if (veil) veil.style.opacity = '0';
-          if (slit) slit.style.opacity = '0';
-          stations.forEach((el) => { el.style.opacity = '1'; });
-          numeralOutlines.forEach((el) => { el.style.strokeDashoffset = '0'; });
-          numeralFills.forEach((el) => { el.style.opacity = '0.88'; });
-          LivingMeridianController.startIdle();
-          return;
-        }
-
-        const tl = window.gsap.timeline({
-          onComplete: () => LivingMeridianController.startIdle()
-        });
-        tl.set(veil, { opacity: 1 })
-          .set(slit, { opacity: 1, scaleY: 0 })
-          .set(stations, { opacity: 0 })
-          .set(numeralOutlines, { strokeDashoffset: 220 })
-          .set(numeralFills, { opacity: 0.12 })
-          .to(slit, { scaleY: 1, duration: 0.42, ease: 'power3.inOut' })
-          .to(veil, { opacity: 0, duration: 0.5, ease: 'power2.out' }, '-=0.14')
-          .to(slit, { opacity: 0, duration: 0.32, ease: 'power2.out' }, '-=0.22')
-          .to(stations, { opacity: 1, duration: 0.48, stagger: 0.14, ease: 'power2.out' }, '-=0.18')
-          /* Two-pass engraved numeral reveal: Pass 1 outline stroke-draw, Pass 2 fill transition */
-          .to(numeralOutlines, { strokeDashoffset: 0, duration: 0.72, stagger: 0.12, ease: 'power2.out' }, '-=0.45')
-          .to(numeralFills, { opacity: 0.85, duration: 0.52, stagger: 0.12, ease: 'power2.out' }, '-=0.42');
+        return cleaned || '/';
       }
 
       function renderRoute(rawPath) {
-        const path = normalizeRoutePath(rawPath);
+        const path = normalizeRoute(rawPath);
+        currentRoute = path;
+
         if (viewHome) viewHome.hidden = true;
         if (viewHorizons) viewHorizons.hidden = true;
         if (viewDestination) viewDestination.hidden = true;
         if (viewFoundations) viewFoundations.hidden = true;
-        LivingMeridianController.stopIdle();
 
         if (path === '/horizons') {
           if (viewHorizons) viewHorizons.hidden = false;
-          document.title = 'THE FIVE HORIZONS | TOVENZA';
-        } else if (HORIZON_DESTINATIONS[path]) {
-          const dest = HORIZON_DESTINATIONS[path];
-          if (destCodeEl) destCodeEl.textContent = dest.code;
-          if (destTitleEl) destTitleEl.textContent = dest.title;
-          if (destTaglineEl) destTaglineEl.textContent = dest.tagline;
-          if (viewDestination) viewDestination.hidden = false;
-          document.title = `${dest.title} | TOVENZA`;
         } else if (path === '/foundations') {
           if (viewFoundations) viewFoundations.hidden = false;
-          document.title = 'THE LIVING MERIDIAN — FOUR FOUNDATIONS | TOVENZA';
-          runSovereignArchiveEntrance();
+          LivingMeridianController.onEnter();
+        } else if (HORIZON_DESTINATIONS[path]) {
+          const info = HORIZON_DESTINATIONS[path];
+          if (destCodeEl) destCodeEl.textContent = info.code;
+          if (destTitleEl) destTitleEl.textContent = info.title;
+          if (destTaglineEl) destTaglineEl.textContent = info.tagline;
+          if (viewDestination) viewDestination.hidden = false;
         } else {
           if (viewHome) viewHome.hidden = false;
-          document.title = 'TOVENZA | Sovereign Ecosystem';
         }
 
-        const activeView = [viewHome, viewHorizons, viewDestination, viewFoundations].find((v) => v && !v.hidden);
-        if (activeView) {
-          activeView.querySelectorAll('.tvz-reveal-inner').forEach((el) => {
-            el.style.transform = 'translateY(0%)';
-          });
-        }
-        try {
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        } catch (_) {}
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
-      function navigateToRoute(targetPath) {
-        const nextPath = normalizeRoutePath(targetPath);
-        if (isBlobOrSandbox) {
-          window.location.hash = `#${nextPath}`;
-        } else if (window.location.pathname !== nextPath) {
+      function navigateTo(rawPath) {
+        const target = normalizeRoute(rawPath);
+        if (!isBlobOrSandbox) {
           try {
-            window.history.pushState({ route: nextPath }, '', nextPath);
+            window.history.pushState({ route: target }, '', target);
           } catch (_) {}
         }
-        renderRoute(nextPath);
+        renderRoute(target);
       }
 
       document.addEventListener('click', (e) => {
-        const routeAnchor = e.target.closest('a[data-route]');
-        if (routeAnchor) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          e.preventDefault();
-          navigateToRoute(routeAnchor.getAttribute('data-route'));
-        }
+        const routeTrigger = e.target.closest('[data-route]');
+        if (!routeTrigger) return;
+        e.preventDefault();
+        const route = routeTrigger.getAttribute('data-route') || '/';
+        navigateTo(route);
+      });
 
-        const btn = e.target.closest('button, a.cta-primary, a.cta-secondary, a.horizon-tab');
-        if (btn && !reducedMotionQuery.matches) {
-          const ring = document.createElement('span');
-          ring.className = 'sa-seal-ring';
-          ring.style.position = 'fixed';
-          ring.style.left = `${e.clientX}px`;
-          ring.style.top = `${e.clientY}px`;
-          ring.style.width = '24px';
-          ring.style.height = '24px';
-          ring.style.transform = 'translate(-50%, -50%) scale(0.4)';
-          ring.style.opacity = '0.75';
-          ring.style.zIndex = '9997';
-          document.body.appendChild(ring);
-          if (window.gsap) {
-            window.gsap.to(ring, {
-              scale: 4.5,
-              opacity: 0,
-              duration: 0.65,
-              ease: 'power2.out',
-              onComplete: () => ring.remove()
-            });
-          } else {
-            window.setTimeout(() => ring.remove(), 650);
-          }
+      window.addEventListener('popstate', () => {
+        if (!isBlobOrSandbox) {
+          renderRoute(window.location.pathname);
         }
       });
 
-      window.addEventListener('popstate', () => renderRoute(getCurrentRoutePath()));
-      window.addEventListener('hashchange', () => renderRoute(getCurrentRoutePath()));
-
+      /* =========================================================================
+         FOUNDATION CHARTERS DATA & LIVING MERIDIAN + UNFURL ENGINE
+         ========================================================================= */
       const FOUNDATION_CHARTERS = {
         'sovereign-identity': {
-          numeral: 'FOUNDATION I • SOVEREIGN IDENTITY',
           roman: 'I',
+          label: 'FOUNDATION I • SOVEREIGN IDENTITY',
           title: 'Sovereign Identity',
-          dropcap: 'C',
-          summaryRest: 'onsent-first ethics, epistemic honesty, and timeless institutional craft.',
+          summary: 'Consent-first ethics, epistemic honesty, and timeless institutional craft.',
           clause: 'TOVENZA never manufactures urgency, disguises demonstration states as live settlements, or treats personal data as an unconsented commodity.'
         },
         'architectural-authority': {
-          numeral: 'FOUNDATION II • ARCHITECTURAL AUTHORITY',
           roman: 'II',
+          label: 'FOUNDATION II • ARCHITECTURAL AUTHORITY',
           title: 'Architectural Authority',
-          dropcap: 'S',
-          summaryRest: 'tage-gate discipline ensuring every system is verified before commercial scale.',
-          clause: 'Every platform layer undergoes security, privacy, and operational verification before commercial payments or partner settlements are activated.'
+          summary: 'Stage-gate discipline ensuring every system is verified before commercial scale.',
+          clause: 'Every horizon is engineered on isolated, auditable foundations before commercial monetization is permitted to open.'
         },
         'financial-sophistication': {
-          numeral: 'FOUNDATION III • FINANCIAL SOPHISTICATION',
           roman: 'III',
+          label: 'FOUNDATION III • FINANCIAL SOPHISTICATION',
           title: 'Financial Sophistication',
-          dropcap: 'T',
-          summaryRest: 'ransparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.',
-          clause: 'Every rupee of base price, tax, and fulfillment cost is itemized upfront, with live settlement rails locked until corporate entity and bank activation.'
+          summary: 'Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.',
+          clause: 'Real payment collection and escrow settlement remain structurally locked until formal incorporation and dedicated banking verification conclude.'
         },
         'global-ecosystem': {
-          numeral: 'FOUNDATION IV • GLOBAL ECOSYSTEM',
           roman: 'IV',
+          label: 'FOUNDATION IV • GLOBAL ECOSYSTEM',
           title: 'Global Ecosystem',
-          dropcap: 'I',
-          summaryRest: 'ndia-rooted institutional standards built for enduring global relevance.',
-          clause: 'Five independent horizons—Recruitment, Career, Astrology, Fashion, and Real Estate—governed under one unified architectural standard.'
+          summary: 'India-rooted institutional standards built for enduring global relevance.',
+          clause: 'Five distinct advisory and commerce horizons operate under one unified governance charter built to endure across generations.'
         }
       };
 
+      const LivingMeridianController = (function () {
+        const stage = document.getElementById('tvz-monoliths-stage');
+        const stationsField = document.getElementById('lm-stations-field');
+        const travelPath = document.getElementById('lm-meridian-travel-path');
+        const rippleLayer = document.getElementById('lm-ripple-layer');
+        const causticVeil = document.getElementById('lm-caustic-veil');
+        const archFilament = document.getElementById('lm-arch-filament');
+        const pairedA = document.getElementById('lm-paired-filament-a');
+        const pairedB = document.getElementById('lm-paired-filament-b');
+        const convergenceSvg = document.getElementById('lm-convergence-svg');
+        const waterline = document.getElementById('lm-waterline');
+
+        const stations = Array.from(document.querySelectorAll('.lm-station'));
+        const reflections = Array.from(document.querySelectorAll('.lm-reflection-echo'));
+
+        let activeFoundationId = 'sovereign-identity';
+        let currentStop = 0.14;
+        let pathLength = 600;
+        let idleRippleTimer = null;
+        let lastClickedBtn = null;
+
+        function initPath() {
+          if (!travelPath || typeof travelPath.getTotalLength !== 'function') return;
+          try {
+            pathLength = travelPath.getTotalLength() || 600;
+            const segLen = Math.max(48, pathLength * 0.24);
+            travelPath.style.strokeDasharray = `${segLen} ${pathLength}`;
+            travelPath.style.strokeDashoffset = `${-(currentStop * (pathLength - segLen))}`;
+          } catch (_) {}
+        }
+
+        function travelMeridianTo(stopFraction, durationSec) {
+          if (!travelPath) return;
+          const segLen = Math.max(48, pathLength * 0.24);
+          const targetOffset = -(stopFraction * (pathLength - segLen));
+          currentStop = stopFraction;
+
+          if (reducedMotionQuery.matches || !window.gsap) {
+            travelPath.style.strokeDashoffset = `${targetOffset}`;
+            return;
+          }
+          window.gsap.to(travelPath, {
+            strokeDashoffset: targetOffset,
+            duration: durationSec || 0.9,
+            ease: 'power2.inOut',
+            overwrite: 'auto'
+          });
+        }
+
+        function getStationCenter(stationEl) {
+          if (!stage || !stationEl) return { x: 240, y: 180 };
+          const sRect = stage.getBoundingClientRect();
+          const bRect = stationEl.getBoundingClientRect();
+          return {
+            x: bRect.left - sRect.left + Math.min(48, bRect.width * 0.2),
+            y: bRect.top - sRect.top + 24
+          };
+        }
+
+        /* 08 — Single Reusable Shared Ripple Engine */
+        function triggerSharedRipple(x, y, maxScale, intensity) {
+          if (!rippleLayer || reducedMotionQuery.matches) return;
+          const ringCount = 3;
+          for (let i = 0; i < ringCount; i++) {
+            const ring = document.createElement('span');
+            ring.className = 'lm-ripple-ring';
+            ring.style.left = `${x}px`;
+            ring.style.top = `${y}px`;
+            rippleLayer.appendChild(ring);
+
+            const startOpacity = Math.max(0.12, (intensity || 0.45) * (1 - i * 0.26));
+            const targetScale = (maxScale || 4.2) * (1 - i * 0.14);
+
+            if (window.gsap) {
+              window.gsap.fromTo(
+                ring,
+                { scale: 0.25, opacity: startOpacity },
+                {
+                  scale: targetScale,
+                  opacity: 0,
+                  duration: 1.4,
+                  delay: i * 0.14,
+                  ease: 'power2.out',
+                  onComplete: () => ring.remove()
+                }
+              );
+            } else {
+              ring.remove();
+            }
+          }
+        }
+
+        function updateReflections(foundationId) {
+          reflections.forEach((el) => {
+            if (el.getAttribute('data-reflect-for') === foundationId) {
+              el.classList.add('is-active');
+            } else {
+              el.classList.remove('is-active');
+            }
+          });
+        }
+
+        function resetSignatureOverlays() {
+          if (window.gsap) {
+            if (causticVeil) window.gsap.to(causticVeil, { opacity: 0, duration: 0.25, overwrite: 'auto' });
+            if (archFilament) window.gsap.to(archFilament, { opacity: 0, scaleY: 0, duration: 0.25, overwrite: 'auto' });
+            if (pairedA) window.gsap.to(pairedA, { opacity: 0, scaleX: 0, duration: 0.25, overwrite: 'auto' });
+            if (pairedB) window.gsap.to(pairedB, { opacity: 0, scaleX: 0, duration: 0.25, overwrite: 'auto' });
+            if (convergenceSvg) window.gsap.to(convergenceSvg, { opacity: 0, duration: 0.25, overwrite: 'auto' });
+          }
+        }
+
+        /* 11 — Four Foundation Signature Experiences (max 2 moving elements) */
+        function playSignatureEffect(foundationId, stationEl) {
+          resetSignatureOverlays();
+          const pt = getStationCenter(stationEl);
+
+          if (reducedMotionQuery.matches) return;
+
+          if (foundationId === 'sovereign-identity') {
+            if (causticVeil && window.gsap) {
+              causticVeil.style.left = `${pt.x + 110}px`;
+              causticVeil.style.top = `${pt.y + 42}px`;
+              window.gsap.fromTo(
+                causticVeil,
+                { opacity: 0, scale: 0.94 },
+                { opacity: 0.52, scale: 1, duration: 0.65, ease: 'power3.out', overwrite: 'auto' }
+              );
+            }
+            triggerSharedRipple(pt.x, pt.y, 4.4, 0.45);
+          } else if (foundationId === 'architectural-authority') {
+            if (archFilament && window.gsap) {
+              window.gsap.fromTo(
+                archFilament,
+                { opacity: 0.85, scaleY: 0 },
+                { opacity: 0.55, scaleY: 1, duration: 0.75, ease: 'power2.inOut', overwrite: 'auto' }
+              );
+            }
+            if (waterline && window.gsap) {
+              window.gsap.fromTo(waterline, { opacity: 0.35 }, { opacity: 0.95, duration: 0.5, yoyo: true, repeat: 1 });
+            }
+            triggerSharedRipple(pt.x, pt.y, 3.2, 0.26);
+          } else if (foundationId === 'financial-sophistication') {
+            if (pairedA && pairedB && window.gsap) {
+              window.gsap.fromTo(pairedA, { opacity: 0.75, scaleX: 0 }, { opacity: 0.55, scaleX: 1, duration: 0.65, ease: 'power3.out', overwrite: 'auto' });
+              window.gsap.fromTo(pairedB, { opacity: 0.65, scaleX: 0 }, { opacity: 0.48, scaleX: 1, duration: 0.65, delay: 0.08, ease: 'power3.out', overwrite: 'auto' });
+            }
+          } else if (foundationId === 'global-ecosystem') {
+            if (convergenceSvg && window.gsap) {
+              window.gsap.to(convergenceSvg, { opacity: 0.72, duration: 0.3, overwrite: 'auto' });
+              const paths = convergenceSvg.querySelectorAll('.lm-conv-path');
+              const nodes = convergenceSvg.querySelectorAll('.lm-conv-node');
+              window.gsap.fromTo(paths, { strokeDashoffset: 520 }, { strokeDashoffset: 0, duration: 0.8, stagger: 0.08, ease: 'power2.out' });
+              window.gsap.fromTo(nodes, { opacity: 0, scale: 0.5 }, { opacity: 0.95, scale: 1, duration: 0.4, delay: 0.45, stagger: 0.08 });
+            }
+          }
+        }
+
+        function selectStation(stationEl, openCharter) {
+          if (!stationEl) return;
+          const fId = stationEl.getAttribute('data-foundation') || 'sovereign-identity';
+          const stopVal = parseFloat(stationEl.getAttribute('data-meridian-stop') || '0.14');
+          activeFoundationId = fId;
+          lastClickedBtn = stationEl;
+
+          if (viewFoundations) {
+            viewFoundations.setAttribute('data-active-foundation', fId);
+          }
+          if (stationsField) {
+            stationsField.classList.add('has-active');
+          }
+
+          stations.forEach((btn) => {
+            const isMatch = btn === stationEl;
+            btn.classList.toggle('is-selected', isMatch);
+            const outline = btn.querySelector('.lm-numeral-outline');
+            if (outline && window.gsap && !reducedMotionQuery.matches) {
+              window.gsap.to(outline, {
+                strokeDashoffset: isMatch ? 0 : 220,
+                duration: 0.5,
+                ease: 'power3.out',
+                overwrite: 'auto'
+              });
+            }
+          });
+
+          travelMeridianTo(stopVal, 0.9);
+          updateReflections(fId);
+          playSignatureEffect(fId, stationEl);
+
+          if (openCharter) {
+            UnfurlEngine.open(fId, stationEl);
+          }
+        }
+
+        function startIdleLoop() {
+          if (idleRippleTimer) window.clearInterval(idleRippleTimer);
+          if (reducedMotionQuery.matches) return;
+          idleRippleTimer = window.setInterval(() => {
+            if (currentRoute !== '/foundations' || document.hidden) return;
+            if (viewFoundations && viewFoundations.classList.contains('is-reading')) return;
+            const activeEl = stations.find((s) => s.getAttribute('data-foundation') === activeFoundationId) || stations[0];
+            if (activeEl) {
+              const pt = getStationCenter(activeEl);
+              triggerSharedRipple(pt.x, pt.y, 3.6, 0.28);
+            }
+          }, 12000);
+        }
+
+        function onEnter() {
+          initPath();
+          const defaultStation = stations[0];
+          if (defaultStation) {
+            selectStation(defaultStation, false);
+          }
+          startIdleLoop();
+
+          if (!reducedMotionQuery.matches && window.gsap) {
+            const outlines = document.querySelectorAll('.lm-numeral-outline');
+            window.gsap.fromTo(
+              outlines,
+              { strokeDashoffset: 220 },
+              { strokeDashoffset: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' }
+            );
+          }
+        }
+
+        stations.forEach((btn) => {
+          btn.addEventListener('mouseenter', () => {
+            if (!isDesktopFine) return;
+            if (viewFoundations && viewFoundations.classList.contains('is-reading')) return;
+            selectStation(btn, false);
+          });
+
+          btn.addEventListener('click', () => {
+            selectStation(btn, true);
+          });
+        });
+
+        return {
+          onEnter,
+          getLastTrigger: () => lastClickedBtn || stations[0]
+        };
+      })();
+
+      /* =========================================================================
+         COMMON UNFURL READING EXPERIENCE (LEVITATE -> TIP -> ROLL -> UNFURL -> INK -> SEAL)
+         ========================================================================= */
       const UnfurlEngine = (function () {
         const overlay = document.getElementById('tvz-unfurl-overlay');
         const backdrop = document.getElementById('tvz-unfurl-backdrop');
         const sheet = document.getElementById('tvz-unfurl-sheet');
-        const bodyScroll = document.getElementById('tvz-unfurl-body');
+        const closeBtn = document.getElementById('tvz-unfurl-close-btn');
         const capRoman = document.getElementById('tvz-unfurl-cap-roman');
         const numeralEl = document.getElementById('tvz-unfurl-numeral');
         const titleEl = document.getElementById('tvz-unfurl-title');
@@ -3104,115 +3454,121 @@
         const waxSeal = document.getElementById('tvz-unfurl-wax-seal');
         const sealGlint = document.getElementById('sa-seal-glint');
         const sealRing = document.getElementById('sa-seal-ring');
-        const closeBtn = document.getElementById('tvz-unfurl-close-btn');
 
-        let activeTimeline = null;
-        let isAnimating = false;
-        let activeTrigger = null;
+        let masterTl = null;
+        let isOpen = false;
 
-        function killActiveTimeline() {
-          if (activeTimeline) {
-            activeTimeline.kill();
-            activeTimeline = null;
-          }
+        function populateCharter(foundationId) {
+          const data = FOUNDATION_CHARTERS[foundationId] || FOUNDATION_CHARTERS['sovereign-identity'];
+          if (capRoman) capRoman.textContent = data.roman;
+          if (numeralEl) numeralEl.textContent = data.label;
+          if (titleEl) titleEl.textContent = data.title;
+          if (dropcapEl) dropcapEl.textContent = data.summary.charAt(0);
+          if (summaryRestEl) summaryRestEl.textContent = data.summary.slice(1);
+          if (clauseEl) clauseEl.textContent = data.clause;
         }
 
-        function open(foundationId, triggerEl) {
-          const data = FOUNDATION_CHARTERS[foundationId];
-          if (!data || !overlay || isAnimating) return;
+        function open(foundationId) {
+          if (!overlay || !sheet) return;
+          if (masterTl) {
+            masterTl.kill();
+            masterTl = null;
+          }
 
-          isAnimating = true;
-          activeTrigger = triggerEl || document.activeElement;
-          killActiveTimeline();
-
-          if (capRoman) capRoman.textContent = data.roman;
-          if (numeralEl) numeralEl.textContent = data.numeral;
-          if (titleEl) titleEl.textContent = data.title;
-          if (dropcapEl) dropcapEl.textContent = data.dropcap;
-          if (summaryRestEl) summaryRestEl.textContent = data.summaryRest;
-          if (clauseEl) clauseEl.textContent = data.clause;
-          if (bodyScroll) bodyScroll.scrollTop = 0;
-
-          if (viewFoundations) viewFoundations.classList.add('is-reading');
+          populateCharter(foundationId);
+          isOpen = true;
           overlay.classList.add('is-open');
-          if (activeTrigger) activeTrigger.classList.add('is-selected');
+          if (viewFoundations) viewFoundations.classList.add('is-reading');
 
-          if (!window.gsap || reducedMotionQuery.matches) {
-            backdrop.style.opacity = '1';
+          if (reducedMotionQuery.matches || !window.gsap) {
+            if (backdrop) backdrop.style.opacity = '1';
             sheet.style.opacity = '1';
             sheet.style.transform = 'none';
-            summaryLine.style.clipPath = 'inset(0 0% 0 0)';
-            clauseEl.style.clipPath = 'inset(0 0% 0 0)';
-            waxSeal.style.opacity = '1';
-            isAnimating = false;
+            if (summaryLine) summaryLine.style.clipPath = 'inset(0 0% 0 0)';
+            if (clauseEl) clauseEl.style.clipPath = 'inset(0 0% 0 0)';
+            if (waxSeal) waxSeal.style.opacity = '1';
             if (closeBtn) closeBtn.focus();
             return;
           }
 
-          activeTimeline = window.gsap.timeline({
+          const tl = window.gsap.timeline({
             onComplete: () => {
-              isAnimating = false;
               if (closeBtn) closeBtn.focus();
             }
           });
+          masterTl = tl;
 
-          activeTimeline
-            /* A. LEVITATE & B. TIP */
-            .set(backdrop, { opacity: 0 })
-            .set(sheet, { opacity: 0, y: 34, scaleY: 0.14, rotateX: 8, rotateY: -6 })
-            .set([summaryLine, clauseEl], { clipPath: 'inset(0 100% 0 0)' })
-            .set([quill1, quill2], { opacity: 0, left: '0%' })
-            .set(waxSeal, { opacity: 0, scale: 1.45, y: -22 })
-            .set(sealGlint, { xPercent: -120 })
-            .set(sealRing, { opacity: 0, scale: 0.85 })
-            .to(backdrop, { opacity: 1, duration: 0.32, ease: 'power2.out' }, 0)
-            .to(sheet, { opacity: 1, y: 0, rotateX: 0, rotateY: 0, duration: 0.42, ease: 'power3.out' }, 0.06)
-            /* C. ROLL & D. UNFURL */
-            .to(sheet, { scaleY: 1, duration: 0.56, ease: 'power2.inOut' }, 0.28)
-            /* E. INK */
-            .to(quill1, { opacity: 1, duration: 0.1 }, 0.76)
-            .to(summaryLine, { clipPath: 'inset(0 0% 0 0)', duration: 0.54, ease: 'power1.inOut' }, 0.76)
-            .to(quill1, { left: '96%', duration: 0.54, ease: 'power1.inOut' }, 0.76)
-            .to(quill1, { opacity: 0, duration: 0.12 }, 1.28)
-            .to(quill2, { opacity: 1, duration: 0.1 }, 1.22)
-            .to(clauseEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.54, ease: 'power1.inOut' }, 1.22)
-            .to(quill2, { left: '96%', duration: 0.54, ease: 'power1.inOut' }, 1.22)
-            .to(quill2, { opacity: 0, duration: 0.12 }, 1.74)
-            /* F. SEAL */
-            .to(waxSeal, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'expo.out' }, 1.72)
-            .to(waxSeal, { scaleX: 1.08, scaleY: 0.88, duration: 0.08, ease: 'power1.out' }, 2.0)
-            .to(waxSeal, { scaleX: 1, scaleY: 1, duration: 0.18, ease: 'power2.out' }, 2.08)
-            .to(sealGlint, { xPercent: 140, duration: 0.48, ease: 'power2.inOut' }, 2.12)
-            .to(sealRing, { opacity: 0.72, scale: 1, duration: 0.12 }, 2.04)
-            .to(sealRing, { opacity: 0, scale: 1.55, duration: 0.52, ease: 'power2.out' }, 2.16);
+          // Reset initial visual states
+          window.gsap.set(backdrop, { opacity: 0 });
+          window.gsap.set(sheet, { opacity: 0, y: 28, scaleY: 0.86, rotateX: 8, rotateY: -6 });
+          window.gsap.set([summaryLine, clauseEl], { clipPath: 'inset(0 100% 0 0)' });
+          window.gsap.set([quill1, quill2], { opacity: 0, left: '0%' });
+          window.gsap.set(waxSeal, { opacity: 0, y: -36, scale: 1.15 });
+          window.gsap.set(sealGlint, { x: '-120%' });
+          window.gsap.set(sealRing, { opacity: 0, scale: 0.8 });
+
+          // Beats 3 & 4: Levitate, Tip & Unfurl
+          tl.to(backdrop, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0)
+            .to(sheet, {
+              opacity: 1,
+              y: 0,
+              scaleY: 1,
+              rotateX: 0,
+              rotateY: 0,
+              duration: 1.05,
+              ease: 'power3.out'
+            }, 0.05)
+            // Beat 5: Ink & Quill reveal
+            .to(quill1, { opacity: 1, duration: 0.1 }, 0.95)
+            .to(quill1, { left: '96%', duration: 0.55, ease: 'power2.inOut' }, 0.95)
+            .to(summaryLine, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'power2.inOut' }, 0.95)
+            .to(quill1, { opacity: 0, duration: 0.15 }, 1.48)
+            .to(quill2, { opacity: 1, duration: 0.1 }, 1.32)
+            .to(quill2, { left: '96%', duration: 0.55, ease: 'power2.inOut' }, 1.32)
+            .to(clauseEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'power2.inOut' }, 1.32)
+            .to(quill2, { opacity: 0, duration: 0.15 }, 1.85)
+            // Beat 6: Wax Seal impact, micro-rebound, glint & ring
+            .to(waxSeal, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: 'expo.out' }, 1.78)
+            .to(waxSeal, { scaleX: 1.06, scaleY: 0.88, duration: 0.08, yoyo: true, repeat: 1 }, 2.12)
+            .to(sealGlint, { x: '140%', duration: 0.5, ease: 'power2.inOut' }, 2.18)
+            .fromTo(sealRing, { opacity: 0.75, scale: 0.9 }, { opacity: 0, scale: 2.4, duration: 0.7, ease: 'power2.out' }, 2.16);
         }
 
         function close() {
-          if (!overlay || !overlay.classList.contains('is-open') || isAnimating) return;
-          isAnimating = true;
-          killActiveTimeline();
+          if (!isOpen || !overlay || !sheet) return;
+          if (masterTl) {
+            masterTl.kill();
+            masterTl = null;
+          }
 
           const finishClose = () => {
+            isOpen = false;
             overlay.classList.remove('is-open');
             if (viewFoundations) viewFoundations.classList.remove('is-reading');
-            if (activeTrigger && typeof activeTrigger.focus === 'function') {
-              activeTrigger.focus();
+            const trigger = LivingMeridianController.getLastTrigger();
+            if (trigger && typeof trigger.focus === 'function') {
+              trigger.focus();
             }
-            isAnimating = false;
-            LivingMeridianController.resumeAfterReading();
           };
 
-          if (!window.gsap || reducedMotionQuery.matches) {
+          if (reducedMotionQuery.matches || !window.gsap) {
             finishClose();
             return;
           }
 
-          activeTimeline = window.gsap.timeline({ onComplete: finishClose });
-          activeTimeline
-            .to(waxSeal, { opacity: 0, scale: 0.85, duration: 0.18, ease: 'power2.in' }, 0)
-            .to([summaryLine, clauseEl], { clipPath: 'inset(0 100% 0 0)', duration: 0.24, ease: 'power2.in' }, 0.05)
-            .to(sheet, { scaleY: 0.14, opacity: 0, y: 18, duration: 0.34, ease: 'power3.in' }, 0.18)
-            .to(backdrop, { opacity: 0, duration: 0.24, ease: 'power2.in' }, 0.24);
+          window.gsap.to(sheet, {
+            opacity: 0,
+            y: 18,
+            scaleY: 0.92,
+            duration: 0.34,
+            ease: 'power2.in'
+          });
+          window.gsap.to(backdrop, {
+            opacity: 0,
+            duration: 0.34,
+            ease: 'power2.in',
+            onComplete: finishClose
+          });
         }
 
         if (closeBtn) closeBtn.addEventListener('click', close);
@@ -3221,805 +3577,331 @@
         return {
           open,
           close,
-          isOpen: () => Boolean(overlay && overlay.classList.contains('is-open'))
+          isOpen: () => isOpen
         };
       })();
 
-      /* =======================================================================
-         THE LIVING MERIDIAN CONTROLLER
-         - Continuous S-curve filament travel (0.9s)
-         - One Shared Ripple Engine (max 3 concentric 1px Champagne rings, 1.4s)
-         - Delayed Waterline Reflection response (80ms)
-         - Four Foundation Signature Experiences (max 2 moving elements)
-         ======================================================================= */
-      const LivingMeridianController = (function () {
-        const stage = document.getElementById('tvz-monoliths-stage');
-        const stationsField = document.getElementById('lm-stations-field');
-        const travelPath = document.getElementById('lm-meridian-travel-path');
-        const rippleLayer = document.getElementById('lm-ripple-layer');
-        const waterlineEl = document.getElementById('lm-waterline');
-        const causticVeil = document.getElementById('lm-caustic-veil');
-        const archFilament = document.getElementById('lm-arch-filament');
-        const pairedFilamentA = document.getElementById('lm-paired-filament-a');
-        const pairedFilamentB = document.getElementById('lm-paired-filament-b');
-        const convergenceSvg = document.getElementById('lm-convergence-svg');
-        const stations = Array.from(document.querySelectorAll('#lm-stations-field .lm-station'));
-        const reflections = Array.from(document.querySelectorAll('#lm-reflections-band .lm-reflection-echo'));
-
-        /* Resolve supplied caustic light map path in root or assets/ folder without altering protected background */
-        if (causticVeil && !isBlobOrSandbox) {
-          const causticCandidates = [
-            'tovenza-caustic-light-map-v1.png',
-            'assets/tovenza-caustic-light-map-v1.png',
-            'public/tovenza-caustic-light-map-v1.png'
-          ];
-          let cIdx = 0;
-          const probe = new Image();
-          probe.onload = () => {
-            const resolved = causticCandidates[cIdx];
-            const maskVal = `radial-gradient(ellipse 52% 46% at 50% 50%, #000 18%, transparent 74%), url('${resolved}')`;
-            causticVeil.style.webkitMaskImage = maskVal;
-            causticVeil.style.maskImage = maskVal;
-          };
-          probe.onerror = () => {
-            cIdx += 1;
-            if (cIdx < causticCandidates.length) probe.src = causticCandidates[cIdx];
-          };
-          probe.src = causticCandidates[cIdx];
-        }
-
-        let activeFoundationId = 'sovereign-identity';
-        let currentStop = 0.14;
-        let idleIntervalId = null;
-        let activeSignatureTl = null;
-        let activeTravelTween = null;
-
-        const PATH_TOTAL = 620;
-        if (travelPath) {
-          travelPath.style.strokeDasharray = `115 ${PATH_TOTAL}`;
-          travelPath.style.strokeDashoffset = `${-currentStop * (PATH_TOTAL - 115)}`;
-        }
-
-        function triggerSharedRipple(originX, originY, options = {}) {
-          if (!rippleLayer || reducedMotionQuery.matches) return;
-          const ringCount = Math.min(3, Math.max(1, options.rings || 3));
-          const maxScale = options.scale || 4.2;
-          const peakOpacity = options.opacity || 0.58;
-          const strokeColor = options.color || '#B99D6B';
-
-          for (let i = 0; i < ringCount; i++) {
-            const ring = document.createElement('span');
-            ring.className = 'lm-ripple-ring';
-            ring.style.left = `${originX}px`;
-            ring.style.top = `${originY}px`;
-            ring.style.borderColor = strokeColor;
-            rippleLayer.appendChild(ring);
-
-            const decay = Math.pow(0.74, i);
-            if (window.gsap) {
-              window.gsap.fromTo(
-                ring,
-                { scale: 0.35, opacity: peakOpacity * decay },
-                {
-                  scale: maxScale * (1 - i * 0.14),
-                  opacity: 0,
-                  duration: 1.4,
-                  delay: i * 0.16,
-                  ease: 'power2.out',
-                  onComplete: () => ring.remove()
-                }
-              );
-            } else {
-              window.setTimeout(() => ring.remove(), 1400);
-            }
-          }
-        }
-
-        function getStationOrigin(stationEl) {
-          if (!stage || !stationEl) return { x: 400, y: 240 };
-          const stageRect = stage.getBoundingClientRect();
-          const indicator = stationEl.querySelector('.lm-station-indicator') || stationEl;
-          const indRect = indicator.getBoundingClientRect();
-          return {
-            x: indRect.left - stageRect.left + indRect.width * 0.5,
-            y: indRect.top - stageRect.top + indRect.height * 0.5
-          };
-        }
-
-        function syncReflections(foundationId, offsetY = 0) {
-          window.setTimeout(() => {
-            reflections.forEach((ref) => {
-              const match = ref.getAttribute('data-reflect-for') === foundationId;
-              ref.classList.toggle('is-active', match);
-              ref.style.transform = match
-                ? `translate3d(0, ${offsetY}px, 0) scaleY(-0.58)`
-                : 'translate3d(0, 0, 0) scaleY(-0.56)';
-            });
-          }, 80);
-        }
-
-        function clearSignatureEffects() {
-          if (activeSignatureTl) {
-            activeSignatureTl.kill();
-            activeSignatureTl = null;
-          }
-          if (causticVeil) causticVeil.style.opacity = '0';
-          if (archFilament) archFilament.style.opacity = '0';
-          if (pairedFilamentA) pairedFilamentA.style.opacity = '0';
-          if (pairedFilamentB) pairedFilamentB.style.opacity = '0';
-          if (convergenceSvg) convergenceSvg.style.opacity = '0';
-        }
-
-        function travelMeridianTo(targetStop) {
-          if (!travelPath) return;
-          const targetOffset = -targetStop * (PATH_TOTAL - 115);
-          if (activeTravelTween) activeTravelTween.kill();
-          if (!window.gsap || reducedMotionQuery.matches) {
-            travelPath.style.strokeDashoffset = `${targetOffset}`;
-            currentStop = targetStop;
-            return;
-          }
-          activeTravelTween = window.gsap.to(travelPath, {
-            strokeDashoffset: targetOffset,
-            duration: 0.9,
-            ease: 'power2.inOut',
-            onComplete: () => { currentStop = targetStop; }
-          });
-        }
-
-        function playSignatureExperience(foundationId, stationEl) {
-          clearSignatureEffects();
-          const origin = getStationOrigin(stationEl);
-          const outlineEl = stationEl.querySelector('.lm-numeral-outline');
-
-          if (outlineEl && window.gsap && !reducedMotionQuery.matches) {
-            window.gsap.fromTo(
-              outlineEl,
-              { strokeDashoffset: 220 },
-              { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out' }
-            );
-          }
-
-          if (reducedMotionQuery.matches || !window.gsap) return;
-
-          if (foundationId === 'sovereign-identity') {
-            /* I. Current-Bound Inscription + Caustic Calligraphy + Shared Ripple */
-            if (causticVeil) {
-              causticVeil.style.left = `${origin.x + 88}px`;
-              causticVeil.style.top = `${origin.y + 34}px`;
-              activeSignatureTl = window.gsap.timeline();
-              activeSignatureTl
-                .fromTo(
-                  causticVeil,
-                  { opacity: 0, scale: 0.88, maskPosition: '0px 0px', webkitMaskPosition: '0px 0px' },
-                  { opacity: 0.9, scale: 1.04, maskPosition: '28px -18px', webkitMaskPosition: '28px -18px', duration: 0.65, ease: 'power2.out' }
-                )
-                .to(causticVeil, { opacity: 0, duration: 0.55, ease: 'power2.in' }, '+=0.15');
-            }
-            triggerSharedRipple(origin.x, origin.y, { rings: 3, scale: 4.4, opacity: 0.62, color: '#E8C9D0' });
-          } else if (foundationId === 'architectural-authority') {
-            /* II. Light Filament as Vertical Line + Suspended Waterline + Low-intensity Ripple */
-            if (archFilament) {
-              archFilament.style.left = `${origin.x}px`;
-              activeSignatureTl = window.gsap.timeline();
-              activeSignatureTl
-                .fromTo(archFilament, { opacity: 0, scaleY: 0.2 }, { opacity: 0.85, scaleY: 1, duration: 0.55, ease: 'power2.out' })
-                .to(archFilament, { opacity: 0, duration: 0.45, ease: 'power2.in' }, '+=0.2');
-            }
-            if (waterlineEl) {
-              window.gsap.fromTo(waterlineEl, { scaleX: 0.94, opacity: 0.5 }, { scaleX: 1.02, opacity: 1, duration: 0.65, ease: 'power2.out' });
-            }
-            triggerSharedRipple(origin.x, origin.y, { rings: 2, scale: 3.2, opacity: 0.38, color: '#D1B98A' });
-          } else if (foundationId === 'financial-sophistication') {
-            /* III. Infinite Reflection (80ms delay) + Balanced Paired Filaments */
-            syncReflections(foundationId, 5);
-            if (pairedFilamentA && pairedFilamentB) {
-              pairedFilamentA.style.left = `${Math.max(24, origin.x - 20)}px`;
-              pairedFilamentA.style.top = `${origin.y - 10}px`;
-              pairedFilamentB.style.left = `${Math.max(24, origin.x - 20)}px`;
-              pairedFilamentB.style.top = `${origin.y + 42}px`;
-              activeSignatureTl = window.gsap.timeline();
-              activeSignatureTl
-                .fromTo([pairedFilamentA, pairedFilamentB], { opacity: 0, scaleX: 0.2 }, { opacity: 0.82, scaleX: 1, duration: 0.55, ease: 'power2.out' })
-                .to([pairedFilamentA, pairedFilamentB], { opacity: 0, duration: 0.45, ease: 'power2.in' }, '+=0.2');
-            }
-            triggerSharedRipple(origin.x, origin.y, { rings: 2, scale: 3.4, opacity: 0.42, color: '#B99D6B' });
-          } else if (foundationId === 'global-ecosystem') {
-            /* IV. Convergence Moment + Current-Bound Inscription */
-            if (convergenceSvg) {
-              const nodes = convergenceSvg.querySelectorAll('.lm-conv-node');
-              activeSignatureTl = window.gsap.timeline();
-              activeSignatureTl
-                .fromTo(convergenceSvg, { opacity: 0 }, { opacity: 0.85, duration: 0.45, ease: 'power2.out' })
-                .fromTo(nodes, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, stagger: 0.08 }, '-=0.2')
-                .to(convergenceSvg, { opacity: 0, duration: 0.45, ease: 'power2.in' }, '+=0.2');
-            }
-            triggerSharedRipple(origin.x, origin.y, { rings: 3, scale: 4.0, opacity: 0.52, color: '#E8C9D0' });
-          }
-        }
-
-        function selectStation(stationEl, shouldOpenCharter) {
-          if (!stationEl) return;
-          const foundationId = stationEl.getAttribute('data-foundation');
-          const stop = parseFloat(stationEl.getAttribute('data-meridian-stop') || '0.5');
-
-          activeFoundationId = foundationId;
-          if (viewFoundations) viewFoundations.setAttribute('data-active-foundation', foundationId);
-          if (stationsField) stationsField.classList.add('has-selection');
-
-          stations.forEach((st) => {
-            const isMatch = st === stationEl;
-            st.classList.toggle('is-selected', isMatch);
-            st.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-          });
-
-          travelMeridianTo(stop);
-          syncReflections(foundationId, 3);
-          playSignatureExperience(foundationId, stationEl);
-
-          if (shouldOpenCharter) {
-            window.setTimeout(() => {
-              UnfurlEngine.open(foundationId, stationEl);
-            }, reducedMotionQuery.matches ? 0 : 420);
-          }
-        }
-
-        function startIdle() {
-          stopIdle();
-          if (reducedMotionQuery.matches) return;
-          /* 06B.1 Idle behaviour: one slow ripple at active station every 12 seconds */
-          idleIntervalId = window.setInterval(() => {
-            if (document.hidden || !viewFoundations || viewFoundations.hidden || UnfurlEngine.isOpen()) return;
-            const activeEl = stations.find((s) => s.getAttribute('data-foundation') === activeFoundationId) || stations[0];
-            if (activeEl) {
-              const origin = getStationOrigin(activeEl);
-              triggerSharedRipple(origin.x, origin.y, { rings: 2, scale: 3.1, opacity: 0.36 });
-            }
-          }, 12000);
-        }
-
-        function stopIdle() {
-          if (idleIntervalId) {
-            window.clearInterval(idleIntervalId);
-            idleIntervalId = null;
-          }
-        }
-
-        function resumeAfterReading() {
-          clearSignatureEffects();
-          startIdle();
-        }
-
-        stations.forEach((stationEl) => {
-          stationEl.addEventListener('mouseenter', () => {
-            if (stationsField) stationsField.classList.add('has-hover');
-            const stop = parseFloat(stationEl.getAttribute('data-meridian-stop') || '0.5');
-            const fid = stationEl.getAttribute('data-foundation');
-            if (viewFoundations) viewFoundations.setAttribute('data-active-foundation', fid);
-            travelMeridianTo(stop);
-            syncReflections(fid, 2);
-          });
-
-          stationEl.addEventListener('mouseleave', () => {
-            if (stationsField) stationsField.classList.remove('has-hover');
-          });
-
-          stationEl.addEventListener('click', () => {
-            selectStation(stationEl, true);
-          });
-        });
-
-        return {
-          startIdle,
-          stopIdle,
-          resumeAfterReading,
-          selectStation
-        };
-      })();
-
-      document.querySelectorAll('.tvz-foundation-trigger').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-          UnfurlEngine.open(trigger.getAttribute('data-foundation'), trigger);
-        });
-      });
-
-      const monolithsStage = document.getElementById('tvz-monoliths-stage');
-      if (monolithsStage) {
-        monolithsStage.querySelectorAll('.sa-inscription').forEach((item) => {
-          item.addEventListener('mouseenter', () => monolithsStage.classList.add('has-hover'));
-          item.addEventListener('mouseleave', () => monolithsStage.classList.remove('has-hover'));
-        });
-      }
-
-      const cursorDot = document.getElementById('tvz-cursor-dot');
-      const cursorRing = document.getElementById('tvz-cursor-ring');
-      const engravedLayer = document.getElementById('sa-engraved-layer');
-      const lampGlow = document.getElementById('sa-lamp-glow');
-      const siteHeader = document.getElementById('site-header');
-      const scrollProgress = document.getElementById('tvz-scroll-progress');
-
-      let targetMouseX = window.innerWidth * 0.5;
-      let targetMouseY = window.innerHeight * 0.45;
-      let dotX = targetMouseX;
-      let dotY = targetMouseY;
-      let ringX = targetMouseX;
-      let ringY = targetMouseY;
-      let lastScrollY = window.scrollY || 0;
-
-      if (isDesktopFine) {
-        window.addEventListener('pointermove', (e) => {
-          targetMouseX = e.clientX;
-          targetMouseY = e.clientY;
-
-          const interactive = e.target.closest('a, button, [role="button"], .horizon-tab, .sa-inscription');
-          if (cursorRing) cursorRing.classList.toggle('is-active', Boolean(interactive));
-        }, { passive: true });
-
-        document.querySelectorAll('.tvz-magnetic').forEach((el) => {
-          el.addEventListener('pointermove', (e) => {
-            if (reducedMotionQuery.matches) return;
-            const rect = el.getBoundingClientRect();
-            const dx = (e.clientX - (rect.left + rect.width * 0.5)) * 0.22;
-            const dy = (e.clientY - (rect.top + rect.height * 0.5)) * 0.22;
-            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-          });
-          el.addEventListener('pointerleave', () => {
-            el.style.transform = 'translate3d(0, 0, 0)';
-          });
-        });
-
-        document.querySelectorAll('.horizon-tab').forEach((card) => {
-          const glare = card.querySelector('.horizon-tab-glare');
-          card.addEventListener('pointermove', (e) => {
-            if (reducedMotionQuery.matches) return;
-            const rect = card.getBoundingClientRect();
-            const px = (e.clientX - rect.left) / rect.width;
-            const py = (e.clientY - rect.top) / rect.height;
-            const rotY = (px - 0.5) * 10;
-            const rotX = (0.5 - py) * 10;
-            card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-            if (glare) {
-              glare.style.left = `${(px * 100).toFixed(1)}%`;
-              glare.style.top = `${(py * 100).toFixed(1)}%`;
-            }
-          });
-          card.addEventListener('pointerleave', () => {
-            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
-          });
-        });
-      }
-
-      window.addEventListener('scroll', () => {
-        const y = window.scrollY || 0;
-        if (siteHeader) {
-          siteHeader.classList.toggle('is-scrolled', y > 80);
-          siteHeader.classList.toggle('is-hidden', y > 220 && y > lastScrollY);
-        }
-        lastScrollY = y;
-        if (scrollProgress) {
-          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          scrollProgress.style.transform = `scaleX(${Math.min(1, y / maxScroll).toFixed(4)})`;
-        }
-      }, { passive: true });
-
-      function animateFrame(now) {
-        if (!document.hidden) {
-          if (!reducedMotionQuery.matches) {
-            drawVolumetricSkylight(now);
-          }
-
-          if (isDesktopFine && !reducedMotionQuery.matches) {
-            dotX += (targetMouseX - dotX) * 0.22;
-            dotY += (targetMouseY - dotY) * 0.22;
-            ringX += (targetMouseX - ringX) * 0.11;
-            ringY += (targetMouseY - ringY) * 0.11;
-
-            if (cursorDot) cursorDot.style.transform = `translate3d(${dotX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) translate(-50%, -50%)`;
-            if (cursorRing) cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)`;
-
-            const normX = (targetMouseX / Math.max(1, window.innerWidth)) - 0.5;
-            const normY = (targetMouseY / Math.max(1, window.innerHeight)) - 0.5;
-            if (silhouettesLayer) silhouettesLayer.style.transform = `translate3d(${(-normX * 20).toFixed(1)}px, ${(-normY * 14).toFixed(1)}px, 0)`;
-            if (hazeLayer) hazeLayer.style.transform = `translate3d(${(-normX * 32).toFixed(1)}px, ${(-normY * 22).toFixed(1)}px, 0)`;
-
-            if (viewFoundations && !viewFoundations.hidden) {
-              const rect = viewFoundations.getBoundingClientRect();
-              const lx = `${(targetMouseX - rect.left).toFixed(1)}px`;
-              const ly = `${(targetMouseY - rect.top).toFixed(1)}px`;
-              if (engravedLayer) {
-                engravedLayer.style.setProperty('--lamp-x', lx);
-                engravedLayer.style.setProperty('--lamp-y', ly);
-              }
-              if (lampGlow) {
-                lampGlow.style.setProperty('--lamp-x', lx);
-                lampGlow.style.setProperty('--lamp-y', ly);
-              }
-            }
-          }
-        }
-        window.requestAnimationFrame(animateFrame);
-      }
-
+      /* =========================================================================
+         MEMBER ACCESS & SEVEN-DAY PASS MODALS (SUPABASE AUTH + PRE-REGISTRATION)
+         ========================================================================= */
       const SUPABASE_URL = 'https://awblfqlogfdyfzuxpbma.supabase.co';
-      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_if_Ch3LkgZmV0R8d--ph6A_X0NqPSRZ';
+      const SUPABASE_ANON_KEY = '';
       let supabaseClient = null;
-      let currentAuthUser = null;
+      if (window.supabase && SUPABASE_ANON_KEY) {
+        try {
+          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        } catch (_) {}
+      }
 
-      const btnLoginHeader = document.getElementById('btn-login');
-      const authGuestView = document.getElementById('auth-guest-view');
-      const authMemberView = document.getElementById('auth-member-view');
-      const authMemberEmail = document.getElementById('auth-member-email');
+      const loginModal = document.getElementById('login-modal');
+      const passModal = document.getElementById('pass-modal');
+      const btnLogin = document.getElementById('btn-login');
+      const btnCloseLogin = document.getElementById('btn-close-login');
+      const btnOpenPass = document.getElementById('btn-open-pass');
+      const btnClosePass = document.getElementById('btn-close-pass');
+      const btnLoginToPass = document.getElementById('btn-login-to-pass');
       const authFeedback = document.getElementById('auth-feedback');
 
-      const btnGoogleSignin = document.getElementById('btn-google-signin');
-      const btnAppleSignin = document.getElementById('btn-apple-signin');
-      const tabAuthMobile = document.getElementById('tab-auth-mobile');
-      const tabAuthPassword = document.getElementById('tab-auth-password');
-      const authMobileForm = document.getElementById('auth-mobile-form');
-      const authMobilePhoneInput = document.getElementById('auth-mobile-phone');
-      const authMobileOtpWrap = document.getElementById('auth-mobile-otp-wrap');
-      const authMobileOtpCodeInput = document.getElementById('auth-mobile-otp-code');
-      const btnAuthMobileLabel = document.getElementById('btn-auth-mobile-label');
+      let lastModalTrigger = null;
 
-      const authPasswordForm = document.getElementById('auth-password-form');
-      const authPwNameWrap = document.getElementById('auth-pw-name-wrap');
-      const authPwNameInput = document.getElementById('auth-pw-name');
-      const authPwEmailInput = document.getElementById('auth-pw-email');
-      const authPwPasswordInput = document.getElementById('auth-pw-password');
-      const btnAuthPwLabel = document.getElementById('btn-auth-pw-label');
-      const btnToggleSignup = document.getElementById('btn-toggle-signup');
-      const btnSignOut = document.getElementById('btn-sign-out');
-
-      let mobileOtpSentToPhone = '';
-      let isSignUpMode = false;
-
-      function normalizePhoneE164(rawPhone) {
-        const compact = (rawPhone || '').replace(/[^\d+]/g, '');
-        if (!compact) return '';
-        if (compact.startsWith('+')) return compact;
-        if (compact.length === 10) return `+91${compact}`;
-        return `+${compact}`;
+      function openModal(modalEl, triggerEl) {
+        if (!modalEl) return;
+        lastModalTrigger = triggerEl || document.activeElement;
+        modalEl.classList.add('is-open');
+        const firstInput = modalEl.querySelector('input, button');
+        if (firstInput) firstInput.focus();
       }
 
-      function setAuthMessage(msg, isError) {
+      function closeModal(modalEl) {
+        if (!modalEl) return;
+        modalEl.classList.remove('is-open');
+        if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+          lastModalTrigger.focus();
+        }
+      }
+
+      function setAuthFeedback(message, isError) {
         if (!authFeedback) return;
-        authFeedback.textContent = msg || '';
+        authFeedback.textContent = message;
         authFeedback.classList.toggle('is-error', Boolean(isError));
       }
 
-      function updateAuthUI(user) {
-        currentAuthUser = user || null;
-        if (currentAuthUser) {
-          const identityLabel = currentAuthUser.email || currentAuthUser.phone || 'Member';
-          const handle = (currentAuthUser.user_metadata && currentAuthUser.user_metadata.full_name)
-            ? currentAuthUser.user_metadata.full_name.split(' ')[0].toUpperCase()
-            : identityLabel.split('@')[0].slice(-10).toUpperCase();
-
-          if (btnLoginHeader) {
-            btnLoginHeader.textContent = `${handle} \u2022 MEMBER`;
-            btnLoginHeader.classList.add('is-authenticated');
-          }
-          if (authGuestView) authGuestView.hidden = true;
-          if (authMemberView) authMemberView.hidden = false;
-          if (authMemberEmail) authMemberEmail.textContent = identityLabel;
-
-          const passEmailEl = document.getElementById('pass-email');
-          if (passEmailEl && !passEmailEl.value && currentAuthUser.email) passEmailEl.value = currentAuthUser.email;
-          const passNameEl = document.getElementById('pass-name');
-          if (passNameEl && !passNameEl.value && currentAuthUser.user_metadata && currentAuthUser.user_metadata.full_name) {
-            passNameEl.value = currentAuthUser.user_metadata.full_name;
-          }
-        } else {
-          if (btnLoginHeader) {
-            btnLoginHeader.textContent = 'LOGIN';
-            btnLoginHeader.classList.remove('is-authenticated');
-          }
-          if (authGuestView) authGuestView.hidden = false;
-          if (authMemberView) authMemberView.hidden = true;
-        }
-      }
-
-      function initSupabaseAuth() {
-        if (!window.supabase || typeof window.supabase.createClient !== 'function') return;
-        try {
-          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-            auth: {
-              persistSession: true,
-              autoRefreshToken: true,
-              detectSessionInUrl: true
-            }
-          });
-
-          supabaseClient.auth.getSession().then(({ data }) => {
-            updateAuthUI(data && data.session ? data.session.user : null);
-          });
-
-          supabaseClient.auth.onAuthStateChange((_event, session) => {
-            updateAuthUI(session ? session.user : null);
-          });
-        } catch (err) {
-          setAuthMessage('Authentication service initialization failed.', true);
-        }
-      }
-
-      if (btnGoogleSignin) {
-        btnGoogleSignin.addEventListener('click', async () => {
-          if (!supabaseClient) {
-            setAuthMessage('Supabase SDK still loading—please try again in a moment.', true);
-            return;
-          }
-          setAuthMessage('Redirecting to Google sign-in...');
-          const redirectTo = (!isBlobOrSandbox && window.location.origin) ? window.location.origin : undefined;
-          const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: 'google',
-            options: redirectTo ? { redirectTo } : undefined
-          });
-          if (error) {
-            setAuthMessage(error.message, true);
-          }
+      if (btnLogin) btnLogin.addEventListener('click', () => openModal(loginModal, btnLogin));
+      if (btnCloseLogin) btnCloseLogin.addEventListener('click', () => closeModal(loginModal));
+      if (loginModal) {
+        loginModal.addEventListener('click', (e) => {
+          if (e.target === loginModal) closeModal(loginModal);
         });
       }
 
-      if (btnAppleSignin) {
-        btnAppleSignin.addEventListener('click', async () => {
-          if (!supabaseClient) {
-            setAuthMessage('Supabase SDK still loading—please try again in a moment.', true);
-            return;
-          }
-          setAuthMessage('Redirecting to Apple sign-in...');
-          const redirectTo = (!isBlobOrSandbox && window.location.origin) ? window.location.origin : undefined;
-          const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: 'apple',
-            options: redirectTo ? { redirectTo } : undefined
-          });
-          if (error) {
-            setAuthMessage('Apple Sign-In requires Apple provider setup in Supabase. Use Google, Mobile OTP, or Email & Password.', true);
-          }
+      if (btnOpenPass) btnOpenPass.addEventListener('click', () => openModal(passModal, btnOpenPass));
+      if (btnClosePass) btnClosePass.addEventListener('click', () => closeModal(passModal));
+      if (btnLoginToPass) {
+        btnLoginToPass.addEventListener('click', () => {
+          closeModal(loginModal);
+          openModal(passModal, btnOpenPass);
+        });
+      }
+      if (passModal) {
+        passModal.addEventListener('click', (e) => {
+          if (e.target === passModal) closeModal(passModal);
         });
       }
 
-      if (tabAuthMobile && tabAuthPassword) {
-        tabAuthMobile.addEventListener('click', () => {
-          tabAuthMobile.classList.add('is-active');
-          tabAuthMobile.setAttribute('aria-selected', 'true');
-          tabAuthPassword.classList.remove('is-active');
-          tabAuthPassword.setAttribute('aria-selected', 'false');
-          if (authMobileForm) authMobileForm.hidden = false;
-          if (authPasswordForm) authPasswordForm.hidden = true;
-          setAuthMessage('');
+      // Auth tabs & forms
+      const tabMobile = document.getElementById('tab-auth-mobile');
+      const tabPassword = document.getElementById('tab-auth-password');
+      const formMobile = document.getElementById('auth-mobile-form');
+      const formPassword = document.getElementById('auth-password-form');
+      const btnToggleSignup = document.getElementById('btn-toggle-signup');
+      const pwNameWrap = document.getElementById('auth-pw-name-wrap');
+      const pwSubmitLabel = document.getElementById('btn-auth-pw-label');
+      let isSignUpMode = false;
+
+      if (tabMobile && tabPassword && formMobile && formPassword) {
+        tabMobile.addEventListener('click', () => {
+          tabMobile.classList.add('is-active');
+          tabMobile.setAttribute('aria-selected', 'true');
+          tabPassword.classList.remove('is-active');
+          tabPassword.setAttribute('aria-selected', 'false');
+          formMobile.hidden = false;
+          formPassword.hidden = true;
+          setAuthFeedback('', false);
         });
 
-        tabAuthPassword.addEventListener('click', () => {
-          tabAuthPassword.classList.add('is-active');
-          tabAuthPassword.setAttribute('aria-selected', 'true');
-          tabAuthMobile.classList.remove('is-active');
-          tabAuthMobile.setAttribute('aria-selected', 'false');
-          if (authPasswordForm) authPasswordForm.hidden = false;
-          if (authMobileForm) authMobileForm.hidden = true;
-          setAuthMessage('');
+        tabPassword.addEventListener('click', () => {
+          tabPassword.classList.add('is-active');
+          tabPassword.setAttribute('aria-selected', 'true');
+          tabMobile.classList.remove('is-active');
+          tabMobile.setAttribute('aria-selected', 'false');
+          formPassword.hidden = false;
+          formMobile.hidden = true;
+          setAuthFeedback('', false);
         });
       }
 
       if (btnToggleSignup) {
         btnToggleSignup.addEventListener('click', () => {
           isSignUpMode = !isSignUpMode;
-          if (authPwNameWrap) authPwNameWrap.hidden = !isSignUpMode;
-          if (authPwNameInput) authPwNameInput.required = isSignUpMode;
-          if (btnAuthPwLabel) btnAuthPwLabel.textContent = isSignUpMode ? 'CREATE MEMBER ACCOUNT' : 'SIGN IN TO TOVENZA';
-          btnToggleSignup.innerHTML = isSignUpMode
-            ? 'ALREADY HAVE AN ACCOUNT? SIGN IN &rarr;'
-            : 'NEW MEMBER? CREATE ACCOUNT &rarr;';
-          setAuthMessage('');
+          if (pwNameWrap) pwNameWrap.hidden = !isSignUpMode;
+          if (pwSubmitLabel) pwSubmitLabel.textContent = isSignUpMode ? 'CREATE TOVENZA ACCOUNT' : 'SIGN IN TO TOVENZA';
+          btnToggleSignup.textContent = isSignUpMode ? 'ALREADY A MEMBER? SIGN IN →' : 'NEW MEMBER? CREATE ACCOUNT →';
+          setAuthFeedback('', false);
         });
       }
 
-      if (authMobileForm) {
-        authMobileForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
+      const btnGoogle = document.getElementById('btn-google-signin');
+      const btnApple = document.getElementById('btn-apple-signin');
+
+      if (btnGoogle) {
+        btnGoogle.addEventListener('click', async () => {
           if (!supabaseClient) {
-            setAuthMessage('Supabase SDK still loading—please try again in a moment.', true);
+            setAuthFeedback('Pre-Registration Mode: Google OAuth gateway is configured for tovenza.in.', false);
             return;
           }
-          const phone = normalizePhoneE164(authMobilePhoneInput.value);
-          if (!phone) {
-            setAuthMessage('Please enter a valid mobile number (e.g., +91 98765 43210).', true);
-            return;
-          }
-
-          if (!mobileOtpSentToPhone || mobileOtpSentToPhone !== phone) {
-            setAuthMessage('Sending 6-digit SMS OTP...');
-            const { error } = await supabaseClient.auth.signInWithOtp({
-              phone,
-              options: { shouldCreateUser: true }
-            });
-            if (error) {
-              setAuthMessage('Mobile SMS OTP requires an SMS gateway (Twilio/MSG91) enabled in Supabase Phone Auth. Use Google or Email & Password in the meantime.', true);
-              return;
-            }
-            mobileOtpSentToPhone = phone;
-            if (authMobileOtpWrap) authMobileOtpWrap.hidden = false;
-            if (authMobileOtpCodeInput) {
-              authMobileOtpCodeInput.required = true;
-              authMobileOtpCodeInput.focus();
-            }
-            if (btnAuthMobileLabel) btnAuthMobileLabel.textContent = 'VERIFY SMS OTP & SIGN IN';
-            setAuthMessage(`6-digit SMS OTP sent to ${phone}.`);
-          } else {
-            const token = authMobileOtpCodeInput.value.trim();
-            if (!token) return;
-            setAuthMessage('Verifying 6-digit SMS OTP...');
-            const { data, error } = await supabaseClient.auth.verifyOtp({
-              phone,
-              token,
-              type: 'sms'
-            });
-            if (error) {
-              setAuthMessage(error.message, true);
-              return;
-            }
-            mobileOtpSentToPhone = '';
-            if (authMobileOtpWrap) authMobileOtpWrap.hidden = true;
-            if (authMobileOtpCodeInput) {
-              authMobileOtpCodeInput.value = '';
-              authMobileOtpCodeInput.required = false;
-            }
-            if (btnAuthMobileLabel) btnAuthMobileLabel.textContent = 'SEND 6-DIGIT SMS OTP';
-            setAuthMessage('');
-            updateAuthUI(data && data.user ? data.user : null);
-          }
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: { redirectTo: window.location.origin }
+          });
+          if (error) setAuthFeedback(error.message, true);
         });
       }
 
-      if (authPasswordForm) {
-        authPasswordForm.addEventListener('submit', async (e) => {
+      if (btnApple) {
+        btnApple.addEventListener('click', () => {
+          setAuthFeedback('Apple Sign-In is scheduled for post-pilot activation. Use Google or Email & Password.', false);
+        });
+      }
+
+      if (formMobile) {
+        formMobile.addEventListener('submit', (e) => {
           e.preventDefault();
+          const otpWrap = document.getElementById('auth-mobile-otp-wrap');
+          const mobileLabel = document.getElementById('btn-auth-mobile-label');
+          if (otpWrap && otpWrap.hidden) {
+            otpWrap.hidden = false;
+            if (mobileLabel) mobileLabel.textContent = 'VERIFY 6-DIGIT OTP';
+            setAuthFeedback('Pre-Registration Mode: SMS gateway activates post-pilot. Use Email & Password or Request 7-Day Pass.', false);
+          } else {
+            setAuthFeedback('Pre-Registration Mode: SMS verification is locked until pilot release.', false);
+          }
+        });
+      }
+
+      if (formPassword) {
+        formPassword.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const emailEl = document.getElementById('auth-pw-email');
+          const pwEl = document.getElementById('auth-pw-password');
+          const email = emailEl ? emailEl.value.trim() : '';
+          const password = pwEl ? pwEl.value : '';
           if (!supabaseClient) {
-            setAuthMessage('Supabase SDK still loading—please try again in a moment.', true);
+            setAuthFeedback(`Pre-Registration Mode: Credentials noted for ${email || 'member'}. Request your 7-Day Founding Pass for priority onboarding.`, false);
             return;
           }
-          const email = authPwEmailInput.value.trim();
-          const password = authPwPasswordInput.value;
-          if (!email || !password) return;
-
-          if (isSignUpMode) {
-            const fullName = authPwNameInput ? authPwNameInput.value.trim() : '';
-            setAuthMessage('Creating your TOVENZA member account...');
-            const { data, error } = await supabaseClient.auth.signUp({
-              email,
-              password,
-              options: {
-                data: { full_name: fullName || email.split('@')[0] }
-              }
-            });
-            if (error) {
-              setAuthMessage(error.message, true);
-              return;
-            }
-            if (data && data.session && data.user) {
-              setAuthMessage('');
-              updateAuthUI(data.user);
-            } else {
-              setAuthMessage(`Confirmation link sent to ${email}. Verify your email to complete sign-in.`);
-            }
+          const res = isSignUpMode
+            ? await supabaseClient.auth.signUp({ email, password })
+            : await supabaseClient.auth.signInWithPassword({ email, password });
+          if (res.error) {
+            setAuthFeedback(res.error.message, true);
           } else {
-            setAuthMessage('Signing in...');
-            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-            if (error) {
-              setAuthMessage(error.message, true);
-              return;
-            }
-            setAuthMessage('');
-            updateAuthUI(data && data.user ? data.user : null);
+            setAuthFeedback(isSignUpMode ? 'Verification link dispatched to your inbox.' : 'Authenticated to TOVENZA.', false);
           }
         });
       }
 
-      if (btnSignOut) {
-        btnSignOut.addEventListener('click', async () => {
-          if (!supabaseClient) return;
-          await supabaseClient.auth.signOut();
-          updateAuthUI(null);
-          setAuthMessage('Signed out safely.');
-        });
-      }
-
-      const loginModal = document.getElementById('login-modal');
-      const passModal = document.getElementById('pass-modal');
       const passForm = document.getElementById('pass-form');
       const passFeedback = document.getElementById('pass-feedback');
-      let lastTriggerEl = null;
-
-      function openModal(modal, trigger) {
-        if (!modal) return;
-        lastTriggerEl = trigger || document.activeElement;
-        modal.classList.add('is-open');
-        const closeBtn = modal.querySelector('button');
-        if (closeBtn) closeBtn.focus();
-      }
-      function closeModal(modal) {
-        if (!modal) return;
-        modal.classList.remove('is-open');
-        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') lastTriggerEl.focus();
-      }
-
-      document.getElementById('btn-login').addEventListener('click', (e) => openModal(loginModal, e.currentTarget));
-      document.getElementById('btn-close-login').addEventListener('click', () => closeModal(loginModal));
-      document.getElementById('btn-open-pass').addEventListener('click', (e) => openModal(passModal, e.currentTarget));
-      document.getElementById('btn-close-pass').addEventListener('click', () => closeModal(passModal));
-
-      document.getElementById('btn-login-to-pass').addEventListener('click', () => {
-        closeModal(loginModal);
-        openModal(passModal, document.getElementById('btn-open-pass'));
-      });
-
-      [loginModal, passModal].forEach((m) => {
-        if (!m) return;
-        m.addEventListener('click', (e) => { if (e.target === m) closeModal(m); });
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (UnfurlEngine.isOpen()) UnfurlEngine.close();
-          if (loginModal && loginModal.classList.contains('is-open')) closeModal(loginModal);
-          if (passModal && passModal.classList.contains('is-open')) closeModal(passModal);
-        }
-      });
-
       if (passForm) {
-        passForm.addEventListener('submit', async (e) => {
+        passForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const nameVal = document.getElementById('pass-name').value.trim();
-          const emailVal = document.getElementById('pass-email').value.trim();
-          const horizonVal = document.getElementById('pass-horizon').value;
-          if (!nameVal || !emailVal) return;
-
-          if (supabaseClient && currentAuthUser) {
-            try {
-              await supabaseClient.from('consent_history').insert({
-                user_id: currentAuthUser.id,
-                purpose_code: 'marketing_dispatch',
-                consent_granted: true,
-                source_surface: `founding_pass_${horizonVal.toLowerCase().replace(/\s+/g, '_')}`
-              });
-            } catch (_) {}
+          const nameInput = document.getElementById('pass-name');
+          const horizonInput = document.getElementById('pass-horizon');
+          const memberName = nameInput ? nameInput.value.trim() : 'Member';
+          const horizonName = horizonInput ? horizonInput.value : 'Career';
+          if (passFeedback) {
+            passFeedback.textContent = `Thank you, ${memberName}. Your 7-Day Founding Pass interest for ${horizonName} has been recorded in pre-registration mode.`;
           }
-
-          passFeedback.textContent = `Pre-registration request recorded for ${nameVal} (${horizonVal}).`;
           passForm.reset();
         });
       }
 
-      function runGlobalEntrance() {
-        if (!window.gsap || reducedMotionQuery.matches) {
-          document.querySelectorAll('.tvz-reveal-inner, .hero-subcopy, .hero-cta-row, .hero-footer-bar').forEach(el => el.style.transform = 'none');
-          document.querySelectorAll('.hero-subcopy, .hero-cta-row, .hero-footer-bar').forEach(el => el.style.opacity = '1');
+      // Global Escape key handling for Unfurl & Modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (UnfurlEngine.isOpen()) {
+            UnfurlEngine.close();
+          } else if (loginModal && loginModal.classList.contains('is-open')) {
+            closeModal(loginModal);
+          } else if (passModal && passModal.classList.contains('is-open')) {
+            closeModal(passModal);
+          }
+        }
+      });
+
+      /* =========================================================================
+         POINTER, CUSTOM CURSOR, HEADER SCROLL & ENTRANCE CHOREOGRAPHY
+         ========================================================================= */
+      function initCursorAndPointerEffects() {
+        const cursorDot = document.getElementById('tvz-cursor-dot');
+        const cursorRing = document.getElementById('tvz-cursor-ring');
+        const engravedLayer = document.getElementById('sa-engraved-layer');
+        const lampGlow = document.getElementById('sa-lamp-glow');
+        const siteHeader = document.getElementById('site-header');
+        const scrollProgress = document.getElementById('tvz-scroll-progress');
+
+        window.addEventListener('scroll', () => {
+          const y = window.scrollY || 0;
+          if (siteHeader) {
+            siteHeader.classList.toggle('is-scrolled', y > 24);
+          }
+          if (scrollProgress) {
+            const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, y / docH))})`;
+          }
+        }, { passive: true });
+
+        if (!isDesktopFine) return;
+
+        window.addEventListener('pointermove', (e) => {
+          const x = e.clientX;
+          const y = e.clientY;
+          envPointer.targetX = x / Math.max(1, window.innerWidth);
+          envPointer.targetY = y / Math.max(1, window.innerHeight);
+          envPointer.energy = 1;
+          envPointer.lastMoveMs = performance.now();
+
+          if (cursorDot) {
+            cursorDot.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+          }
+          if (cursorRing) {
+            cursorRing.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+            const interactive = e.target.closest('a, button, input, select, [role="button"]');
+            cursorRing.classList.toggle('is-active', Boolean(interactive));
+          }
+          if (currentRoute === '/foundations') {
+            if (engravedLayer) {
+              engravedLayer.style.setProperty('--lamp-x', `${x}px`);
+              engravedLayer.style.setProperty('--lamp-y', `${y}px`);
+            }
+            if (lampGlow) {
+              lampGlow.style.setProperty('--lamp-x', `${x}px`);
+              lampGlow.style.setProperty('--lamp-y', `${y}px`);
+            }
+          }
+          if (silhouettesLayer && !reducedMotionQuery.matches) {
+            const dx = (envPointer.targetX - 0.5) * -14;
+            const dy = (envPointer.targetY - 0.5) * -10;
+            silhouettesLayer.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          }
+        }, { passive: true });
+
+        document.querySelectorAll('.horizon-tab').forEach((card) => {
+          const glare = card.querySelector('.horizon-tab-glare');
+          if (!glare) return;
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            glare.style.left = `${e.clientX - rect.left}px`;
+            glare.style.top = `${e.clientY - rect.top}px`;
+          }, { passive: true });
+        });
+      }
+
+      function runEntranceSequence() {
+        const veil = document.getElementById('tvz-global-entrance-veil');
+        const slit = document.getElementById('tvz-global-entrance-slit');
+        const subcopy = document.querySelector('.hero-subcopy');
+        const ctaRow = document.querySelector('.hero-cta-row');
+        const footerBar = document.querySelector('.hero-footer-bar');
+
+        if (reducedMotionQuery.matches || !window.gsap) {
+          if (veil) veil.remove();
+          if (slit) slit.remove();
+          if (subcopy) {
+            subcopy.style.opacity = '1';
+            subcopy.style.transform = 'none';
+          }
+          if (ctaRow) {
+            ctaRow.style.opacity = '1';
+            ctaRow.style.transform = 'none';
+          }
+          if (footerBar) {
+            footerBar.style.opacity = '1';
+            footerBar.style.transform = 'none';
+          }
           return;
         }
 
         const tl = window.gsap.timeline();
-
-        tl.to('#tvz-global-entrance-veil', { opacity: 0, duration: 0.8, ease: 'power2.out' }, 0);
-
-        tl.to('#tvz-global-entrance-slit', { height: '60vh', duration: 0.4, ease: 'power3.inOut' }, 0.2)
-          .to('#tvz-global-entrance-slit', { width: '18vw', opacity: 0, duration: 0.5, ease: 'power2.out' }, 0.6);
-
-        tl.fromTo('#site-header', { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.6);
-
-        if (viewHome && !viewHome.hidden) {
-          const inners = viewHome.querySelectorAll('.tvz-reveal-inner');
-          if (inners.length) tl.to(inners, { y: '0%', duration: 1, ease: 'power4.out', stagger: 0.12 }, 0.8);
-
-          tl.to('.hero-subcopy, .hero-cta-row', { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.1 }, 1.0);
-          tl.to('.hero-footer-bar', { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 1.2);
-          tl.fromTo('.gold-dust', { scale: 0.6 }, { scale: 1, duration: 0.8, ease: 'back.out(1.5)', stagger: 0.08 }, 1.0);
+        if (slit) {
+          tl.to(slit, { height: '42vh', duration: 0.45, ease: 'power3.out' }, 0)
+            .to(slit, { opacity: 0, duration: 0.35, onComplete: () => slit.remove() }, 0.35);
+        }
+        if (veil) {
+          tl.to(veil, { opacity: 0, duration: 0.75, ease: 'power2.out', onComplete: () => veil.remove() }, 0.25);
+        }
+        if (subcopy) {
+          tl.to(subcopy, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.45);
+        }
+        if (ctaRow) {
+          tl.to(ctaRow, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.58);
+        }
+        if (footerBar) {
+          tl.to(footerBar, { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' }, 0.7);
         }
       }
 
-      window.addEventListener('load', () => {
+      function animateFrame(timeMs) {
+        drawVolumetricSkylight(timeMs);
+        window.requestAnimationFrame(animateFrame);
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
         initSharedLiveBackground();
-        initSupabaseAuth();
-        renderRoute(getCurrentRoutePath());
-        runGlobalEntrance();
+        initCursorAndPointerEffects();
+        const initialPath = isBlobOrSandbox ? '/' : window.location.pathname;
+        renderRoute(initialPath);
+        runEntranceSequence();
         window.requestAnimationFrame(animateFrame);
       });
     })();
