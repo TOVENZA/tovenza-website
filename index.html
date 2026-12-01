@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TOVENZA | Sovereign Ecosystem</title>
+  <meta name="description" content="TOVENZA — institutional decision architecture across five horizons: Career, Astrology, Fashion, Recruitment, Real Estate. Pre-registration open. No payment required." />
+  <meta property="og:title" content="TOVENZA | Sovereign Ecosystem" />
+  <meta property="og:description" content="Five horizons. One standard. Pre-registration open for the 7-Day Founding Pass." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tovenza.in" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23080909'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23D1B98A' font-family='Georgia, serif' font-size='38'%3ET%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -77,9 +83,18 @@
     }
 
     .tvz-focus-ring:focus-visible {
-      outline: 1px solid var(--champagne);
+      outline: 2px solid var(--champagne);
       outline-offset: 3px;
       box-shadow: 0 0 0 4px rgba(185, 157, 107, 0.2);
+    }
+
+    .tvz-hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .mono-label {
@@ -182,48 +197,20 @@
       transform: scale(1.04);
       z-index: 1;
       opacity: 0;
-      transition: opacity 1.1s ease;
-      will-change: transform, opacity;
-    }
-
-    #hero-video {
-      z-index: 2;
-    }
-
-    #hero-poster-fallback.is-visible {
-      opacity: 0.72;
-    }
-
-    #hero-video.is-ready {
-      opacity: 0.86;
-    }
-
-    .video-tint {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 42% 74% at 50% 42%, rgba(8, 9, 9, 0.02) 0%, rgba(8, 9, 9, 0.44) 72%, rgba(8, 9, 9, 0.76) 100%),
-        linear-gradient(180deg, rgba(8, 9, 9, 0.36) 0%, rgba(8, 9, 9, 0.04) 46%, rgba(8, 9, 9, 0.64) 100%);
-    }
-
-    #hero-poster-fallback, #hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 42%;
-      transform: scale(1.04);
-      z-index: 1;
-      opacity: 0;
       transition: opacity 1s ease;
       will-change: transform, opacity;
     }
 
     #hero-poster-fallback.is-visible {
       opacity: 0.42;
+    }
+
+    #hero-video {
+      z-index: 2;
+    }
+
+    #hero-video.is-ready {
+      opacity: 0.86;
     }
 
     .video-tint {
@@ -1428,7 +1415,6 @@
       transform-style: preserve-3d;
     }
 
-    /* 06B.1 — Single continuous gentle S-curve Champagne Meridian */
     .lm-meridian-svg {
       position: absolute;
       inset: 0;
@@ -1459,7 +1445,6 @@
       stroke-linecap: round;
     }
 
-    /* 11 — Foundation Signature Effect Layer */
     .lm-signature-layer {
       position: absolute;
       inset: 0;
@@ -1542,7 +1527,6 @@
       opacity: 0;
     }
 
-    /* 07 — Waterline at 62% height & delayed Reflections (<= 35% opacity) */
     .lm-waterline-wrap {
       position: absolute;
       top: var(--lm-waterline-y, 62%);
@@ -1613,7 +1597,6 @@
       color: var(--ivory);
     }
 
-    /* 08 — One Shared Ripple Layer */
     .lm-ripple-layer {
       position: absolute;
       inset: 0;
@@ -1634,7 +1617,6 @@
       will-change: transform, opacity;
     }
 
-    /* 06B.1 — Four Staggered Stations along the Living Meridian */
     .lm-stations-field {
       position: relative;
       width: 100%;
@@ -1817,7 +1799,6 @@
       width: 34px;
     }
 
-    /* Reduce Meridian to secondary presence while reading Unfurl charter */
     #view-foundations.is-reading .lm-stage {
       opacity: 0.42;
       transition: opacity 0.4s ease;
@@ -1949,8 +1930,16 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .tvz-beam-glow,
+      .tvz-haze,
+      .tvz-film-grain,
+      .gold-dust,
       .lm-meridian-base {
         animation: none !important;
+      }
+      .tvz-beam-glow,
+      .tvz-film-grain,
+      .lm-meridian-base {
         opacity: 0.72 !important;
       }
       .lm-numeral-outline {
@@ -1989,11 +1978,11 @@
     <div class="tvz-beam-glow"></div>
     <div class="tvz-haze"></div>
     <div class="tvz-silhouettes" id="tvz-silhouettes">
-      <svg width="100%" height="100%">
-        <line class="tvz-silhouette-path" x1="10%" y1="0%" x2="10%" y2="100%" />
-        <line class="tvz-silhouette-path" x1="12%" y1="0%" x2="12%" y2="100%" />
-        <line class="tvz-silhouette-path" x1="88%" y1="0%" x2="88%" y2="100%" />
-        <line class="tvz-silhouette-path" x1="90%" y1="0%" x2="90%" y2="100%" />
+      <svg width="100%" height="100%" preserveAspectRatio="none">
+        <line class="tvz-silhouette-path" x1="10%" y1="0" x2="10%" y2="100%" />
+        <line class="tvz-silhouette-path" x1="12%" y1="0" x2="12%" y2="100%" />
+        <line class="tvz-silhouette-path" x1="88%" y1="0" x2="88%" y2="100%" />
+        <line class="tvz-silhouette-path" x1="90%" y1="0" x2="90%" y2="100%" />
         <line class="tvz-silhouette-path" x1="45%" y1="70%" x2="45%" y2="100%" />
         <line class="tvz-silhouette-path" x1="55%" y1="70%" x2="55%" y2="100%" />
       </svg>
@@ -2190,7 +2179,6 @@
         <p class="lm-master-definition">The Foundations of TOVENZA are the four governing principles that define how the institution is built, structured, financed and expanded.</p>
       </header>
 
-      <!-- Lightweight SVG filter for subtle waterline reflection displacement & procedural caustic texture -->
       <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
         <defs>
           <filter id="lm-water-ripple-filter" x="-5%" y="-10%" width="110%" height="120%">
@@ -2212,7 +2200,6 @@
       </svg>
 
       <div class="lm-stage" id="tvz-monoliths-stage">
-        <!-- 06B.1 — Single continuous gentle S-curve Champagne Meridian -->
         <svg class="lm-meridian-svg" id="lm-meridian-svg" viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true">
           <path
             id="lm-meridian-base-path"
@@ -2226,7 +2213,6 @@
           />
         </svg>
 
-        <!-- 11 — Foundation Signature Effect Layer (max 2 moving elements) -->
         <div class="lm-signature-layer" id="lm-signature-layer" aria-hidden="true">
           <div class="lm-caustic-veil" id="lm-caustic-veil">
             <svg class="lm-caustic-svg" viewBox="0 0 340 240" preserveAspectRatio="none" aria-hidden="true">
@@ -2248,7 +2234,6 @@
           </svg>
         </div>
 
-        <!-- 07 — Waterline at 62% height & delayed Reflections (<= 35% opacity) -->
         <div class="lm-waterline-wrap" aria-hidden="true">
           <div class="lm-waterline" id="lm-waterline"></div>
         </div>
@@ -2271,10 +2256,8 @@
           </div>
         </div>
 
-        <!-- 08 — One Shared Ripple Layer -->
         <div class="lm-ripple-layer" id="lm-ripple-layer" aria-hidden="true"></div>
 
-        <!-- 06B.1 — Four Staggered Stations along the Living Meridian -->
         <div class="lm-stations-field" id="lm-stations-field">
           <button type="button" class="lm-station tvz-foundation-trigger tvz-focus-ring" data-foundation="sovereign-identity" data-roman="I" data-station-index="0" data-meridian-stop="0.14">
             <div class="lm-station-header">
@@ -2338,6 +2321,20 @@
         <span class="mono-label">THE LIVING MERIDIAN &bull; FOUR FOUNDATIONS</span>
         <span>Select any station along the Meridian to unfurl its charter</span>
       </footer>
+    </section>
+
+    <section id="view-404" class="destination-shell tvz-scene" aria-labelledby="not-found-heading" hidden>
+      <div class="destination-card">
+        <span class="mono-label" style="color: var(--champagne-light);">404 &bull; ROUTE UNRESOLVED</span>
+        <h1 class="destination-title" id="not-found-heading">Page Not Found</h1>
+        <p class="destination-tagline">The page you seek is not part of the sovereign entrance.</p>
+        <div style="margin-top: 1.25rem;">
+          <a href="/" data-route="/" class="cta-primary tvz-focus-ring tvz-magnetic">
+            <span>Return to the Entrance</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -2470,6 +2467,10 @@
         Register your interest for complimentary 7-day priority access across TOVENZA&rsquo;s active pilot horizons. No payment details required.
       </p>
       <form id="pass-form">
+        <div class="tvz-hp-field" aria-hidden="true">
+          <label for="pass-company-website">Company Website</label>
+          <input id="pass-company-website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="form-field">
           <label for="pass-name" class="mono-label">FULL NAME</label>
           <input id="pass-name" class="form-input tvz-focus-ring" type="text" required placeholder="Aarav Sharma" />
@@ -2531,7 +2532,6 @@
 
       const KOI_PALETTES = [
         {
-          // Kohaku: Porcelain-ivory body with rich burgundy-vermilion dorsal patches
           bodyTop: 'rgba(255, 252, 250, 0.88)',
           bodyEdge: 'rgba(209, 185, 138, 0.52)',
           patch: 'rgba(134, 28, 46, 0.84)',
@@ -2541,7 +2541,6 @@
           scaleShimmer: 'rgba(255, 252, 250, 0.35)'
         },
         {
-          // Yamabuki Ogon: Luminous champagne-gold metallic koi
           bodyTop: 'rgba(222, 196, 142, 0.86)',
           bodyEdge: 'rgba(158, 126, 74, 0.56)',
           patch: 'rgba(245, 228, 186, 0.58)',
@@ -2551,7 +2550,6 @@
           scaleShimmer: 'rgba(255, 252, 250, 0.42)'
         },
         {
-          // Sanke: Pearl-ivory with warm wine-crimson & subtle sumi ink markings
           bodyTop: 'rgba(242, 236, 228, 0.86)',
           bodyEdge: 'rgba(176, 154, 134, 0.52)',
           patch: 'rgba(122, 42, 62, 0.80)',
@@ -2561,7 +2559,6 @@
           scaleShimmer: 'rgba(232, 201, 208, 0.34)'
         },
         {
-          // Sakura Ginrin: Soft rose-quartz & warm champagne sheen
           bodyTop: 'rgba(238, 212, 216, 0.84)',
           bodyEdge: 'rgba(164, 124, 132, 0.50)',
           patch: 'rgba(168, 88, 98, 0.62)',
@@ -2573,7 +2570,6 @@
       ];
 
       const koiFish = Array.from({ length: 16 }, (_, i) => {
-        // 3 true spatial depth tiers: 0 = deep abyssal, 1 = midground, 2 = foreground
         const depthTier = i < 6 ? 0 : i < 12 ? 1 : 2;
         const depth = depthTier === 0 ? 0.42 : depthTier === 1 ? 0.72 : 1.0;
         const angle = (i / 16) * Math.PI * 2 + (i % 3) * 0.38;
@@ -2753,7 +2749,6 @@
             const pdy = ptrY - f.y;
             const pDist = Math.sqrt(pdx * pdx + pdy * pdy);
             if (pDist > 55 && pDist < 240) {
-              // Gentle tangential curiosity around the warm light pool (never chasing or scattering)
               const pull = ((240 - pDist) / 240) * envPointer.energy * 14;
               const tx = -pdy / pDist;
               const ty = pdx / pDist;
@@ -2771,7 +2766,6 @@
           f.heading += clampedTurn;
           f.turnBank += (clampedTurn / Math.max(0.001, dt) - f.turnBank) * Math.min(1, dt * 4.5);
 
-          // Real koi swim in rhythmic tail-beat bursts followed by effortless glides
           f.strokeCycle += dt * (0.85 + (i % 3) * 0.14);
           const glideWave = Math.sin(f.strokeCycle);
           const isPowerStroke = glideWave > 0.15;
@@ -2805,19 +2799,16 @@
         const distToLight = Math.abs(f.x - skylightX) / Math.max(240, canvasWidth * 0.4);
         const lightCatch = Math.max(0, 1 - distToLight) * (0.45 + f.depth * 0.55);
 
-        // Compute 10 articulated spine segments from snout (u=0) to tail peduncle (u=1)
         const segCount = 10;
         const spineX = new Array(segCount);
         const spineY = new Array(segCount);
         const halfWidths = new Array(segCount);
 
-        // Anatomical width profile of a real koi: rounded head, broad shoulder/gill, tapering peduncle
         const widthProfile = [0.08, 0.62, 0.94, 1.0, 0.92, 0.78, 0.60, 0.42, 0.25, 0.14];
 
         for (let s = 0; s < segCount; s++) {
           const u = s / (segCount - 1);
           const localX = (0.44 - u * 0.88) * len;
-          // Amplitude grows progressively toward tail + subtle curve during turns
           const waveAmp = Math.pow(u, 1.65) * len * 0.115;
           const turnCurve = (u - 0.35) * (u - 0.35) * f.turnBank * len * 0.08;
           const localY = Math.sin(f.swimPhase - u * 3.1) * waveAmp + turnCurve;
@@ -2829,7 +2820,6 @@
         ctx.save();
         ctx.translate(f.x, f.y);
 
-        // 1. Soft depth-offset cast shadow on the deep pool bed
         ctx.save();
         ctx.translate(6 * depthScale, (10 + f.depth * 14) * depthScale);
         ctx.rotate(f.heading);
@@ -2842,11 +2832,9 @@
         ctx.rotate(f.heading);
         ctx.globalAlpha = depthAlpha;
 
-        // 2. Translucent Pectoral & Pelvic Fins (rowing with independent phase lag)
         const pecSweepL = Math.sin(f.swimPhase - 0.9) * 0.26;
         const pecSweepR = Math.sin(f.swimPhase - 1.25) * 0.26;
 
-        // Left pectoral fin
         ctx.save();
         ctx.translate(spineX[2], spineY[2] - halfWidths[2] * 0.78);
         ctx.rotate(-0.68 + pecSweepL);
@@ -2861,7 +2849,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Right pectoral fin
         ctx.save();
         ctx.translate(spineX[2], spineY[2] + halfWidths[2] * 0.78);
         ctx.rotate(0.68 - pecSweepR);
@@ -2876,7 +2863,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Pelvic fins
         ctx.fillStyle = f.palette.fin;
         ctx.beginPath();
         ctx.ellipse(spineX[5], spineY[5] - halfWidths[5] * 0.95, len * 0.10, maxHalfW * 0.32, -0.55 + pecSweepL * 0.6, 0, Math.PI * 2);
@@ -2885,7 +2871,6 @@
         ctx.ellipse(spineX[5], spineY[5] + halfWidths[5] * 0.95, len * 0.10, maxHalfW * 0.32, 0.55 - pecSweepR * 0.6, 0, Math.PI * 2);
         ctx.fill();
 
-        // 3. Flowing Bifurcated Caudal Tail Fin with fin rays
         const tailBaseX = spineX[segCount - 1];
         const tailBaseY = spineY[segCount - 1];
         const tailMidY = Math.sin(f.swimPhase - 3.65) * len * 0.165;
@@ -2917,7 +2902,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Delicate tail fin rays
         ctx.strokeStyle = f.palette.finEdge;
         ctx.lineWidth = 0.5 * depthScale;
         ctx.beginPath();
@@ -2927,11 +2911,8 @@
         ctx.quadraticCurveTo(tailBaseX - len * 0.18, tailBaseY + tailMidY + tailSpread * 0.3, tailBaseX - len * 0.33, tailBaseY + tailTipY + tailSpread * 0.52);
         ctx.stroke();
 
-        // 4. Sculpted Multi-Segment Body Path
         ctx.beginPath();
-        // Snout tip
         ctx.moveTo(spineX[0] + len * 0.05, spineY[0]);
-        // Left contour (head to tail)
         for (let s = 1; s < segCount; s++) {
           const prevX = spineX[s - 1];
           const prevY = spineY[s - 1] - halfWidths[s - 1];
@@ -2940,7 +2921,6 @@
           ctx.quadraticCurveTo(prevX, prevY, (prevX + curX) * 0.5, (prevY + curY) * 0.5);
         }
         ctx.lineTo(spineX[segCount - 1], spineY[segCount - 1] - halfWidths[segCount - 1]);
-        // Right contour (tail back to head)
         for (let s = segCount - 1; s >= 1; s--) {
           const curX = spineX[s];
           const curY = spineY[s] + halfWidths[s];
@@ -2950,7 +2930,6 @@
         }
         ctx.closePath();
 
-        // Base dorsal-to-flank gradient
         const bodyGrad = ctx.createLinearGradient(0, -maxHalfW, 0, maxHalfW);
         bodyGrad.addColorStop(0, f.palette.bodyEdge);
         bodyGrad.addColorStop(0.42, f.palette.bodyTop);
@@ -2959,41 +2938,34 @@
         ctx.fillStyle = bodyGrad;
         ctx.fill();
 
-        // 5. Clip inside body silhouette to paint organic Kohaku / Sanke / Ogon patches & scales
         ctx.save();
         ctx.clip();
 
         ctx.fillStyle = f.palette.patch;
-        // Crown (Tancho / head patch)
         ctx.beginPath();
         ctx.ellipse(spineX[1] - len * 0.02, spineY[1], len * 0.11, maxHalfW * 0.62, 0.15, 0, Math.PI * 2);
         ctx.fill();
 
-        // Mid-dorsal saddle patch
         const saddleShift = ((f.patchSeed % 20) - 10) * 0.004 * len;
         ctx.beginPath();
         ctx.ellipse(spineX[4] + saddleShift, spineY[4] - maxHalfW * 0.12, len * 0.18, maxHalfW * 0.82, -0.22, 0, Math.PI * 2);
         ctx.fill();
 
-        // Posterior peduncle patch
         ctx.beginPath();
         ctx.ellipse(spineX[7], spineY[7] + maxHalfW * 0.1, len * 0.11, maxHalfW * 0.55, 0.2, 0, Math.PI * 2);
         ctx.fill();
 
-        // Subtle sumi/gold accent fleck
         ctx.fillStyle = f.palette.accent;
         ctx.beginPath();
         ctx.ellipse(spineX[3] - len * 0.03, spineY[3] + maxHalfW * 0.25, len * 0.065, maxHalfW * 0.34, 0.3, 0, Math.PI * 2);
         ctx.fill();
 
-        // Subtle eyes near snout
         ctx.fillStyle = 'rgba(12, 10, 11, 0.72)';
         ctx.beginPath();
         ctx.arc(spineX[1] + len * 0.02, spineY[1] - halfWidths[1] * 0.78, 1.45 * depthScale, 0, Math.PI * 2);
         ctx.arc(spineX[1] + len * 0.02, spineY[1] + halfWidths[1] * 0.78, 1.45 * depthScale, 0, Math.PI * 2);
         ctx.fill();
 
-        // 6. Dorsal Fin Ridge + Skylight Caustic Specular Highlight
         ctx.strokeStyle = f.palette.scaleShimmer;
         ctx.lineWidth = (1.1 + lightCatch * 1.1) * depthScale;
         ctx.beginPath();
@@ -3012,8 +2984,8 @@
           ctx.stroke();
         }
 
-        ctx.restore(); // end body clip
-        ctx.restore(); // end fish transform
+        ctx.restore();
+        ctx.restore();
       }
 
       function drawVolumetricSkylight(timeMs) {
@@ -3039,7 +3011,6 @@
         const swayOffset = reducedMotionQuery.matches ? 0 : Math.sin(t * 0.22) * Math.min(34, canvasWidth * 0.025);
         const cx = canvasWidth * 0.5 + swayOffset;
 
-        // 1. Deep Skylight Water Illumination Pool
         const skylightPool = skylightCtx.createRadialGradient(
           cx,
           canvasHeight * 0.26,
@@ -3056,7 +3027,6 @@
         skylightCtx.fillStyle = skylightPool;
         skylightCtx.fillRect(0, 0, canvasWidth, canvasHeight);
 
-        // 2. Feathered Volumetric Sunbeams (soft radial/linear gradients, zero hard polygon edges)
         const sunbeams = [
           { offsetX: -canvasWidth * 0.09, tilt: -0.14, rx: canvasWidth * 0.16, ry: canvasHeight * 0.78, alpha: 0.09, color: '185, 157, 107' },
           { offsetX: 0, tilt: 0.02, rx: canvasWidth * 0.20, ry: canvasHeight * 0.86, alpha: 0.15, color: '209, 185, 138' },
@@ -3081,7 +3051,6 @@
           skylightCtx.restore();
         }
 
-        // 3. Shimmering Dual-Layer Water Caustic Filaments
         if (!reducedMotionQuery.matches) {
           skylightCtx.save();
           skylightCtx.globalCompositeOperation = 'lighter';
@@ -3111,7 +3080,6 @@
           skylightCtx.restore();
         }
 
-        // 4. Water Surface Micro-Ripples from Foreground Koi Turns
         for (let r = surfaceRipples.length - 1; r >= 0; r--) {
           const rp = surfaceRipples[r];
           rp.age += dt;
@@ -3130,7 +3098,6 @@
           skylightCtx.stroke();
         }
 
-        // 5. Restrained Pointer-Responsive Underwater Light Pool
         if (isDesktopFine && envPointer.energy > 0.01 && !reducedMotionQuery.matches) {
           const lx = envPointer.x * canvasWidth;
           const ly = envPointer.y * canvasHeight;
@@ -3142,7 +3109,6 @@
           skylightCtx.fillRect(Math.max(0, lx - 230), Math.max(0, ly - 230), 460, 460);
         }
 
-        // 6. Render Koi Back-to-Front across 3 Spatial Depth Tiers
         for (let tier = 0; tier < 3; tier++) {
           for (let i = 0; i < koiFish.length; i++) {
             const f = koiFish[i];
@@ -3232,7 +3198,6 @@
             lastSkylightFrameMs = performance.now();
           }
         });
-        drawVolumetricSkylight(performance.now());
 
         if (!isBlobOrSandbox) {
           tryLoadMediaCandidates(heroPoster, POSTER_CANDIDATES);
@@ -3252,6 +3217,7 @@
       const viewHorizons = document.getElementById('view-horizons');
       const viewDestination = document.getElementById('view-destination');
       const viewFoundations = document.getElementById('view-foundations');
+      const view404 = document.getElementById('view-404');
       const destCodeEl = document.getElementById('destination-code');
       const destTitleEl = document.getElementById('destination-title');
       const destTaglineEl = document.getElementById('destination-tagline');
@@ -3275,8 +3241,11 @@
         if (viewHorizons) viewHorizons.hidden = true;
         if (viewDestination) viewDestination.hidden = true;
         if (viewFoundations) viewFoundations.hidden = true;
+        if (view404) view404.hidden = true;
 
-        if (path === '/horizons') {
+        if (path === '/') {
+          if (viewHome) viewHome.hidden = false;
+        } else if (path === '/horizons') {
           if (viewHorizons) viewHorizons.hidden = false;
         } else if (path === '/foundations') {
           if (viewFoundations) viewFoundations.hidden = false;
@@ -3288,7 +3257,7 @@
           if (destTaglineEl) destTaglineEl.textContent = info.tagline;
           if (viewDestination) viewDestination.hidden = false;
         } else {
-          if (viewHome) viewHome.hidden = false;
+          if (view404) view404.hidden = false;
         }
 
         window.scrollTo({ top: 0, behavior: 'auto' });
@@ -3422,7 +3391,6 @@
           };
         }
 
-        /* 08 — Single Reusable Shared Ripple Engine */
         function triggerSharedRipple(x, y, maxScale, intensity) {
           if (!rippleLayer || reducedMotionQuery.matches) return;
           const ringCount = 3;
@@ -3475,7 +3443,6 @@
           }
         }
 
-        /* 11 — Four Foundation Signature Experiences (max 2 moving elements) */
         function playSignatureEffect(foundationId, stationEl) {
           resetSignatureOverlays();
           const pt = getStationCenter(stationEl);
@@ -3735,7 +3702,6 @@
           });
           masterTl = tl;
 
-          // Reset initial visual states
           window.gsap.set(backdrop, { opacity: 0 });
           window.gsap.set(sheet, { opacity: 0, y: 28, scaleY: 0.86, rotateX: 8, rotateY: -6 });
           window.gsap.set([summaryLine, clauseEl], { clipPath: 'inset(0 100% 0 0)' });
@@ -3744,7 +3710,6 @@
           window.gsap.set(sealGlint, { x: '-120%' });
           window.gsap.set(sealRing, { opacity: 0, scale: 0.8 });
 
-          // Beats 3 & 4: Levitate, Tip & Unfurl
           tl.to(backdrop, { opacity: 1, duration: 0.45, ease: 'power2.out' }, 0)
             .to(sheet, {
               opacity: 1,
@@ -3755,7 +3720,6 @@
               duration: 1.05,
               ease: 'power3.out'
             }, 0.05)
-            // Beat 5: Ink & Quill reveal
             .to(quill1, { opacity: 1, duration: 0.1 }, 0.95)
             .to(quill1, { left: '96%', duration: 0.55, ease: 'power2.inOut' }, 0.95)
             .to(summaryLine, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'power2.inOut' }, 0.95)
@@ -3764,7 +3728,6 @@
             .to(quill2, { left: '96%', duration: 0.55, ease: 'power2.inOut' }, 1.32)
             .to(clauseEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'power2.inOut' }, 1.32)
             .to(quill2, { opacity: 0, duration: 0.15 }, 1.85)
-            // Beat 6: Wax Seal impact, micro-rebound, glint & ring
             .to(waxSeal, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: 'expo.out' }, 1.78)
             .to(waxSeal, { scaleX: 1.06, scaleY: 0.88, duration: 0.08, yoyo: true, repeat: 1 }, 2.12)
             .to(sealGlint, { x: '140%', duration: 0.5, ease: 'power2.inOut' }, 2.18)
@@ -3844,7 +3807,6 @@
       const SUPABASE_URL = 'https://awblfqlogfdyfzuxpbma.supabase.co';
       const SUPABASE_ANON_KEY = 'sb_publishable_if_Ch3LkgZmV0R8d--ph6A_X0NqPSRZ';
       let supabaseClient = null;
-      let authListenerAttached = false;
 
       function ensureSupabaseClient() {
         if (!supabaseClient && window.supabase && SUPABASE_ANON_KEY) {
@@ -3856,8 +3818,6 @@
         }
         return supabaseClient;
       }
-
-      ensureSupabaseClient();
 
       const loginModal = document.getElementById('login-modal');
       const passModal = document.getElementById('pass-modal');
@@ -3874,23 +3834,8 @@
 
       let lastModalTrigger = null;
 
-      function bindAuthStateListener() {
-        const client = ensureSupabaseClient();
-        if (authListenerAttached || !client || !client.auth) return;
-        authListenerAttached = true;
-
-        client.auth.getSession().then(({ data }) => {
-          syncAuthUI(data ? data.session : null);
-        }).catch(() => {});
-
-        client.auth.onAuthStateChange((_event, session) => {
-          syncAuthUI(session);
-        });
-      }
-
       function syncAuthUI(session) {
         ensureSupabaseClient();
-        bindAuthStateListener();
         const user = session && session.user ? session.user : null;
         if (user) {
           if (authMemberView) authMemberView.hidden = false;
@@ -3911,7 +3856,16 @@
         }
       }
 
-      bindAuthStateListener();
+      const initialClient = ensureSupabaseClient();
+      if (initialClient && initialClient.auth) {
+        initialClient.auth.getSession().then(({ data }) => {
+          syncAuthUI(data ? data.session : null);
+        }).catch(() => {});
+
+        initialClient.auth.onAuthStateChange((_event, session) => {
+          syncAuthUI(session);
+        });
+      }
 
       function openModal(modalEl, triggerEl) {
         if (!modalEl) return;
@@ -3947,7 +3901,9 @@
         btnSignOut.addEventListener('click', async () => {
           const client = ensureSupabaseClient();
           if (client && client.auth) {
-            await client.auth.signOut().catch(() => {});
+            await client.auth.signOut().catch((e) => {
+              console.error('[TOVENZA] Sign-out error:', e);
+            });
           }
           syncAuthUI(null);
           setAuthFeedback('Signed out of TOVENZA.', false);
@@ -3989,8 +3945,8 @@
       if (btnGoogle) {
         btnGoogle.addEventListener('click', async () => {
           const client = ensureSupabaseClient();
-          if (!client) {
-            setAuthFeedback('Google OAuth gateway is configured for tovenza.in.', false);
+          if (!client || !client.auth) {
+            setAuthFeedback('Google sign-in is temporarily unavailable — use email & password.', true);
             return;
           }
           setAuthFeedback('Redirecting to Google Sign-In...', false);
@@ -3998,22 +3954,26 @@
             provider: 'google',
             options: { redirectTo: window.location.origin }
           });
-          if (error) setAuthFeedback(error.message, true);
+          if (error) {
+            console.error('[TOVENZA] Google OAuth error:', error);
+            setAuthFeedback('Google sign-in is temporarily unavailable — use email & password.', true);
+          }
         });
       }
 
       if (formPassword) {
         formPassword.addEventListener('submit', async (e) => {
           e.preventDefault();
+          const client = ensureSupabaseClient();
           const nameEl = document.getElementById('auth-pw-name');
           const emailEl = document.getElementById('auth-pw-email');
           const pwEl = document.getElementById('auth-pw-password');
           const fullName = nameEl ? nameEl.value.trim() : '';
           const email = emailEl ? emailEl.value.trim() : '';
           const password = pwEl ? pwEl.value : '';
-          const client = ensureSupabaseClient();
-          if (!client) {
-            setAuthFeedback(`Credentials noted for ${email || 'member'}.`, false);
+
+          if (!client || !client.auth) {
+            setAuthFeedback('Sign-in is temporarily unavailable — please try again shortly.', true);
             return;
           }
           setAuthFeedback(isSignUpMode ? 'Creating TOVENZA member account...' : 'Verifying credentials...', false);
@@ -4025,6 +3985,7 @@
               })
             : await client.auth.signInWithPassword({ email, password });
           if (res.error) {
+            console.error('[TOVENZA] Password auth error:', res.error);
             setAuthFeedback(res.error.message, true);
           } else if (res.data && res.data.session) {
             syncAuthUI(res.data.session);
@@ -4037,15 +3998,37 @@
 
       const passForm = document.getElementById('pass-form');
       const passFeedback = document.getElementById('pass-feedback');
+      const PASS_RATE_LIMIT_MS = 10 * 60 * 1000;
+      const PASS_RATE_STORAGE_KEY = 'tovenza_pass_rate_limit';
+
       if (passForm) {
         passForm.addEventListener('submit', async (e) => {
           e.preventDefault();
+          const honeypotInput = document.getElementById('pass-company-website');
+          if (honeypotInput && honeypotInput.value.trim() !== '') {
+            console.warn('[TOVENZA] Honeypot triggered on founding pass form; submission discarded.');
+            return;
+          }
+
           const nameInput = document.getElementById('pass-name');
           const emailInput = document.getElementById('pass-email');
           const horizonInput = document.getElementById('pass-horizon');
           const memberName = nameInput ? nameInput.value.trim() : 'Member';
-          const memberEmail = emailInput ? emailInput.value.trim() : '';
+          const memberEmail = emailInput ? emailInput.value.trim().toLowerCase() : '';
           const horizonName = horizonInput ? horizonInput.value : 'Career';
+
+          const nowMs = Date.now();
+          let rateMap = {};
+          try {
+            rateMap = JSON.parse(window.localStorage.getItem(PASS_RATE_STORAGE_KEY) || '{}') || {};
+          } catch (_) {}
+
+          if (memberEmail && rateMap[memberEmail] && (nowMs - rateMap[memberEmail]) < PASS_RATE_LIMIT_MS) {
+            if (passFeedback) {
+              passFeedback.textContent = 'Please wait up to 10 minutes before submitting another registration for this email.';
+            }
+            return;
+          }
 
           const leadRecord = {
             full_name: memberName,
@@ -4058,13 +4041,16 @@
             const existing = JSON.parse(window.localStorage.getItem('tovenza_founding_pass_leads') || '[]');
             existing.push(leadRecord);
             window.localStorage.setItem('tovenza_founding_pass_leads', JSON.stringify(existing));
+            if (memberEmail) {
+              rateMap[memberEmail] = nowMs;
+              window.localStorage.setItem(PASS_RATE_STORAGE_KEY, JSON.stringify(rateMap));
+            }
           } catch (_) {}
 
           const client = ensureSupabaseClient();
           if (!client) {
-            console.error('[TOVENZA] Founding pass submit failed: supabaseClient is null.');
+            console.error('[TOVENZA] Founding pass insert error: Supabase client unavailable');
             if (passFeedback) {
-              passFeedback.style.color = 'var(--rose-quartz)';
               passFeedback.textContent = 'Submission could not be saved — please contact us directly.';
             }
             return;
@@ -4072,16 +4058,21 @@
 
           const { error } = await client.from('founding_pass_requests').insert([leadRecord]);
           if (error) {
+            if (error.code === '23505') {
+              if (passFeedback) {
+                passFeedback.textContent = "This email is already registered for the Founding Pass — you're on the list.";
+              }
+              passForm.reset();
+              return;
+            }
             console.error('[TOVENZA] Founding pass insert error:', error);
             if (passFeedback) {
-              passFeedback.style.color = 'var(--rose-quartz)';
               passFeedback.textContent = 'Submission could not be saved — please contact us directly.';
             }
             return;
           }
 
           if (passFeedback) {
-            passFeedback.style.color = 'var(--champagne-light)';
             passFeedback.textContent = `Thank you, ${memberName}. Your 7-Day Founding Pass registration for ${horizonName} has been recorded.`;
           }
           passForm.reset();
@@ -4105,7 +4096,6 @@
         }
       }
 
-      // Global keyboard handling: Escape, Focus Trap & Foundations 1–4 shortcuts
       document.addEventListener('keydown', (e) => {
         if (UnfurlEngine.isOpen()) {
           if (e.key === 'Escape') {
@@ -4258,8 +4248,14 @@
         }
       }
 
+      // Skip canvas rendering when hidden or off '/' so off-route/background tabs do no wasted work;
+      // resetting lastSkylightFrameMs prevents a delta-time jump when returning to '/' or tab focus.
       function animateFrame(timeMs) {
-        drawVolumetricSkylight(timeMs);
+        if (document.hidden || currentRoute !== '/') {
+          lastSkylightFrameMs = 0;
+        } else {
+          drawVolumetricSkylight(timeMs);
+        }
         window.requestAnimationFrame(animateFrame);
       }
 
