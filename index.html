@@ -12,9 +12,7 @@
     rel="stylesheet"
   />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-  <!-- ADDED: ScrollTrigger Plugin -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
-  <!-- ADDED: Official Supabase JS v2 SDK for Live Member Authentication -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 
   <style>
@@ -38,7 +36,6 @@
       --font-mono: 'JetBrains Mono', monospace;
     }
 
-    /* ADDED: Property for Specular Edge Animation */
     @property --angle {
       syntax: '<angle>';
       initial-value: 0deg;
@@ -51,7 +48,6 @@
       padding: 0;
     }
 
-    /* ADDED: Hide system cursor on fine-pointer devices for custom cursor */
     @media (hover: hover) and (pointer: fine) {
       body {
         cursor: none;
@@ -78,7 +74,6 @@
       display: none !important;
     }
 
-    /* MODIFIED: Upgraded Focus Ring to Champagne */
     .tvz-focus-ring:focus-visible {
       outline: 1px solid var(--champagne);
       outline-offset: 3px;
@@ -93,9 +88,6 @@
       color: var(--muted);
     }
 
-    /* ========================================================================
-       PERSISTENT LIVE BACKGROUND STAGE
-       ======================================================================== */
     .live-bg-stage {
       position: fixed;
       inset: 0;
@@ -106,13 +98,10 @@
         radial-gradient(ellipse 68% 62% at 50% 24%, rgba(75, 15, 31, 0.34) 0%, rgba(16, 28, 30, 0.85) 55%, #080909 100%);
     }
 
-    /* === ADDED: DEPTH LAYERS (Z-Index Order Preserved) === */
-    /* Z-INDEX 1: Canvas, 2: Poster, 3: Video, 4: Tint */
-    
     .tvz-vignette {
       position: absolute;
       inset: 0;
-      z-index: 4; /* Behind dust/orbs, merges with tint */
+      z-index: 4;
       pointer-events: none;
       background: radial-gradient(ellipse at center, transparent 55%, rgba(8,9,9,0.65) 100%);
       will-change: opacity;
@@ -138,7 +127,7 @@
       inset: -50%;
       z-index: 6;
       pointer-events: none;
-      background: 
+      background:
         radial-gradient(circle at 30% 70%, rgba(75,15,31,0.25) 0%, transparent 40%),
         radial-gradient(circle at 70% 30%, rgba(185,157,107,0.08) 0%, transparent 40%);
       animation: driftHaze 120s linear infinite;
@@ -171,8 +160,6 @@
       will-change: transform;
     }
     @keyframes grainShift { 0% { transform: translate(0,0); } 100% { transform: translate(5%, 5%); } }
-
-    /* Z-INDEX 9: Dust, 10: Content Shell */
 
     #hero-skylight-canvas {
       position: absolute;
@@ -236,9 +223,6 @@
       100% { transform: translateY(-58vh) scale(1.15); opacity: 0; }
     }
 
-    /* ========================================================================
-       FIXED GLOBAL HEADER (Upgraded Glass)
-       ======================================================================== */
     .site-header {
       position: fixed;
       top: 0;
@@ -249,12 +233,11 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 1rem;
-      padding: 2rem 4%; /* Changed for scroll transition */
+      padding: 2rem 4%;
       background: linear-gradient(180deg, rgba(8, 9, 9, 0.62) 0%, rgba(8, 9, 9, 0) 100%);
       transition: padding 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, padding, background;
     }
-    /* Added via JS on scroll */
     .site-header.is-scrolled {
       padding: 1rem 4%;
       background: rgba(8, 9, 9, 0.45);
@@ -293,7 +276,6 @@
       margin-top: 3px;
     }
 
-    /* MODIFIED: Upgraded Glass Styling */
     .tagline-pill {
       justify-self: center;
       display: inline-flex;
@@ -339,13 +321,12 @@
       font-size: 10px;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      cursor: none; /* Changed for custom cursor */
+      cursor: none;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease, border-color 240ms ease;
       position: relative;
       overflow: hidden;
     }
 
-    /* ADDED: Hover Light Sweep */
     .login-pill-btn::after, .cta-primary::after, .cta-secondary::after {
       content: '';
       position: absolute;
@@ -463,9 +444,6 @@
       color: var(--rose-quartz);
     }
 
-    /* ========================================================================
-       ROUTE VIEWS SHELL
-       ======================================================================== */
     .route-shell {
       position: relative;
       z-index: 10;
@@ -473,7 +451,6 @@
       will-change: transform;
     }
 
-    /* PAGE 1 — HERO ENTRANCE */
     .hero {
       position: relative;
       width: 100%;
@@ -488,7 +465,6 @@
       max-width: 500px;
     }
 
-    /* MODIFIED: For text reveals */
     .tvz-reveal-line {
       display: block;
       overflow: hidden;
@@ -524,7 +500,7 @@
       color: rgba(233, 228, 217, 0.86);
       max-width: 42ch;
       margin-bottom: 2rem;
-      opacity: 0; /* JS reveal */
+      opacity: 0;
       transform: translateY(24px);
     }
 
@@ -628,7 +604,7 @@
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--muted);
-      opacity: 0; /* Reveal */
+      opacity: 0;
       transform: translateY(20px);
     }
 
@@ -642,9 +618,6 @@
       margin-right: 0.55rem;
     }
 
-    /* ========================================================================
-       PAGE 2 — THE FIVE HORIZONS GATEWAY (/horizons)
-       ======================================================================== */
     .horizons-gateway {
       position: relative;
       min-height: 100vh;
@@ -715,10 +688,9 @@
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 1.05rem;
       align-items: stretch;
-      perspective: 900px; /* Added for tilt */
+      perspective: 900px;
     }
 
-    /* MODIFIED: Specular Edge and Tilt */
     .horizon-tab {
       position: relative;
       display: flex;
@@ -730,7 +702,7 @@
       background: linear-gradient(180deg, rgba(16, 15, 16, 0.64) 0%, rgba(8, 9, 9, 0.82) 100%);
       backdrop-filter: blur(18px) saturate(130%);
       -webkit-backdrop-filter: blur(18px) saturate(130%);
-      border: 1px solid transparent; /* Hide solid border for pseudo */
+      border: 1px solid transparent;
       box-shadow: inset 0 1px 0 rgba(255, 252, 250, 0.1), 0 16px 36px rgba(0, 0, 0, 0.36);
       text-decoration: none;
       color: var(--ivory);
@@ -739,7 +711,7 @@
       transform-style: preserve-3d;
       will-change: transform;
     }
-    
+
     .horizon-tab::before {
       content: "";
       position: absolute;
@@ -754,12 +726,11 @@
       pointer-events: none;
     }
     @keyframes rotateEdge { to { --angle: 360deg; } }
-    
+
     .horizon-tab:hover::before {
       background: conic-gradient(from var(--angle), transparent 0 70%, rgba(185, 157, 107, 0.8) 85%, transparent 100%);
     }
 
-    /* Soft glare on hover */
     .horizon-tab-glare {
       position: absolute;
       width: 200px;
@@ -837,9 +808,6 @@
       color: var(--muted);
     }
 
-    /* ========================================================================
-       DEDICATED HORIZON DESTINATION SHELLS (/horizons/*)
-       ======================================================================== */
     .destination-shell {
       position: relative;
       min-height: 100vh;
@@ -883,9 +851,6 @@
       color: var(--champagne-light);
     }
 
-    /* ========================================================================
-       STAGE 4 — THE SOVEREIGN ARCHIVE (.page-foundations ISOLATED CHAMBER)
-       ======================================================================== */
     .page-foundations {
       position: relative;
       min-height: 100vh;
@@ -899,7 +864,6 @@
         radial-gradient(ellipse 68% 58% at 50% 42%, rgba(75, 15, 31, 0.28) 0%, rgba(20, 16, 17, 0.72) 55%, rgba(8, 9, 9, 0.88) 100%);
     }
 
-    /* Signature Moment 01 — Institutional Entrance Veil, Slit & Descending Column */
     .sa-entrance-veil {
       position: fixed;
       inset: 0;
@@ -973,7 +937,6 @@
       z-index: 1;
     }
 
-    /* Signature Moment 02 — CSS Mask Cursor Inspection Lamp */
     .sa-engraved-layer {
       position: absolute;
       inset: 0;
@@ -1045,7 +1008,6 @@
       color: var(--champagne-light);
     }
 
-    /* Gentle Architectural Arc Composition (Zero Rectangular Cards) */
     .sa-arc-grid {
       position: relative;
       z-index: 5;
@@ -1081,7 +1043,6 @@
                   opacity 300ms ease;
     }
 
-    /* Gentle Architectural Arc Offsets */
     .sa-inscription[data-arc="outer-left"] { transform: translate3d(0, 26px, -18px); }
     .sa-inscription[data-arc="inner-left"] { transform: translate3d(0, -10px, 14px); }
     .sa-inscription[data-arc="inner-right"] { transform: translate3d(0, -10px, 14px); }
@@ -1127,7 +1088,6 @@
       text-shadow: 0 0 22px rgba(209, 185, 138, 0.55);
     }
 
-    /* Dedicated Per-Foundation Line-Art Motifs */
     .sa-motif-svg {
       width: 48px;
       height: 48px;
@@ -1199,9 +1159,6 @@
       width: 38px;
     }
 
-    /* ========================================================================
-       SCOPED FOUR FOUNDATIONS UNFURL CHARTER OVERLAY (tvz-unfurl-*)
-       ======================================================================== */
     .tvz-unfurl-overlay {
       position: fixed;
       inset: 0;
@@ -1330,7 +1287,6 @@
       color: var(--burgundy);
     }
 
-    /* Illuminated Drop Cap & Quill-Tip Progressive Ink Reveal */
     .tvz-ink-line-wrap {
       position: relative;
       overflow: hidden;
@@ -1379,7 +1335,6 @@
       border-top: 1px solid rgba(122, 63, 86, 0.22);
     }
 
-    /* Signature Moment 03 — Institutional Wax Seal, Glint & 1px Champagne Ring */
     .tvz-seal-stage {
       position: relative;
       width: 66px;
@@ -1430,9 +1385,6 @@
       pointer-events: none;
     }
 
-    /* ========================================================================
-       MODALS (MEMBER LOGIN GATEWAY & 7-DAY PASS)
-       ======================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1510,7 +1462,6 @@
       font-size: 14px;
     }
 
-    /* === ADDED: CUSTOM CURSOR STYLES === */
     .tvz-cursor-dot {
       position: fixed;
       top: 0; left: 0;
@@ -1544,7 +1495,6 @@
       .tvz-cursor-dot, .tvz-cursor-ring { display: block; }
     }
 
-    /* === ADDED: SCROLL PROGRESS === */
     .tvz-scroll-progress {
       position: fixed;
       top: 0; left: 0;
@@ -1557,7 +1507,6 @@
       will-change: transform;
     }
 
-    /* === ADDED: SCENE MARKERS === */
     .tvz-scene-markers {
       position: fixed;
       left: 0; top: 50%;
@@ -1583,7 +1532,6 @@
       will-change: transform;
     }
 
-    /* === ADDED: ENTRANCE CHOREOGRAPHY === */
     .tvz-global-entrance-veil {
       position: fixed;
       inset: 0;
@@ -1601,7 +1549,6 @@
       pointer-events: none;
     }
 
-    /* === ADDED: DISSOLVE BRIDGE === */
     .tvz-dissolve-bridge {
       height: 30vh;
       background: linear-gradient(180deg, var(--obsidian) 0%, var(--porcelain) 100%);
@@ -1616,9 +1563,6 @@
       transform: translate(-50%, -50%);
     }
 
-    /* ========================================================================
-       RESPONSIVE BREAKPOINTS
-       ======================================================================== */
     @media (max-width: 1120px) {
       .horizons-row {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1633,7 +1577,6 @@
     }
 
     @media (max-width: 900px) {
-      /* MOBILE: Hide hover/custom cursor effects */
       body { cursor: auto !important; }
       .tvz-cursor-dot, .tvz-cursor-ring, .tvz-scene-markers { display: none !important; }
       .login-pill-btn, .cta-primary, .cta-secondary, .horizon-tab, .gateway-back-link, .modal-close { cursor: pointer !important; }
@@ -1731,20 +1674,15 @@
 </head>
 <body>
 
-  <!-- ADDED: CUSTOM CURSOR -->
   <div class="tvz-cursor-dot" id="tvz-cursor-dot" aria-hidden="true"></div>
   <div class="tvz-cursor-ring" id="tvz-cursor-ring" aria-hidden="true"></div>
   <div class="tvz-scroll-progress" id="tvz-scroll-progress" aria-hidden="true"></div>
 
-  <!-- ADDED: ENTRANCE CHOREOGRAPHY -->
   <div class="tvz-global-entrance-veil" id="tvz-global-entrance-veil" aria-hidden="true"></div>
   <div class="tvz-global-entrance-slit" id="tvz-global-entrance-slit" aria-hidden="true"></div>
 
-  <!-- ADDED: SCENE MARKERS -->
   <div class="tvz-scene-markers" id="tvz-scene-markers" aria-hidden="true"></div>
 
-  <!-- PERSISTENT SHARED LIVE BACKGROUND STAGE -->
-  <!-- LAYER Z-INDEX: 1:canvas, 2:poster, 3:video, 4:tint+vignette, 5:beam, 6:haze, 7:silhouettes, 8:grain, 9:dust -->
   <div class="live-bg-stage" aria-hidden="true">
     <canvas id="hero-skylight-canvas"></canvas>
     <img id="hero-poster-fallback" alt="" />
@@ -1757,8 +1695,7 @@
       preload="auto"
     ></video>
     <div class="video-tint"></div>
-    
-    <!-- ADDED: DEPTH LAYERS -->
+
     <div class="tvz-vignette"></div>
     <div class="tvz-beam-glow"></div>
     <div class="tvz-haze"></div>
@@ -1774,7 +1711,6 @@
     <div id="dust-container"></div>
   </div>
 
-  <!-- GLOBAL FIXED HEADER -->
   <header class="site-header" id="site-header">
     <a href="/" data-route="/" class="brand-link tvz-focus-ring" aria-label="TOVENZA Home">
       <svg width="26" height="32" viewBox="0 0 96 120" fill="none" aria-hidden="true">
@@ -1789,7 +1725,6 @@
       </div>
     </a>
 
-    <!-- Nav Pill with Sliding Indicator logic (Generic setup) -->
     <div class="tagline-pill">
       BEYOND BUSINESS. BUILT TO ENDURE.
     </div>
@@ -1799,9 +1734,7 @@
     </div>
   </header>
 
-  <!-- ROUTE SHELL -->
   <div class="route-shell">
-    <!-- PAGE 1: HOMEPAGE ENTRANCE (/) -->
     <main id="view-home" class="hero tvz-scene">
       <div class="hero-left">
         <h1 class="hero-headline tvz-reveal-text">
@@ -1841,7 +1774,6 @@
       </div>
     </main>
 
-    <!-- PAGE 2: THE FIVE HORIZONS GATEWAY (/horizons) -->
     <section id="view-horizons" class="horizons-gateway tvz-scene" aria-labelledby="five-horizons-heading" hidden>
       <div class="gateway-top-bar">
         <a href="/" data-route="/" class="gateway-back-link tvz-focus-ring tvz-magnetic">
@@ -1916,7 +1848,6 @@
       </footer>
     </section>
 
-    <!-- DEDICATED HORIZON DESTINATION SHELLS (/horizons/*) -->
     <section id="view-destination" class="destination-shell tvz-scene" aria-labelledby="destination-title" hidden>
       <div class="destination-card">
         <span class="mono-label" id="destination-code" style="color: var(--champagne-light);">HORIZON 01</span>
@@ -1934,18 +1865,14 @@
       </div>
     </section>
 
-    <!-- PRESERVED FOUR FOUNDATIONS VIEW (/foundations) — STAGE 4 SOVEREIGN ARCHIVE -->
     <section id="view-foundations" class="page-foundations tvz-scene" aria-labelledby="foundations-heading" hidden>
-      <!-- Signature Moment 01 — Institutional Entrance Veil & Slit -->
       <div class="sa-entrance-veil" id="sa-entrance-veil" aria-hidden="true"></div>
       <div class="sa-light-slit" id="sa-light-slit" aria-hidden="true"></div>
 
-      <!-- Ambient Architectural Chamber Layers -->
       <div class="sa-light-column" aria-hidden="true"></div>
       <div class="sa-meridian-axis" aria-hidden="true"></div>
       <div class="sa-arch-ring" aria-hidden="true"></div>
 
-      <!-- Signature Moment 02 — Cursor Inspection Lamp & Hidden Engraved Markings -->
       <div class="sa-lamp-glow" id="sa-lamp-glow" aria-hidden="true"></div>
       <div class="sa-engraved-layer" id="sa-engraved-layer" aria-hidden="true">
         <span class="sa-engrave-mark" style="top: 16%; left: 7%;">EST. MMXXVI</span>
@@ -1971,7 +1898,6 @@
         <p class="sa-chamber-sub tvz-reveal-text">&ldquo;Permanent constitutional pillars governing every horizon.&rdquo;</p>
       </header>
 
-      <!-- Four Borderless Institutional Inscriptions Along a Gentle Architectural Arc -->
       <div class="sa-arc-grid" id="tvz-monoliths-stage">
         <button type="button" class="sa-inscription tvz-foundation-trigger tvz-focus-ring" data-foundation="sovereign-identity" data-roman="I" data-arc="outer-left" data-depth="1.15">
           <div class="sa-inscription-top">
@@ -2037,7 +1963,6 @@
     </section>
   </div>
 
-  <!-- Shared Unfurl Charter Overlay for the Four Foundations -->
   <div class="tvz-unfurl-overlay" id="tvz-unfurl-overlay" role="dialog" aria-modal="true" aria-labelledby="tvz-unfurl-title">
     <div class="tvz-unfurl-backdrop" id="tvz-unfurl-backdrop"></div>
     <article class="tvz-unfurl-sheet" id="tvz-unfurl-sheet">
@@ -2084,7 +2009,6 @@
     </article>
   </div>
 
-  <!-- INSTITUTIONAL LOGIN GATEWAY MODAL -->
   <div class="modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
     <div class="modal-card">
       <div class="modal-header">
@@ -2093,7 +2017,6 @@
       </div>
       <h2 class="modal-title" id="login-modal-title">Member Access</h2>
 
-      <!-- Authenticated Member Session View -->
       <div id="auth-member-view" hidden>
         <p class="modal-body" id="auth-member-summary">
           Signed in to TOVENZA Sovereign Ecosystem.
@@ -2114,7 +2037,6 @@
         </div>
       </div>
 
-      <!-- Guest Sign-In / Sign-Up View -->
       <div id="auth-guest-view">
         <p class="modal-body">
           Continue with Google or Apple, verify via Mobile SMS OTP, or sign in with Email &amp; Password.
@@ -2138,7 +2060,6 @@
           <button type="button" role="tab" class="auth-mode-tab tvz-focus-ring" id="tab-auth-password" aria-selected="false">Email &amp; Password</button>
         </div>
 
-        <!-- Mode A: 6-Digit SMS OTP Strictly for Mobile Numbers -->
         <form id="auth-mobile-form">
           <div class="form-field">
             <label for="auth-mobile-phone" class="mono-label">MOBILE NUMBER (WITH COUNTRY CODE)</label>
@@ -2154,7 +2075,6 @@
           </button>
         </form>
 
-        <!-- Mode B: Email + Password Sign In / Create Account (No Email OTP) -->
         <form id="auth-password-form" hidden>
           <div class="form-field" id="auth-pw-name-wrap" hidden>
             <label for="auth-pw-name" class="mono-label">FULL NAME</label>
@@ -2182,7 +2102,6 @@
     </div>
   </div>
 
-  <!-- SEVEN-DAY FOUNDING PASS MODAL -->
   <div class="modal-backdrop" id="pass-modal" role="dialog" aria-modal="true" aria-labelledby="pass-modal-title">
     <div class="modal-card">
       <div class="modal-header">
@@ -2226,18 +2145,13 @@
       'use strict';
 
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
       const isDesktopFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const isBlobOrSandbox = window.location.protocol === 'blob:' || window.location.origin === 'null';
-      
-      // GSAP & ScrollTrigger setup
+
       if (window.gsap && window.ScrollTrigger) {
         window.gsap.registerPlugin(window.ScrollTrigger);
       }
 
-      /* ======================================================================
-         1. SHARED LIVE BACKGROUND STAGE (Skylight Video, Volumetric Canvas & Dust)
-         ====================================================================== */
       const VIDEO_CANDIDATES = ['skylight-fish-swarm.mp4', 'skylight-fish-swarm/skylight-fish-swarm.mp4'];
       const POSTER_CANDIDATES = ['skylight-fish-swarm.webp', 'skylight-fish-swarm/skylight-fish-swarm.webp'];
 
@@ -2251,7 +2165,6 @@
       let skylightCtx = skylightCanvas ? skylightCanvas.getContext('2d') : null;
       let canvasWidth = 0;
       let canvasHeight = 0;
-      let dustIntervalId = null;
 
       const koiFish = Array.from({ length: 14 }, (_, i) => ({
         angle: (i / 14) * Math.PI * 2,
@@ -2368,13 +2281,10 @@
 
         if (!reducedMotionQuery.matches) {
           for (let i = 0; i < 8; i++) spawnDustParticle();
-          dustIntervalId = window.setInterval(spawnDustParticle, 650);
+          window.setInterval(spawnDustParticle, 650);
         }
       }
 
-      /* ======================================================================
-         2. CLIENT-SIDE ROUTER (/, /horizons, /horizons/*, /foundations)
-         ====================================================================== */
       const HORIZON_DESTINATIONS = {
         '/horizons/recruitment': {
           code: 'HORIZON 01',
@@ -2543,9 +2453,6 @@
       window.addEventListener('popstate', () => renderRoute(getCurrentRoutePath()));
       window.addEventListener('hashchange', () => renderRoute(getCurrentRoutePath()));
 
-      /* ======================================================================
-         3. SHARED UNFURL ENGINE & SINGLE RAF ANIMATION SCHEDULER
-         ====================================================================== */
       const FOUNDATION_CHARTERS = {
         'sovereign-identity': {
           numeral: 'FOUNDATION I • SOVEREIGN IDENTITY',
@@ -2727,7 +2634,6 @@
         });
       }
 
-      // Pointer, Custom Cursor, Magnetic Buttons & Horizon Card Tilt
       const cursorDot = document.getElementById('tvz-cursor-dot');
       const cursorRing = document.getElementById('tvz-cursor-ring');
       const engravedLayer = document.getElementById('sa-engraved-layer');
@@ -2742,7 +2648,6 @@
       let ringX = targetMouseX;
       let ringY = targetMouseY;
       let lastScrollY = window.scrollY || 0;
-      let rafId = null;
 
       if (isDesktopFine) {
         window.addEventListener('pointermove', (e) => {
@@ -2835,12 +2740,9 @@
             }
           }
         }
-        rafId = window.requestAnimationFrame(animateFrame);
+        window.requestAnimationFrame(animateFrame);
       }
 
-      /* ======================================================================
-         4. SUPABASE LIVE AUTHENTICATION & MODALS (LOGIN & SEVEN-DAY PASS)
-         ====================================================================== */
       const SUPABASE_URL = 'https://awblfqlogfdyfzuxpbma.supabase.co';
       const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_if_Ch3LkgZmV0R8d--ph6A_X0NqPSRZ';
       let supabaseClient = null;
@@ -3190,9 +3092,6 @@
         });
       }
 
-      /* ======================================================================
-         5. ENTRANCE CHOREOGRAPHY
-         ====================================================================== */
       function runGlobalEntrance() {
         if (!window.gsap || reducedMotionQuery.matches) {
           document.querySelectorAll('.tvz-reveal-inner, .hero-subcopy, .hero-cta-row, .hero-footer-bar').forEach(el => el.style.transform = 'none');
@@ -3201,37 +3100,30 @@
         }
 
         const tl = window.gsap.timeline();
-        
-        // 1. Black overlay fade out
+
         tl.to('#tvz-global-entrance-veil', { opacity: 0, duration: 0.8, ease: 'power2.out' }, 0);
-        
-        // 2. Light slit
+
         tl.to('#tvz-global-entrance-slit', { height: '60vh', duration: 0.4, ease: 'power3.inOut' }, 0.2)
           .to('#tvz-global-entrance-slit', { width: '18vw', opacity: 0, duration: 0.5, ease: 'power2.out' }, 0.6);
 
-        // 3. Header
         tl.fromTo('#site-header', { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0.6);
 
-        // 4. Content Reveals
         if (viewHome && !viewHome.hidden) {
           const inners = viewHome.querySelectorAll('.tvz-reveal-inner');
           if (inners.length) tl.to(inners, { y: '0%', duration: 1, ease: 'power4.out', stagger: 0.12 }, 0.8);
-          
+
           tl.to('.hero-subcopy, .hero-cta-row', { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', stagger: 0.1 }, 1.0);
           tl.to('.hero-footer-bar', { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 1.2);
           tl.fromTo('.gold-dust', { scale: 0.6 }, { scale: 1, duration: 0.8, ease: 'back.out(1.5)', stagger: 0.08 }, 1.0);
         }
       }
 
-      /* ======================================================================
-         6. INITIALIZE ON LOAD
-         ====================================================================== */
       window.addEventListener('load', () => {
         initSharedLiveBackground();
         initSupabaseAuth();
         renderRoute(getCurrentRoutePath());
         runGlobalEntrance();
-        rafId = window.requestAnimationFrame(animateFrame);
+        window.requestAnimationFrame(animateFrame);
       });
     })();
   </script>
