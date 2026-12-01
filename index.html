@@ -14,6 +14,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
   <!-- ADDED: ScrollTrigger Plugin -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+  <!-- ADDED: Official Supabase JS v2 SDK for Live Member Authentication -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 
   <style>
     :root {
@@ -361,6 +363,54 @@
     .login-pill-btn:hover {
       border-color: var(--champagne-light);
       background: linear-gradient(135deg, rgba(209, 185, 138, 0.34) 0%, rgba(122, 63, 86, 0.5) 100%);
+    }
+
+    .login-pill-btn.is-authenticated {
+      background: linear-gradient(135deg, rgba(75, 15, 31, 0.72) 0%, rgba(185, 157, 107, 0.32) 100%);
+      border-color: var(--champagne-light);
+      color: var(--porcelain);
+    }
+
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: rgba(8, 9, 9, 0.85);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 1.15rem;
+    }
+
+    .auth-mode-tab {
+      padding: 0.52rem 0.75rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: background 220ms ease, color 220ms ease;
+    }
+
+    .auth-mode-tab.is-active {
+      background: linear-gradient(135deg, rgba(185, 157, 107, 0.28), rgba(75, 15, 31, 0.55));
+      color: var(--porcelain);
+      border: 1px solid rgba(185, 157, 107, 0.45);
+    }
+
+    .auth-status-banner {
+      margin-top: 0.9rem;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--champagne-light);
+      min-height: 1.2em;
+    }
+
+    .auth-status-banner.is-error {
+      color: var(--rose-quartz);
     }
 
     /* ========================================================================
@@ -1992,13 +2042,80 @@
         <button type="button" class="modal-close tvz-focus-ring" id="btn-close-login">CLOSE &times;</button>
       </div>
       <h2 class="modal-title" id="login-modal-title">Member Access</h2>
-      <p class="modal-body">
-        Authenticated member sign-in is currently in pre-registration staging and is not yet active on the public entrance. Request a Seven-Day Founding Pass below for priority onboarding.
-      </p>
-      <button type="button" class="cta-primary tvz-focus-ring tvz-magnetic" id="btn-login-to-pass" style="width: 100%; justify-content: center;">
-        <span>REQUEST FOUNDING PASS</span>
-        <span aria-hidden="true">&rarr;</span>
-      </button>
+
+      <!-- Authenticated Member Session View -->
+      <div id="auth-member-view" hidden>
+        <p class="modal-body" id="auth-member-summary">
+          Signed in to TOVENZA Sovereign Ecosystem.
+        </p>
+        <div style="padding: 0.95rem 1.05rem; border-radius: 14px; border: 1px solid var(--border-brass); background: rgba(75, 15, 31, 0.24); margin-bottom: 1.15rem; font-size: 12.5px; line-height: 1.6;">
+          <div class="mono-label" style="color: var(--champagne-light); font-size: 8.5px; margin-bottom: 0.35rem;">ACTIVE SESSION &bull; VERIFIED</div>
+          <div id="auth-member-email" style="color: var(--porcelain); word-break: break-all;"></div>
+          <div style="color: var(--muted); margin-top: 0.25rem;">Pre-Registration Mode &bull; Zero commercial charges active</div>
+        </div>
+        <div style="display: grid; gap: 0.65rem;">
+          <button type="button" class="cta-primary tvz-focus-ring tvz-magnetic" id="btn-login-to-pass" style="width: 100%; justify-content: center;">
+            <span>REQUEST FOUNDING PASS</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <button type="button" class="cta-secondary tvz-focus-ring" id="btn-sign-out" style="width: 100%; justify-content: center;">
+            <span>SIGN OUT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Guest Sign-In / Sign-Up View -->
+      <div id="auth-guest-view">
+        <p class="modal-body">
+          Sign in with a 6-digit email verification code or your member password.
+        </p>
+
+        <div class="auth-mode-tabs" role="tablist" aria-label="Authentication Method">
+          <button type="button" role="tab" class="auth-mode-tab is-active tvz-focus-ring" id="tab-auth-otp" aria-selected="true">6-Digit Email Code</button>
+          <button type="button" role="tab" class="auth-mode-tab tvz-focus-ring" id="tab-auth-password" aria-selected="false">Email &amp; Password</button>
+        </div>
+
+        <!-- Mode A: Passwordless 6-Digit Email OTP -->
+        <form id="auth-otp-form">
+          <div class="form-field">
+            <label for="auth-otp-email" class="mono-label">EMAIL ADDRESS</label>
+            <input id="auth-otp-email" class="form-input tvz-focus-ring" type="email" required autocomplete="email" placeholder="member@domain.com" />
+          </div>
+          <div class="form-field" id="auth-otp-code-wrap" hidden>
+            <label for="auth-otp-code" class="mono-label">6-DIGIT VERIFICATION CODE</label>
+            <input id="auth-otp-code" class="form-input tvz-focus-ring" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456" />
+          </div>
+          <button type="submit" class="cta-primary tvz-focus-ring tvz-magnetic" id="btn-auth-otp-submit" style="width: 100%; justify-content: center; margin-top: 0.35rem;">
+            <span id="btn-auth-otp-label">SEND 6-DIGIT ACCESS CODE</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+
+        <!-- Mode B: Email + Password Sign In / Create Account -->
+        <form id="auth-password-form" hidden>
+          <div class="form-field" id="auth-pw-name-wrap" hidden>
+            <label for="auth-pw-name" class="mono-label">FULL NAME</label>
+            <input id="auth-pw-name" class="form-input tvz-focus-ring" type="text" autocomplete="name" placeholder="Aarav Sharma" />
+          </div>
+          <div class="form-field">
+            <label for="auth-pw-email" class="mono-label">EMAIL ADDRESS</label>
+            <input id="auth-pw-email" class="form-input tvz-focus-ring" type="email" required autocomplete="email" placeholder="member@domain.com" />
+          </div>
+          <div class="form-field">
+            <label for="auth-pw-password" class="mono-label">PASSWORD (MIN 8 CHARACTERS)</label>
+            <input id="auth-pw-password" class="form-input tvz-focus-ring" type="password" required minlength="8" autocomplete="current-password" placeholder="••••••••" />
+          </div>
+          <button type="submit" class="cta-primary tvz-focus-ring tvz-magnetic" id="btn-auth-pw-submit" style="width: 100%; justify-content: center; margin-top: 0.35rem;">
+            <span id="btn-auth-pw-label">SIGN IN TO TOVENZA</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <button type="button" id="btn-toggle-signup" class="modal-close tvz-focus-ring" style="width: 100%; margin-top: 0.85rem; text-align: center;">
+            NEW MEMBER? CREATE ACCOUNT &rarr;
+          </button>
+        </form>
+
+        <p id="auth-feedback" class="auth-status-banner" role="status" aria-live="polite"></p>
+      </div>
     </div>
   </div>
 
@@ -2056,165 +2173,171 @@
       }
 
       /* ======================================================================
-         0. TEXT REVEAL WRAPPER (Preserves Content/ARIA)
+         1. SHARED LIVE BACKGROUND STAGE (Skylight Video, Volumetric Canvas & Dust)
          ====================================================================== */
-      function wrapTextForReveal() {
-        document.querySelectorAll('.tvz-reveal-text').forEach(el => {
-          if (el.dataset.wrapped) return;
-          // Wrap the block contents safely
-          const html = el.innerHTML;
-          const text = el.innerText || el.textContent;
-          el.setAttribute('aria-label', text);
-          el.innerHTML = `<span class="tvz-reveal-line"><span class="tvz-reveal-inner" aria-hidden="true">${html}</span></span>`;
-          el.dataset.wrapped = "true";
-        });
-      }
-      wrapTextForReveal();
-
-      /* ======================================================================
-         1. SHARED LIVE BACKGROUND (SKYLIGHT FISH SWARM + VOLUMETRIC FALLBACK)
-         ====================================================================== */
-      const heroVideo = document.getElementById('hero-video');
-      const heroPoster = document.getElementById('hero-poster-fallback');
-      const skylightCanvas = document.getElementById('hero-skylight-canvas');
       const VIDEO_CANDIDATES = ['skylight-fish-swarm.mp4', 'skylight-fish-swarm/skylight-fish-swarm.mp4'];
       const POSTER_CANDIDATES = ['skylight-fish-swarm.webp', 'skylight-fish-swarm/skylight-fish-swarm.webp'];
 
+      const heroVideo = document.getElementById('hero-video');
+      const heroPoster = document.getElementById('hero-poster-fallback');
+      const skylightCanvas = document.getElementById('hero-skylight-canvas');
+      const dustContainer = document.getElementById('dust-container');
+      const silhouettesLayer = document.getElementById('tvz-silhouettes');
+      const hazeLayer = document.querySelector('.tvz-haze');
+
+      let skylightCtx = skylightCanvas ? skylightCanvas.getContext('2d') : null;
+      let canvasWidth = 0;
+      let canvasHeight = 0;
+      let dustIntervalId = null;
+
+      const koiFish = Array.from({ length: 14 }, (_, i) => ({
+        angle: (i / 14) * Math.PI * 2,
+        radiusX: 70 + (i % 5) * 34,
+        radiusY: 28 + (i % 4) * 16,
+        speed: 0.0045 + (i % 4) * 0.0014,
+        size: 7 + (i % 3) * 3,
+        yOffset: 0.36 + (i % 5) * 0.055
+      }));
+
+      function resizeSkylightCanvas() {
+        if (!skylightCanvas || !skylightCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasWidth = window.innerWidth;
+        canvasHeight = window.innerHeight;
+        skylightCanvas.width = Math.floor(canvasWidth * dpr);
+        skylightCanvas.height = Math.floor(canvasHeight * dpr);
+        skylightCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawVolumetricSkylight(timeMs) {
+        if (!skylightCtx || !canvasWidth || !canvasHeight) return;
+        const t = timeMs * 0.001;
+        skylightCtx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        const cx = canvasWidth * 0.5;
+        const beamTopW = Math.max(46, canvasWidth * 0.045);
+        const beamBotW = Math.max(190, canvasWidth * 0.22);
+
+        const beamGrad = skylightCtx.createLinearGradient(cx, 0, cx, canvasHeight * 0.88);
+        beamGrad.addColorStop(0, 'rgba(209, 185, 138, 0.26)');
+        beamGrad.addColorStop(0.45, 'rgba(185, 157, 107, 0.13)');
+        beamGrad.addColorStop(0.85, 'rgba(75, 15, 31, 0.05)');
+        beamGrad.addColorStop(1, 'rgba(8, 9, 9, 0)');
+
+        skylightCtx.save();
+        skylightCtx.beginPath();
+        skylightCtx.moveTo(cx - beamTopW, 0);
+        skylightCtx.lineTo(cx + beamTopW, 0);
+        skylightCtx.lineTo(cx + beamBotW, canvasHeight * 0.9);
+        skylightCtx.lineTo(cx - beamBotW, canvasHeight * 0.9);
+        skylightCtx.closePath();
+        skylightCtx.fillStyle = beamGrad;
+        skylightCtx.fill();
+
+        for (let i = 0; i < koiFish.length; i++) {
+          const f = koiFish[i];
+          const a = f.angle + t * f.speed * 60;
+          const fx = cx + Math.cos(a) * f.radiusX;
+          const fy = canvasHeight * f.yOffset + Math.sin(a * 1.4) * f.radiusY;
+          const heading = Math.atan2(Math.cos(a * 1.4) * f.radiusY * 1.4, -Math.sin(a) * f.radiusX);
+
+          skylightCtx.save();
+          skylightCtx.translate(fx, fy);
+          skylightCtx.rotate(heading);
+          skylightCtx.fillStyle = i % 3 === 0 ? 'rgba(232, 201, 208, 0.34)' : 'rgba(209, 185, 138, 0.32)';
+          skylightCtx.beginPath();
+          skylightCtx.ellipse(0, 0, f.size, f.size * 0.34, 0, 0, Math.PI * 2);
+          skylightCtx.fill();
+          skylightCtx.restore();
+        }
+        skylightCtx.restore();
+      }
+
+      function tryLoadMediaCandidates(el, list, onSuccess) {
+        if (!el || !list.length) return;
+        let idx = 0;
+        function attempt() {
+          if (idx >= list.length) return;
+          el.src = list[idx++];
+          if (el.tagName === 'VIDEO') el.load();
+        }
+        el.addEventListener('error', attempt);
+        if (el.tagName === 'VIDEO') {
+          el.addEventListener('loadeddata', () => {
+            el.classList.add('is-ready');
+            el.play().catch(() => {});
+            if (onSuccess) onSuccess();
+          }, { once: true });
+        } else {
+          el.addEventListener('load', () => {
+            el.classList.add('is-visible');
+            if (onSuccess) onSuccess();
+          }, { once: true });
+        }
+        attempt();
+      }
+
+      function spawnDustParticle() {
+        if (!dustContainer || document.hidden || reducedMotionQuery.matches) return;
+        if (dustContainer.childElementCount > 24) return;
+        const p = document.createElement('span');
+        p.className = 'gold-dust';
+        const size = (1.5 + Math.random() * 2.5).toFixed(1);
+        const left = (32 + Math.random() * 36).toFixed(1);
+        const dur = (6 + Math.random() * 5).toFixed(1);
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${left}%`;
+        p.style.animationDuration = `${dur}s`;
+        p.addEventListener('animationend', () => p.remove(), { once: true });
+        dustContainer.appendChild(p);
+      }
+
       function initSharedLiveBackground() {
-        if (heroPoster) {
-          let pIdx = 0;
-          heroPoster.addEventListener('load', () => {
-            heroPoster.classList.add('is-visible');
-          });
-          heroPoster.addEventListener('error', () => {
-            pIdx += 1;
-            if (pIdx < POSTER_CANDIDATES.length) {
-              heroPoster.src = POSTER_CANDIDATES[pIdx];
-            } else {
-              heroPoster.classList.remove('is-visible');
-            }
-          });
-          heroPoster.src = POSTER_CANDIDATES[0];
+        resizeSkylightCanvas();
+        window.addEventListener('resize', resizeSkylightCanvas, { passive: true });
+        drawVolumetricSkylight(0);
+
+        if (!isBlobOrSandbox) {
+          tryLoadMediaCandidates(heroPoster, POSTER_CANDIDATES);
+          tryLoadMediaCandidates(heroVideo, VIDEO_CANDIDATES);
         }
 
-        if (heroVideo) {
-          let vIdx = 0;
-          heroVideo.muted = true;
-          heroVideo.loop = true;
-          heroVideo.playsInline = true;
-
-          heroVideo.addEventListener('loadeddata', () => {
-            heroVideo.classList.add('is-ready');
-            if (!reducedMotionQuery.matches) {
-              const p = heroVideo.play();
-              if (p && typeof p.catch === 'function') p.catch(() => {});
-            } else {
-              heroVideo.pause();
-            }
-          });
-
-          heroVideo.addEventListener('error', () => {
-            vIdx += 1;
-            if (vIdx < VIDEO_CANDIDATES.length) {
-              heroVideo.src = VIDEO_CANDIDATES[vIdx];
-              heroVideo.load();
-            }
-          });
-
-          heroVideo.src = VIDEO_CANDIDATES[0];
-          heroVideo.load();
-        }
-
-        if (skylightCanvas) {
-          const ctx = skylightCanvas.getContext('2d');
-          let w = 0;
-          let h = 0;
-          const fishes = Array.from({ length: 34 }, (_, i) => ({
-            x: 0.32 + ((i * 73) % 36) / 100,
-            y: 0.24 + ((i * 41) % 62) / 100,
-            vx: ((i % 2 === 0 ? 1 : -1) * (0.00028 + (i % 5) * 0.00008)),
-            vy: Math.sin(i) * 0.00014,
-            size: 3.2 + (i % 4) * 1.4,
-            hue: i % 3 === 0 ? '#E8924C' : i % 3 === 1 ? '#D1B98A' : '#7BC4C4',
-            phase: i * 0.7
-          }));
-
-          function resizeCanvas() {
-            w = skylightCanvas.width = window.innerWidth;
-            h = skylightCanvas.height = window.innerHeight;
-          }
-          resizeCanvas();
-          window.addEventListener('resize', resizeCanvas);
-
-          window.__renderSkylightFrame = function (t) {
-            if (!ctx || !w || !h) return;
-            ctx.clearRect(0, 0, w, h);
-
-            const beamGrad = ctx.createLinearGradient(w * 0.5, 0, w * 0.5, h * 0.92);
-            beamGrad.addColorStop(0, 'rgba(209, 232, 224, 0.24)');
-            beamGrad.addColorStop(0.35, 'rgba(130, 178, 175, 0.11)');
-            beamGrad.addColorStop(1, 'rgba(8, 9, 9, 0)');
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(w * 0.39, 0);
-            ctx.lineTo(w * 0.61, 0);
-            ctx.lineTo(w * 0.74, h);
-            ctx.lineTo(w * 0.26, h);
-            ctx.closePath();
-            ctx.fillStyle = beamGrad;
-            ctx.fill();
-            ctx.restore();
-
-            ctx.save();
-            ctx.strokeStyle = 'rgba(209, 185, 138, 0.32)';
-            ctx.lineWidth = 1.2;
-            ctx.strokeRect(w * 0.41, -4, w * 0.18, h * 0.11);
-            ctx.restore();
-
-            for (let i = 0; i < fishes.length; i++) {
-              const f = fishes[i];
-              if (!reducedMotionQuery.matches) {
-                f.x += f.vx + Math.sin(t * 0.0009 + f.phase) * 0.00018;
-                f.y += f.vy + Math.cos(t * 0.0007 + f.phase) * 0.00012;
-                if (f.x < 0.28) f.vx = Math.abs(f.vx);
-                if (f.x > 0.72) f.vx = -Math.abs(f.vx);
-                if (f.y < 0.16) f.vy = Math.abs(f.vy);
-                if (f.y > 0.86) f.vy = -Math.abs(f.vy);
-              }
-              const px = f.x * w;
-              const py = f.y * h;
-              const dir = f.vx >= 0 ? 1 : -1;
-
-              ctx.save();
-              ctx.translate(px, py);
-              ctx.scale(dir, 1);
-              ctx.fillStyle = f.hue;
-              ctx.globalAlpha = 0.78;
-              ctx.beginPath();
-              ctx.ellipse(0, 0, f.size * 1.45, f.size * 0.58, 0, 0, Math.PI * 2);
-              ctx.fill();
-              ctx.beginPath();
-              ctx.moveTo(-f.size * 1.3, 0);
-              ctx.lineTo(-f.size * 2.1, -f.size * 0.55);
-              ctx.lineTo(-f.size * 2.1, f.size * 0.55);
-              ctx.closePath();
-              ctx.fill();
-              ctx.restore();
-            }
-          };
+        if (!reducedMotionQuery.matches) {
+          for (let i = 0; i < 8; i++) spawnDustParticle();
+          dustIntervalId = window.setInterval(spawnDustParticle, 650);
         }
       }
 
       /* ======================================================================
-         2. CLIENT-SIDE ROUTER & SCROLLTRIGGER INIT
+         2. CLIENT-SIDE ROUTER (/, /horizons, /horizons/*, /foundations)
          ====================================================================== */
       const HORIZON_DESTINATIONS = {
-        '/horizons/recruitment': { code: 'HORIZON 01 — RECRUITMENT', title: 'RECRUITMENT', tagline: '\u201CWhere talent meets the right opportunity.\u201D' },
-        '/horizons/career': { code: 'HORIZON 02 — CAREER', title: 'CAREER', tagline: '\u201CClarity for every next move.\u201D' },
-        '/horizons/astrology': { code: 'HORIZON 03 — ASTROLOGY', title: 'ASTROLOGY', tagline: '\u201CAncient wisdom. A deeper perspective.\u201D' },
-        '/horizons/fashion': { code: 'HORIZON 04 — FASHION', title: 'FASHION', tagline: '\u201CPersonal expression. Considered choices.\u201D' },
-        '/horizons/real-estate': { code: 'HORIZON 05 — REAL ESTATE', title: 'REAL ESTATE', tagline: '\u201CSee beyond the property.\u201D' }
+        '/horizons/recruitment': {
+          code: 'HORIZON 01',
+          title: 'RECRUITMENT',
+          tagline: '“Where talent meets the right opportunity.”'
+        },
+        '/horizons/career': {
+          code: 'HORIZON 02',
+          title: 'CAREER',
+          tagline: '“Clarity for every next move.”'
+        },
+        '/horizons/astrology': {
+          code: 'HORIZON 03',
+          title: 'ASTROLOGY',
+          tagline: '“Ancient wisdom. A deeper perspective.”'
+        },
+        '/horizons/fashion': {
+          code: 'HORIZON 04',
+          title: 'FASHION',
+          tagline: '“Personal expression. Considered choices.”'
+        },
+        '/horizons/real-estate': {
+          code: 'HORIZON 05',
+          title: 'REAL ESTATE',
+          tagline: '“See beyond the property.”'
+        }
       };
 
       const viewHome = document.getElementById('view-home');
@@ -2225,198 +2348,132 @@
       const destTitleEl = document.getElementById('destination-title');
       const destTaglineEl = document.getElementById('destination-tagline');
 
-      function getCurrentRoutePath() {
-        if (isBlobOrSandbox) return window.location.hash.replace(/^#/, '') || '/';
-        return window.location.pathname.replace(/\/+$/, '') || '/';
+      function normalizeRoutePath(raw) {
+        if (!raw) return '/';
+        const cleaned = raw.replace(/^#/, '').replace(/\/+$/, '') || '/';
+        return cleaned;
       }
 
-      function initScrollTriggers() {
-        if (!window.gsap || !window.ScrollTrigger || reducedMotionQuery.matches) return;
-        window.ScrollTrigger.getAll().forEach(t => t.kill());
-        
-        // Setup markers for each scene
-        const scenes = document.querySelectorAll('.tvz-scene');
-        const markerContainer = document.getElementById('tvz-scene-markers');
-        if (markerContainer) {
-          markerContainer.innerHTML = '';
-          scenes.forEach((scene, i) => {
-            const marker = document.createElement('div');
-            marker.className = 'tvz-scene-marker';
-            const fill = document.createElement('div');
-            fill.className = 'tvz-scene-marker-fill';
-            marker.appendChild(fill);
-            markerContainer.appendChild(marker);
-            
-            window.gsap.to(fill, {
-              y: 76,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: scene,
-                start: 'top center',
-                end: 'bottom center',
-                scrub: true
-              }
-            });
-          });
+      function getCurrentRoutePath() {
+        if (isBlobOrSandbox) {
+          return normalizeRoutePath(window.location.hash || '/');
         }
+        return normalizeRoutePath(window.location.pathname || '/');
+      }
 
-        // Scroll progress
-        window.gsap.to('#tvz-scroll-progress', {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true }
+      function runSovereignArchiveEntrance() {
+        const veil = document.getElementById('sa-entrance-veil');
+        const slit = document.getElementById('sa-light-slit');
+        const inscriptions = document.querySelectorAll('#view-foundations .sa-inscription');
+        const drawPaths = document.querySelectorAll('#view-foundations .sa-draw-path');
+
+        drawPaths.forEach((p) => {
+          try {
+            const len = typeof p.getTotalLength === 'function' ? p.getTotalLength() : 120;
+            p.style.strokeDasharray = `${len}`;
+            p.style.strokeDashoffset = reducedMotionQuery.matches ? '0' : `${len}`;
+          } catch (_) {}
         });
 
-        // Hero Parallax Fade
-        if (viewHome && !viewHome.hidden) {
-          window.gsap.to('#hero-video', {
-            scale: 1.18,
-            filter: 'brightness(55%)',
-            ease: 'none',
-            scrollTrigger: { trigger: viewHome, start: 'top top', end: 'bottom top', scrub: 0.6 }
-          });
-          window.gsap.to('.hero-left, .hero-right, .hero-footer-bar', {
-            y: -40, opacity: 0.2,
-            ease: 'none',
-            scrollTrigger: { trigger: viewHome, start: 'top -20%', end: 'bottom top', scrub: 0.6 }
-          });
+        if (!window.gsap || reducedMotionQuery.matches) {
+          if (veil) veil.style.opacity = '0';
+          if (slit) slit.style.opacity = '0';
+          inscriptions.forEach((el) => { el.style.opacity = '1'; });
+          return;
         }
 
-        // Sticky Scene (Desktop only)
-        if (isDesktopFine && viewHorizons && !viewHorizons.hidden) {
-          const row = document.getElementById('horizons-row');
-          const cards = document.querySelectorAll('.horizon-tab');
-          if (row && cards.length) {
-            const tl = window.gsap.timeline({
-              scrollTrigger: { trigger: viewHorizons, start: 'center center', end: '+=100%', pin: true, scrub: 0.5 }
-            });
-            cards.forEach((card, i) => {
-               tl.fromTo(card, {z: 0, opacity: 0.55}, {z: 20, opacity: 1, duration: 1})
-                 .to(card, {z: 0, opacity: 0.55, duration: 1}, "+=0.5");
-            });
-          }
-        }
-
-        // Text Reveals
-        scenes.forEach(scene => {
-          if(!scene.hidden) {
-            const inners = scene.querySelectorAll('.tvz-reveal-inner');
-            if (inners.length) {
-              window.gsap.fromTo(inners, 
-                { y: '105%' }, 
-                { y: '0%', duration: 1, ease: 'power4.out', stagger: 0.12, scrollTrigger: { trigger: scene, start: 'top 80%' } }
-              );
-            }
-          }
-        });
+        const tl = window.gsap.timeline();
+        tl.set(veil, { opacity: 1 })
+          .set(slit, { opacity: 1, scaleY: 0 })
+          .set(inscriptions, { opacity: 0 })
+          .to(slit, { scaleY: 1, duration: 0.45, ease: 'power3.inOut' })
+          .to(veil, { opacity: 0, duration: 0.55, ease: 'power2.out' }, '-=0.15')
+          .to(slit, { opacity: 0, duration: 0.35, ease: 'power2.out' }, '-=0.25')
+          .to(inscriptions, { opacity: 1, duration: 0.55, stagger: 0.35, ease: 'power2.out' }, '-=0.2')
+          .to(drawPaths, { strokeDashoffset: 0, duration: 0.95, stagger: 0.06, ease: 'power2.out' }, '-=1.1');
       }
 
       function renderRoute(rawPath) {
-        const cleanPath = (rawPath || '/').replace(/\/+$/, '') || '/';
-
+        const path = normalizeRoutePath(rawPath);
         if (viewHome) viewHome.hidden = true;
         if (viewHorizons) viewHorizons.hidden = true;
         if (viewDestination) viewDestination.hidden = true;
         if (viewFoundations) viewFoundations.hidden = true;
 
-        if (cleanPath === '/horizons') {
+        if (path === '/horizons') {
           if (viewHorizons) viewHorizons.hidden = false;
-          document.title = 'TOVENZA | The Five Horizons';
-        } else if (HORIZON_DESTINATIONS[cleanPath]) {
-          const dest = HORIZON_DESTINATIONS[cleanPath];
+          document.title = 'THE FIVE HORIZONS | TOVENZA';
+        } else if (HORIZON_DESTINATIONS[path]) {
+          const dest = HORIZON_DESTINATIONS[path];
           if (destCodeEl) destCodeEl.textContent = dest.code;
           if (destTitleEl) destTitleEl.textContent = dest.title;
           if (destTaglineEl) destTaglineEl.textContent = dest.tagline;
           if (viewDestination) viewDestination.hidden = false;
-          document.title = `TOVENZA | ${dest.title}`;
-        } else if (cleanPath === '/foundations') {
+          document.title = `${dest.title} | TOVENZA`;
+        } else if (path === '/foundations') {
           if (viewFoundations) viewFoundations.hidden = false;
-          document.title = 'TOVENZA | The Sovereign Archive';
-          runArchiveEntrance();
+          document.title = 'THE SOVEREIGN ARCHIVE — FOUR FOUNDATIONS | TOVENZA';
+          runSovereignArchiveEntrance();
         } else {
           if (viewHome) viewHome.hidden = false;
           document.title = 'TOVENZA | Sovereign Ecosystem';
         }
 
-        window.scrollTo({ top: 0, behavior: 'auto' });
-        setTimeout(initScrollTriggers, 100);
+        const activeView = [viewHome, viewHorizons, viewDestination, viewFoundations].find((v) => v && !v.hidden);
+        if (activeView) {
+          activeView.querySelectorAll('.tvz-reveal-inner').forEach((el) => {
+            el.style.transform = 'translateY(0%)';
+          });
+        }
+        try {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } catch (_) {}
       }
 
-      /* ====================================================================
-         SIGNATURE MOMENT 01 — INSTITUTIONAL ENTRANCE
-         ==================================================================== */
-      const archiveVeil = document.getElementById('sa-entrance-veil');
-      const archiveSlit = document.getElementById('sa-light-slit');
-      const archiveEngraved = document.getElementById('sa-engraved-layer');
-      const archiveLampGlow = document.getElementById('sa-lamp-glow');
-      const arcGrid = document.getElementById('tvz-monoliths-stage');
-      const motifPaths = Array.from(document.querySelectorAll('.sa-draw-path'));
-
-      motifPaths.forEach((path) => {
-        if (typeof path.getTotalLength === 'function') {
-          const len = Math.ceil(path.getTotalLength());
-          path.style.strokeDasharray = String(len);
-          path.style.strokeDashoffset = String(len);
-        }
-      });
-
-      function runArchiveEntrance() {
-        const inscriptions = Array.from(document.querySelectorAll('.sa-inscription'));
-        if (reducedMotionQuery.matches || !window.gsap) {
-          inscriptions.forEach((el) => { el.style.opacity = '1'; });
-          motifPaths.forEach((p) => { p.style.strokeDashoffset = '0'; });
-          return;
-        }
-
-        window.gsap.killTweensOf([archiveVeil, archiveSlit, ...inscriptions, ...motifPaths]);
-        window.gsap.set(archiveVeil, { opacity: 1 });
-        window.gsap.set(archiveSlit, { opacity: 1, scaleY: 0 });
-        window.gsap.set(inscriptions, { opacity: 0, y: 18 });
-
-        const tl = window.gsap.timeline();
-        tl.to(archiveSlit, { scaleY: 1, duration: 0.42, ease: 'power3.inOut' }, 0.05)
-          .to(archiveVeil, { opacity: 0, duration: 0.55, ease: 'power2.out' }, 0.38)
-          .to(archiveSlit, { opacity: 0, duration: 0.38, ease: 'power2.out' }, 0.52);
-
-        inscriptions.forEach((el, idx) => {
-          const staggerAt = 0.55 + idx * 0.35;
-          tl.to(el, { opacity: 1, y: 0, duration: 0.48, ease: 'power3.out' }, staggerAt);
-          const localPaths = el.querySelectorAll('.sa-draw-path');
-          if (localPaths.length) {
-            tl.to(localPaths, { strokeDashoffset: 0, duration: 0.65, ease: 'power2.out' }, staggerAt + 0.08);
-          }
-        });
-      }
-
-      function navigateTo(targetPath) {
-        const cleanTarget = (targetPath || '/').replace(/\/+$/, '') || '/';
+      function navigateToRoute(targetPath) {
+        const nextPath = normalizeRoutePath(targetPath);
         if (isBlobOrSandbox) {
-          window.location.hash = cleanTarget;
-        } else if (window.location.pathname !== cleanTarget) {
-          window.history.pushState({}, '', cleanTarget);
+          window.location.hash = `#${nextPath}`;
+        } else if (window.location.pathname !== nextPath) {
+          try {
+            window.history.pushState({ route: nextPath }, '', nextPath);
+          } catch (_) {}
         }
-        renderRoute(cleanTarget);
+        renderRoute(nextPath);
       }
 
       document.addEventListener('click', (e) => {
-        const link = e.target.closest('a[data-route]');
-        if (link && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+        const routeAnchor = e.target.closest('a[data-route]');
+        if (routeAnchor) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
           e.preventDefault();
-          
-          // ADDED: Click Ring
-          if (window.gsap && !reducedMotionQuery.matches) {
-            const rect = link.getBoundingClientRect();
-            const ring = document.createElement('div');
-            ring.className = 'sa-seal-ring';
-            ring.style.left = `${e.clientX - rect.left}px`;
-            ring.style.top = `${e.clientY - rect.top}px`;
-            ring.style.position = 'absolute';
-            ring.style.borderColor = 'var(--champagne-light)';
-            ring.style.opacity = '1';
-            link.appendChild(ring);
-            window.gsap.to(ring, {scale: 4, opacity: 0, duration: 0.7, onComplete: () => ring.remove()});
+          navigateToRoute(routeAnchor.getAttribute('data-route'));
+        }
+
+        const btn = e.target.closest('button, a.cta-primary, a.cta-secondary, a.horizon-tab');
+        if (btn && !reducedMotionQuery.matches) {
+          const ring = document.createElement('span');
+          ring.className = 'sa-seal-ring';
+          ring.style.position = 'fixed';
+          ring.style.left = `${e.clientX}px`;
+          ring.style.top = `${e.clientY}px`;
+          ring.style.width = '24px';
+          ring.style.height = '24px';
+          ring.style.transform = 'translate(-50%, -50%) scale(0.4)';
+          ring.style.opacity = '0.75';
+          ring.style.zIndex = '9997';
+          document.body.appendChild(ring);
+          if (window.gsap) {
+            window.gsap.to(ring, {
+              scale: 4.5,
+              opacity: 0,
+              duration: 0.65,
+              ease: 'power2.out',
+              onComplete: () => ring.remove()
+            });
+          } else {
+            window.setTimeout(() => ring.remove(), 650);
           }
-          navigateTo(link.getAttribute('data-route'));
         }
       });
 
@@ -2424,318 +2481,537 @@
       window.addEventListener('hashchange', () => renderRoute(getCurrentRoutePath()));
 
       /* ======================================================================
-         3. COORDINATED SINGLE ANIMATION LOOP (SKYLIGHT + PARALLAX + CURSOR)
+         3. SHARED UNFURL ENGINE & SINGLE RAF ANIMATION SCHEDULER
          ====================================================================== */
-      const mouse = { nx: 0, ny: 0, px: -9999, py: -9999, isHovering: false };
-      const currentMouse = { x: 0, y: 0 };
-      let rafId = null;
-      let lastScrollY = window.scrollY;
-
-      const cursorDot = document.getElementById('tvz-cursor-dot');
-      const cursorRing = document.getElementById('tvz-cursor-ring');
-      const header = document.getElementById('site-header');
-      const silhouettes = document.getElementById('tvz-silhouettes');
-      const haze = document.querySelector('.tvz-haze');
-      
-      let cursorDotX = window.innerWidth/2, cursorDotY = window.innerHeight/2;
-      let cursorRingX = window.innerWidth/2, cursorRingY = window.innerHeight/2;
-
-      window.addEventListener('pointermove', (e) => {
-        mouse.px = e.clientX;
-        mouse.py = e.clientY;
-        mouse.nx = (e.clientX / window.innerWidth) * 2 - 1;
-        mouse.ny = (e.clientY / window.innerHeight) * 2 - 1;
-        
-        if (e.target.closest('a, button, .tvz-magnetic, .horizon-tab')) {
-          mouse.isHovering = true;
-          if (cursorRing) cursorRing.classList.add('is-active');
-        } else {
-          mouse.isHovering = false;
-          if (cursorRing) cursorRing.classList.remove('is-active');
+      const FOUNDATION_CHARTERS = {
+        'sovereign-identity': {
+          numeral: 'FOUNDATION I • SOVEREIGN IDENTITY',
+          roman: 'I',
+          title: 'Sovereign Identity',
+          dropcap: 'C',
+          summaryRest: 'onsent-first ethics, epistemic honesty, and timeless institutional craft.',
+          clause: 'TOVENZA never manufactures urgency, disguises demonstration states as live settlements, or treats personal data as an unconsented commodity.'
+        },
+        'architectural-authority': {
+          numeral: 'FOUNDATION II • ARCHITECTURAL AUTHORITY',
+          roman: 'II',
+          title: 'Architectural Authority',
+          dropcap: 'S',
+          summaryRest: 'tage-gate discipline ensuring every system is verified before commercial scale.',
+          clause: 'Every platform layer undergoes security, privacy, and operational verification before commercial payments or partner settlements are activated.'
+        },
+        'financial-sophistication': {
+          numeral: 'FOUNDATION III • FINANCIAL SOPHISTICATION',
+          roman: 'III',
+          title: 'Financial Sophistication',
+          dropcap: 'T',
+          summaryRest: 'ransparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.',
+          clause: 'Every rupee of base price, tax, and fulfillment cost is itemized upfront, with live settlement rails locked until corporate entity and bank activation.'
+        },
+        'global-ecosystem': {
+          numeral: 'FOUNDATION IV • GLOBAL ECOSYSTEM',
+          roman: 'IV',
+          title: 'Global Ecosystem',
+          dropcap: 'I',
+          summaryRest: 'ndia-rooted institutional standards built for enduring global relevance.',
+          clause: 'Five independent horizons—Recruitment, Career, Astrology, Fashion, and Real Estate—governed under one unified architectural standard.'
         }
-      }, { passive: true });
-
-      function animateFrame(now) {
-        if (document.visibilityState === 'hidden') {
-          rafId = window.requestAnimationFrame(animateFrame);
-          return;
-        }
-
-        // Scroll Logic for Header
-        const currentScrollY = window.scrollY;
-        if (header) {
-          if (currentScrollY > 80) header.classList.add('is-scrolled');
-          else header.classList.remove('is-scrolled');
-          
-          if (currentScrollY > 200 && currentScrollY > lastScrollY) header.classList.add('is-hidden');
-          else header.classList.remove('is-hidden');
-        }
-        lastScrollY = currentScrollY;
-
-        if (typeof window.__renderSkylightFrame === 'function') {
-          window.__renderSkylightFrame(now || performance.now());
-        }
-
-        if (!reducedMotionQuery.matches) {
-          currentMouse.x += (mouse.nx - currentMouse.x) * 0.04;
-          currentMouse.y += (mouse.ny - currentMouse.y) * 0.04;
-
-          // Parallax Layers
-          if (heroVideo && heroVideo.classList.contains('is-ready')) {
-            heroVideo.style.transform = `translate3d(${(currentMouse.x * -12).toFixed(2)}px, ${(currentMouse.y * -8).toFixed(2)}px, 0) scale(1.04)`;
-          }
-          if (silhouettes) silhouettes.style.transform = `translate3d(${(currentMouse.x * -20).toFixed(2)}px, ${(currentMouse.y * -15).toFixed(2)}px, 0)`;
-          if (haze) haze.style.transform = `translate3d(${(currentMouse.x * -35).toFixed(2)}px, ${(currentMouse.y * -25).toFixed(2)}px, 0) rotate(${now * 0.003}deg)`;
-          
-          const textCols = document.querySelectorAll('.hero-left, .hero-right');
-          textCols.forEach(el => el.style.transform = `translate3d(${(currentMouse.x * 8).toFixed(2)}px, ${(currentMouse.y * 6).toFixed(2)}px, 0)`);
-
-          // Magnetic Buttons (Desktop)
-          if (isDesktopFine && mouse.px > -5000) {
-            document.querySelectorAll('.tvz-magnetic').forEach(btn => {
-              const rect = btn.getBoundingClientRect();
-              const cx = rect.left + rect.width / 2;
-              const cy = rect.top + rect.height / 2;
-              const dx = mouse.px - cx;
-              const dy = mouse.py - cy;
-              const dist = Math.sqrt(dx*dx + dy*dy);
-              if (dist < 90) {
-                window.gsap.to(btn, { x: dx * 0.3, y: dy * 0.3, duration: 0.3, ease: 'power2.out' });
-              } else {
-                window.gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.6)' });
-              }
-            });
-            
-            // Horizon Card 3D Tilt
-            document.querySelectorAll('.horizon-tab').forEach(card => {
-              const rect = card.getBoundingClientRect();
-              if (mouse.px >= rect.left && mouse.px <= rect.right && mouse.py >= rect.top && mouse.py <= rect.bottom) {
-                const rx = ((mouse.py - rect.top) / rect.height - 0.5) * -16; // Up to 8deg tilt (x2 for effect)
-                const ry = ((mouse.px - rect.left) / rect.width - 0.5) * 16;
-                const glare = card.querySelector('.horizon-tab-glare');
-                window.gsap.to(card, { rotateX: rx, rotateY: ry, duration: 0.3 });
-                if (glare) {
-                   glare.style.left = `${mouse.px - rect.left}px`;
-                   glare.style.top = `${mouse.py - rect.top}px`;
-                }
-              } else {
-                window.gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.5 });
-              }
-            });
-          }
-
-          // Cursor Lamp
-          if (viewFoundations && !viewFoundations.hidden && archiveEngraved && !isTouchDevice && mouse.px > -5000) {
-            const box = viewFoundations.getBoundingClientRect();
-            const lx = (mouse.px - box.left).toFixed(1) + 'px';
-            const ly = (mouse.py - box.top).toFixed(1) + 'px';
-            archiveEngraved.style.setProperty('--lamp-x', lx);
-            archiveEngraved.style.setProperty('--lamp-y', ly);
-            if (archiveLampGlow) {
-              archiveLampGlow.style.setProperty('--lamp-x', lx);
-              archiveLampGlow.style.setProperty('--lamp-y', ly);
-            }
-          }
-
-          // Custom Cursor Interpolation
-          if (isDesktopFine && mouse.px > -5000 && cursorDot && cursorRing) {
-            cursorDotX += (mouse.px - cursorDotX) * 0.2;
-            cursorDotY += (mouse.py - cursorDotY) * 0.2;
-            cursorRingX += (mouse.px - cursorRingX) * 0.1;
-            cursorRingY += (mouse.py - cursorRingY) * 0.1;
-            cursorDot.style.transform = `translate3d(${cursorDotX}px, ${cursorDotY}px, 0) translate(-50%, -50%)`;
-            cursorRing.style.transform = `translate3d(${cursorRingX}px, ${cursorRingY}px, 0) translate(-50%, -50%)`;
-          }
-        }
-
-        rafId = window.requestAnimationFrame(animateFrame);
-      }
-
-      /* ====================================================================
-         SHARED UNFURL ENGINE FOR THE FOUR FOUNDATIONS
-         ==================================================================== */
-      const FOUNDATIONS_CHARTERS = {
-        'sovereign-identity': { roman: 'I', numeral: 'FOUNDATION I &bull; SOVEREIGN IDENTITY', title: 'Sovereign Identity', summary: 'Consent-first ethics, epistemic honesty, and timeless institutional craft.', clause: 'TOVENZA never manufactures urgency, disguises demonstration states as live settlements, or treats personal data as an unconsented commodity.' },
-        'architectural-authority': { roman: 'II', numeral: 'FOUNDATION II &bull; ARCHITECTURAL AUTHORITY', title: 'Architectural Authority', summary: 'Stage-gate discipline ensuring every system is verified before commercial scale.', clause: 'Each horizon is engineered with clear boundaries, clean separation of concerns, and deliberate progression from prototype to live operation.' },
-        'financial-sophistication': { roman: 'III', numeral: 'FOUNDATION III &bull; FINANCIAL SOPHISTICATION', title: 'Financial Sophistication', summary: 'Transparent arithmetic, zero-debt discipline, and strict pre-incorporation locks.', clause: 'All commercial flows remain strictly governed by transparent math and pre-registration safeguards until corporate and banking activation are complete.' },
-        'global-ecosystem': { roman: 'IV', numeral: 'FOUNDATION IV &bull; GLOBAL ECOSYSTEM', title: 'Global Ecosystem', summary: 'India-rooted institutional standards built for enduring global relevance.', clause: 'Built in India with global architectural clarity so every horizon scales coherently across borders without sacrificing local precision.' }
       };
 
-      const unfurlOverlay = document.getElementById('tvz-unfurl-overlay');
-      const unfurlBackdrop = document.getElementById('tvz-unfurl-backdrop');
-      const unfurlSheet = document.getElementById('tvz-unfurl-sheet');
-      const unfurlRollerTop = document.getElementById('tvz-unfurl-roller-top');
-      const unfurlRollerBottom = document.getElementById('tvz-unfurl-roller-bottom');
-      const unfurlCapRomanEl = document.getElementById('tvz-unfurl-cap-roman');
-      const unfurlNumeralEl = document.getElementById('tvz-unfurl-numeral');
-      const unfurlTitleEl = document.getElementById('tvz-unfurl-title');
-      const unfurlSummaryEl = document.getElementById('tvz-unfurl-summary');
-      const unfurlDropcapEl = document.getElementById('tvz-unfurl-dropcap');
-      const unfurlSummaryRestEl = document.getElementById('tvz-unfurl-summary-rest');
-      const unfurlClauseEl = document.getElementById('tvz-unfurl-clause');
-      const quill1El = document.getElementById('tvz-quill-1');
-      const quill2El = document.getElementById('tvz-quill-2');
-      const unfurlSealEl = document.getElementById('tvz-unfurl-wax-seal');
-      const sealGlintEl = document.getElementById('sa-seal-glint');
-      const sealRingEl = document.getElementById('sa-seal-ring');
-      const unfurlCloseBtn = document.getElementById('tvz-unfurl-close-btn');
-      const foundationTriggers = Array.from(document.querySelectorAll('.tvz-foundation-trigger'));
+      const UnfurlEngine = (function () {
+        const overlay = document.getElementById('tvz-unfurl-overlay');
+        const backdrop = document.getElementById('tvz-unfurl-backdrop');
+        const sheet = document.getElementById('tvz-unfurl-sheet');
+        const bodyScroll = document.getElementById('tvz-unfurl-body');
+        const capRoman = document.getElementById('tvz-unfurl-cap-roman');
+        const numeralEl = document.getElementById('tvz-unfurl-numeral');
+        const titleEl = document.getElementById('tvz-unfurl-title');
+        const dropcapEl = document.getElementById('tvz-unfurl-dropcap');
+        const summaryRestEl = document.getElementById('tvz-unfurl-summary-rest');
+        const clauseEl = document.getElementById('tvz-unfurl-clause');
+        const summaryLine = document.getElementById('tvz-unfurl-summary');
+        const quill1 = document.getElementById('tvz-quill-1');
+        const quill2 = document.getElementById('tvz-quill-2');
+        const waxSeal = document.getElementById('tvz-unfurl-wax-seal');
+        const sealGlint = document.getElementById('sa-seal-glint');
+        const sealRing = document.getElementById('sa-seal-ring');
+        const closeBtn = document.getElementById('tvz-unfurl-close-btn');
 
-      const UnfurlEngine = (() => {
-        let selectedFoundationId = null;
-        let activeTriggerEl = null;
-        let isAnimating = false;
         let activeTimeline = null;
+        let isAnimating = false;
+        let activeTrigger = null;
 
         function killActiveTimeline() {
-          if (activeTimeline) { activeTimeline.kill(); activeTimeline = null; }
-          if (window.gsap) {
-            window.gsap.killTweensOf([ unfurlBackdrop, unfurlSheet, unfurlRollerTop, unfurlRollerBottom, unfurlCapRomanEl, unfurlSummaryEl, unfurlClauseEl, quill1El, quill2El, unfurlSealEl, sealGlintEl, sealRingEl ]);
+          if (activeTimeline) {
+            activeTimeline.kill();
+            activeTimeline = null;
           }
-        }
-
-        function populateCharter(foundationId) {
-          const charter = FOUNDATIONS_CHARTERS[foundationId];
-          if (!charter) return;
-          if (unfurlCapRomanEl) unfurlCapRomanEl.textContent = charter.roman;
-          if (unfurlNumeralEl) unfurlNumeralEl.innerHTML = charter.numeral;
-          if (unfurlTitleEl) unfurlTitleEl.textContent = charter.title;
-          if (unfurlDropcapEl && unfurlSummaryRestEl) {
-            unfurlDropcapEl.textContent = charter.summary.charAt(0);
-            unfurlSummaryRestEl.textContent = charter.summary.slice(1);
-          } else if (unfurlSummaryEl) {
-            unfurlSummaryEl.textContent = charter.summary;
-          }
-          if (unfurlClauseEl) unfurlClauseEl.textContent = charter.clause;
-          const scrollBody = document.getElementById('tvz-unfurl-body');
-          if (scrollBody) scrollBody.scrollTop = 0;
         }
 
         function open(foundationId, triggerEl) {
-          if (isAnimating || !FOUNDATIONS_CHARTERS[foundationId] || !unfurlOverlay || !unfurlSheet) return;
+          const data = FOUNDATION_CHARTERS[foundationId];
+          if (!data || !overlay || isAnimating) return;
+
           isAnimating = true;
-          selectedFoundationId = foundationId;
-          activeTriggerEl = triggerEl || document.activeElement;
-          populateCharter(foundationId);
-
-          if (activeTriggerEl && activeTriggerEl.classList) activeTriggerEl.classList.add('is-tipping');
-
-          unfurlOverlay.classList.add('is-open');
+          activeTrigger = triggerEl || document.activeElement;
           killActiveTimeline();
 
-          if (reducedMotionQuery.matches || !window.gsap) {
-            if (unfurlBackdrop) unfurlBackdrop.style.opacity = '1';
-            unfurlSheet.style.opacity = '1';
-            unfurlSheet.style.transform = 'none';
-            if (unfurlSummaryEl) unfurlSummaryEl.style.clipPath = 'inset(0 0% 0 0)';
-            if (unfurlClauseEl) unfurlClauseEl.style.clipPath = 'inset(0 0% 0 0)';
-            if (unfurlSealEl) unfurlSealEl.style.opacity = '1';
+          if (capRoman) capRoman.textContent = data.roman;
+          if (numeralEl) numeralEl.textContent = data.numeral;
+          if (titleEl) titleEl.textContent = data.title;
+          if (dropcapEl) dropcapEl.textContent = data.dropcap;
+          if (summaryRestEl) summaryRestEl.textContent = data.summaryRest;
+          if (clauseEl) clauseEl.textContent = data.clause;
+          if (bodyScroll) bodyScroll.scrollTop = 0;
+
+          overlay.classList.add('is-open');
+          if (activeTrigger) activeTrigger.classList.add('is-tipping');
+
+          if (!window.gsap || reducedMotionQuery.matches) {
+            backdrop.style.opacity = '1';
+            sheet.style.opacity = '1';
+            sheet.style.transform = 'none';
+            summaryLine.style.clipPath = 'inset(0 0% 0 0)';
+            clauseEl.style.clipPath = 'inset(0 0% 0 0)';
+            waxSeal.style.opacity = '1';
             isAnimating = false;
-            if (unfurlCloseBtn) unfurlCloseBtn.focus();
+            if (closeBtn) closeBtn.focus();
             return;
           }
 
-          const rect = activeTriggerEl
-            ? activeTriggerEl.getBoundingClientRect()
-            : { left: window.innerWidth * 0.5, top: window.innerHeight * 0.5, width: 200, height: 120 };
-          const originOffsetX = (rect.left + rect.width * 0.5) - (window.innerWidth * 0.5);
-          const originOffsetY = (rect.top + rect.height * 0.5) - (window.innerHeight * 0.5);
-
-          window.gsap.set(unfurlBackdrop, { opacity: 0 });
-          window.gsap.set(unfurlSheet, { opacity: 0, x: originOffsetX * 0.42, y: originOffsetY * 0.42 - 14, rotateX: 18, scaleY: 0.22, transformPerspective: 1200 });
-          window.gsap.set([unfurlRollerTop, unfurlRollerBottom], { scaleX: 0.5, opacity: 0.75 });
-          window.gsap.set(unfurlCapRomanEl, { scale: 1.5, opacity: 0.35 });
-          window.gsap.set([unfurlSummaryEl, unfurlClauseEl], { clipPath: 'inset(0 100% 0 0)' });
-          window.gsap.set([quill1El, quill2El], { opacity: 0, left: '0%' });
-          window.gsap.set(unfurlSealEl, { opacity: 0, scale: 1.55, scaleX: 1, scaleY: 1, y: -18 });
-          window.gsap.set(sealGlintEl, { x: '-120%' });
-          window.gsap.set(sealRingEl, { opacity: 0, scale: 0.85 });
-
           activeTimeline = window.gsap.timeline({
             onComplete: () => {
-              if (activeTriggerEl && activeTriggerEl.classList) activeTriggerEl.classList.remove('is-tipping');
               isAnimating = false;
-              if (unfurlCloseBtn) unfurlCloseBtn.focus();
+              if (closeBtn) closeBtn.focus();
             }
           });
 
           activeTimeline
-            .to(unfurlBackdrop, { opacity: 1, duration: 0.28, ease: 'power2.out' }, 0)
-            .to(unfurlSheet, { opacity: 1, x: 0, y: -8, rotateX: 6, scaleY: 0.34, duration: 0.26, ease: 'power2.out' }, 0.04)
-            .to([unfurlRollerTop, unfurlRollerBottom], { scaleX: 1, opacity: 1, duration: 0.24, ease: 'power2.inOut' }, 0.22)
-            .to(unfurlCapRomanEl, { scale: 1, opacity: 1, duration: 0.26, ease: 'power2.out' }, 0.22)
-            .to(unfurlSheet, { y: 0, rotateX: 0, scaleY: 1, duration: 0.44, ease: 'power3.out' }, 0.34)
-            .set(quill1El, { opacity: 1 }, 0.68)
-            .to(unfurlSummaryEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.44, ease: 'power1.inOut' }, 0.68)
-            .to(quill1El, { left: '96%', duration: 0.44, ease: 'power1.inOut' }, 0.68)
-            .to(quill1El, { opacity: 0, duration: 0.12 }, 1.12)
-            .set(quill2El, { opacity: 1 }, 1.05)
-            .to(unfurlClauseEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.48, ease: 'power1.inOut' }, 1.05)
-            .to(quill2El, { left: '96%', duration: 0.48, ease: 'power1.inOut' }, 1.05)
-            .to(quill2El, { opacity: 0, duration: 0.12 }, 1.53)
-            .to(unfurlSealEl, { opacity: 1, scale: 1, y: 0, duration: 0.24, ease: 'power3.in' }, 1.50)
-            .to(unfurlSealEl, { scaleX: 1.13, scaleY: 0.88, duration: 0.08, ease: 'power2.out' }, 1.74)
-            .to(unfurlSealEl, { scaleX: 1, scaleY: 1, duration: 0.16, ease: 'elastic.out(1, 0.5)' }, 1.82)
-            .to(sealGlintEl, { x: '140%', duration: 0.45, ease: 'power2.inOut' }, 1.84)
-            .fromTo(sealRingEl, { opacity: 0.85, scale: 0.9 }, { opacity: 0, scale: 1.55, duration: 0.55, ease: 'power2.out' }, 1.84);
+            .set(backdrop, { opacity: 0 })
+            .set(sheet, { opacity: 0, y: 24, scaleY: 0.16, rotateX: -18 })
+            .set([summaryLine, clauseEl], { clipPath: 'inset(0 100% 0 0)' })
+            .set([quill1, quill2], { opacity: 0, left: '0%' })
+            .set(waxSeal, { opacity: 0, scale: 1.5, y: -18 })
+            .set(sealGlint, { xPercent: -120 })
+            .set(sealRing, { opacity: 0, scale: 0.85 })
+            .to(backdrop, { opacity: 1, duration: 0.35, ease: 'power2.out' }, 0)
+            .to(sheet, { opacity: 1, y: 0, rotateX: 0, duration: 0.38, ease: 'power3.out' }, 0.08)
+            .to(sheet, { scaleY: 1, duration: 0.52, ease: 'power3.inOut' }, 0.28)
+            .to(quill1, { opacity: 1, duration: 0.1 }, 0.72)
+            .to(summaryLine, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'power1.inOut' }, 0.72)
+            .to(quill1, { left: '96%', duration: 0.55, ease: 'power1.inOut' }, 0.72)
+            .to(quill1, { opacity: 0, duration: 0.12 }, 1.24)
+            .to(quill2, { opacity: 1, duration: 0.1 }, 1.18)
+            .to(clauseEl, { clipPath: 'inset(0 0% 0 0)', duration: 0.55, ease: 'power1.inOut' }, 1.18)
+            .to(quill2, { left: '96%', duration: 0.55, ease: 'power1.inOut' }, 1.18)
+            .to(quill2, { opacity: 0, duration: 0.12 }, 1.7)
+            .to(waxSeal, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: 'power3.in' }, 1.68)
+            .to(waxSeal, { scaleX: 1.13, scaleY: 0.88, duration: 0.09, ease: 'power1.out' }, 1.96)
+            .to(waxSeal, { scaleX: 1, scaleY: 1, duration: 0.18, ease: 'back.out(2)' }, 2.05)
+            .to(sealGlint, { xPercent: 140, duration: 0.45, ease: 'power2.inOut' }, 2.1)
+            .to(sealRing, { opacity: 0.75, scale: 1, duration: 0.12 }, 2.02)
+            .to(sealRing, { opacity: 0, scale: 1.55, duration: 0.48, ease: 'power2.out' }, 2.14);
         }
 
         function close() {
-          if (isAnimating || !selectedFoundationId || !unfurlOverlay || !unfurlSheet) return;
+          if (!overlay || !overlay.classList.contains('is-open') || isAnimating) return;
           isAnimating = true;
           killActiveTimeline();
-          const returnTarget = activeTriggerEl;
 
           const finishClose = () => {
-            unfurlOverlay.classList.remove('is-open');
-            selectedFoundationId = null;
-            activeTriggerEl = null;
+            overlay.classList.remove('is-open');
+            if (activeTrigger) {
+              activeTrigger.classList.remove('is-tipping');
+              if (typeof activeTrigger.focus === 'function') activeTrigger.focus();
+            }
             isAnimating = false;
-            if (returnTarget && typeof returnTarget.focus === 'function') returnTarget.focus();
           };
 
-          if (reducedMotionQuery.matches || !window.gsap) { finishClose(); return; }
+          if (!window.gsap || reducedMotionQuery.matches) {
+            finishClose();
+            return;
+          }
 
           activeTimeline = window.gsap.timeline({ onComplete: finishClose });
           activeTimeline
-            .to(unfurlSealEl, { opacity: 0, scale: 0.85, duration: 0.16, ease: 'power2.in' }, 0)
-            .to([unfurlClauseEl, unfurlSummaryEl], { clipPath: 'inset(0 100% 0 0)', duration: 0.18, ease: 'power2.in' }, 0.04)
-            .to(unfurlSheet, { scaleY: 0.22, rotateX: 12, opacity: 0, duration: 0.34, ease: 'power2.in' }, 0.16)
-            .to(unfurlBackdrop, { opacity: 0, duration: 0.24, ease: 'power2.in' }, 0.24);
+            .to(waxSeal, { opacity: 0, scale: 0.8, duration: 0.18, ease: 'power2.in' }, 0)
+            .to([summaryLine, clauseEl], { clipPath: 'inset(0 100% 0 0)', duration: 0.24, ease: 'power2.in' }, 0.05)
+            .to(sheet, { scaleY: 0.14, opacity: 0, y: 18, duration: 0.34, ease: 'power3.in' }, 0.18)
+            .to(backdrop, { opacity: 0, duration: 0.25, ease: 'power2.in' }, 0.26);
         }
 
-        return { open, close, isOpen: () => Boolean(selectedFoundationId) };
+        if (closeBtn) closeBtn.addEventListener('click', close);
+        if (backdrop) backdrop.addEventListener('click', close);
+
+        return {
+          open,
+          close,
+          isOpen: () => Boolean(overlay && overlay.classList.contains('is-open'))
+        };
       })();
 
-      foundationTriggers.forEach((btn) => {
-        btn.addEventListener('click', () => { UnfurlEngine.open(btn.getAttribute('data-foundation'), btn); });
-        btn.addEventListener('pointerenter', () => {
-          if (arcGrid) arcGrid.classList.add('has-hover');
-          const goldenCurve = btn.querySelector('.sa-golden-curve');
-          if (goldenCurve && window.gsap && !reducedMotionQuery.matches) window.gsap.fromTo(goldenCurve, { strokeDashoffset: 130 }, { strokeDashoffset: 0, duration: 0.7, ease: 'power2.out' });
-        });
-        btn.addEventListener('pointermove', (e) => {
-          if (reducedMotionQuery.matches || isTouchDevice) return;
-          const box = btn.getBoundingClientRect();
-          const nx = ((e.clientX - box.left) / Math.max(1, box.width)) - 0.5;
-          const ny = ((e.clientY - box.top) / Math.max(1, box.height)) - 0.5;
-          const depth = parseFloat(btn.getAttribute('data-depth') || '1');
-          const arc = btn.getAttribute('data-arc');
-          const baseY = (arc === 'outer-left' || arc === 'outer-right') ? 16 : -20;
-          btn.style.transform = `translate3d(${(nx * 7 * depth).toFixed(2)}px, ${(baseY + ny * 5).toFixed(2)}px, ${(28 * depth).toFixed(1)}px) rotateY(${(nx * 5 * depth).toFixed(2)}deg) rotateX(${(-ny * 4 * depth).toFixed(2)}deg)`;
-        });
-        btn.addEventListener('pointerleave', () => {
-          if (arcGrid) arcGrid.classList.remove('has-hover');
-          btn.style.transform = '';
+      document.querySelectorAll('.tvz-foundation-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          UnfurlEngine.open(trigger.getAttribute('data-foundation'), trigger);
         });
       });
 
-      if (unfurlCloseBtn) unfurlCloseBtn.addEventListener('click', () => UnfurlEngine.close());
-      if (unfurlBackdrop) unfurlBackdrop.addEventListener('click', () => UnfurlEngine.close());
+      const monolithsStage = document.getElementById('tvz-monoliths-stage');
+      if (monolithsStage) {
+        monolithsStage.querySelectorAll('.sa-inscription').forEach((item) => {
+          item.addEventListener('mouseenter', () => monolithsStage.classList.add('has-hover'));
+          item.addEventListener('mouseleave', () => monolithsStage.classList.remove('has-hover'));
+        });
+      }
+
+      // Pointer, Custom Cursor, Magnetic Buttons & Horizon Card Tilt
+      const cursorDot = document.getElementById('tvz-cursor-dot');
+      const cursorRing = document.getElementById('tvz-cursor-ring');
+      const engravedLayer = document.getElementById('sa-engraved-layer');
+      const lampGlow = document.getElementById('sa-lamp-glow');
+      const siteHeader = document.getElementById('site-header');
+      const scrollProgress = document.getElementById('tvz-scroll-progress');
+
+      let targetMouseX = window.innerWidth * 0.5;
+      let targetMouseY = window.innerHeight * 0.45;
+      let dotX = targetMouseX;
+      let dotY = targetMouseY;
+      let ringX = targetMouseX;
+      let ringY = targetMouseY;
+      let lastScrollY = window.scrollY || 0;
+      let rafId = null;
+
+      if (isDesktopFine) {
+        window.addEventListener('pointermove', (e) => {
+          targetMouseX = e.clientX;
+          targetMouseY = e.clientY;
+
+          const interactive = e.target.closest('a, button, [role="button"], .horizon-tab, .sa-inscription');
+          if (cursorRing) cursorRing.classList.toggle('is-active', Boolean(interactive));
+        }, { passive: true });
+
+        document.querySelectorAll('.tvz-magnetic').forEach((el) => {
+          el.addEventListener('pointermove', (e) => {
+            if (reducedMotionQuery.matches) return;
+            const rect = el.getBoundingClientRect();
+            const dx = (e.clientX - (rect.left + rect.width * 0.5)) * 0.22;
+            const dy = (e.clientY - (rect.top + rect.height * 0.5)) * 0.22;
+            el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          el.addEventListener('pointerleave', () => {
+            el.style.transform = 'translate3d(0, 0, 0)';
+          });
+        });
+
+        document.querySelectorAll('.horizon-tab').forEach((card) => {
+          const glare = card.querySelector('.horizon-tab-glare');
+          card.addEventListener('pointermove', (e) => {
+            if (reducedMotionQuery.matches) return;
+            const rect = card.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rotY = (px - 0.5) * 10;
+            const rotX = (0.5 - py) * 10;
+            card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+            if (glare) {
+              glare.style.left = `${(px * 100).toFixed(1)}%`;
+              glare.style.top = `${(py * 100).toFixed(1)}%`;
+            }
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+          });
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY || 0;
+        if (siteHeader) {
+          siteHeader.classList.toggle('is-scrolled', y > 80);
+          siteHeader.classList.toggle('is-hidden', y > 220 && y > lastScrollY);
+        }
+        lastScrollY = y;
+        if (scrollProgress) {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          scrollProgress.style.transform = `scaleX(${Math.min(1, y / maxScroll).toFixed(4)})`;
+        }
+      }, { passive: true });
+
+      function animateFrame(now) {
+        if (!document.hidden) {
+          if (!reducedMotionQuery.matches) {
+            drawVolumetricSkylight(now);
+          }
+
+          if (isDesktopFine && !reducedMotionQuery.matches) {
+            dotX += (targetMouseX - dotX) * 0.22;
+            dotY += (targetMouseY - dotY) * 0.22;
+            ringX += (targetMouseX - ringX) * 0.11;
+            ringY += (targetMouseY - ringY) * 0.11;
+
+            if (cursorDot) cursorDot.style.transform = `translate3d(${dotX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+            if (cursorRing) cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+
+            const normX = (targetMouseX / Math.max(1, window.innerWidth)) - 0.5;
+            const normY = (targetMouseY / Math.max(1, window.innerHeight)) - 0.5;
+            if (silhouettesLayer) silhouettesLayer.style.transform = `translate3d(${(-normX * 20).toFixed(1)}px, ${(-normY * 14).toFixed(1)}px, 0)`;
+            if (hazeLayer) hazeLayer.style.transform = `translate3d(${(-normX * 32).toFixed(1)}px, ${(-normY * 22).toFixed(1)}px, 0)`;
+
+            if (viewFoundations && !viewFoundations.hidden) {
+              const rect = viewFoundations.getBoundingClientRect();
+              const lx = `${(targetMouseX - rect.left).toFixed(1)}px`;
+              const ly = `${(targetMouseY - rect.top).toFixed(1)}px`;
+              if (engravedLayer) {
+                engravedLayer.style.setProperty('--lamp-x', lx);
+                engravedLayer.style.setProperty('--lamp-y', ly);
+              }
+              if (lampGlow) {
+                lampGlow.style.setProperty('--lamp-x', lx);
+                lampGlow.style.setProperty('--lamp-y', ly);
+              }
+            }
+          }
+        }
+        rafId = window.requestAnimationFrame(animateFrame);
+      }
 
       /* ======================================================================
-         4. MODALS (LOGIN GATEWAY & SEVEN-DAY FOUNDING PASS)
+         4. SUPABASE LIVE AUTHENTICATION & MODALS (LOGIN & SEVEN-DAY PASS)
          ====================================================================== */
+      const SUPABASE_URL = 'https://awblfqlogfdyfzuxpbma.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_if_Ch3LkgZmV0R8d--ph6A_X0NqPSRZ';
+      let supabaseClient = null;
+      let currentAuthUser = null;
+
+      const btnLoginHeader = document.getElementById('btn-login');
+      const authGuestView = document.getElementById('auth-guest-view');
+      const authMemberView = document.getElementById('auth-member-view');
+      const authMemberEmail = document.getElementById('auth-member-email');
+      const authFeedback = document.getElementById('auth-feedback');
+
+      const tabAuthOtp = document.getElementById('tab-auth-otp');
+      const tabAuthPassword = document.getElementById('tab-auth-password');
+      const authOtpForm = document.getElementById('auth-otp-form');
+      const authOtpEmailInput = document.getElementById('auth-otp-email');
+      const authOtpCodeWrap = document.getElementById('auth-otp-code-wrap');
+      const authOtpCodeInput = document.getElementById('auth-otp-code');
+      const btnAuthOtpLabel = document.getElementById('btn-auth-otp-label');
+
+      const authPasswordForm = document.getElementById('auth-password-form');
+      const authPwNameWrap = document.getElementById('auth-pw-name-wrap');
+      const authPwNameInput = document.getElementById('auth-pw-name');
+      const authPwEmailInput = document.getElementById('auth-pw-email');
+      const authPwPasswordInput = document.getElementById('auth-pw-password');
+      const btnAuthPwLabel = document.getElementById('btn-auth-pw-label');
+      const btnToggleSignup = document.getElementById('btn-toggle-signup');
+      const btnSignOut = document.getElementById('btn-sign-out');
+
+      let otpSentToEmail = '';
+      let isSignUpMode = false;
+
+      function setAuthMessage(msg, isError) {
+        if (!authFeedback) return;
+        authFeedback.textContent = msg || '';
+        authFeedback.classList.toggle('is-error', Boolean(isError));
+      }
+
+      function updateAuthUI(user) {
+        currentAuthUser = user || null;
+        if (currentAuthUser) {
+          const email = currentAuthUser.email || 'Member';
+          const handle = (currentAuthUser.user_metadata && currentAuthUser.user_metadata.full_name)
+            ? currentAuthUser.user_metadata.full_name.split(' ')[0].toUpperCase()
+            : email.split('@')[0].slice(0, 12).toUpperCase();
+
+          if (btnLoginHeader) {
+            btnLoginHeader.textContent = `${handle} \u2022 MEMBER`;
+            btnLoginHeader.classList.add('is-authenticated');
+          }
+          if (authGuestView) authGuestView.hidden = true;
+          if (authMemberView) authMemberView.hidden = false;
+          if (authMemberEmail) authMemberEmail.textContent = email;
+
+          const passEmailEl = document.getElementById('pass-email');
+          if (passEmailEl && !passEmailEl.value) passEmailEl.value = email;
+          const passNameEl = document.getElementById('pass-name');
+          if (passNameEl && !passNameEl.value && currentAuthUser.user_metadata && currentAuthUser.user_metadata.full_name) {
+            passNameEl.value = currentAuthUser.user_metadata.full_name;
+          }
+        } else {
+          if (btnLoginHeader) {
+            btnLoginHeader.textContent = 'LOGIN';
+            btnLoginHeader.classList.remove('is-authenticated');
+          }
+          if (authGuestView) authGuestView.hidden = false;
+          if (authMemberView) authMemberView.hidden = true;
+        }
+      }
+
+      function initSupabaseAuth() {
+        if (!window.supabase || typeof window.supabase.createClient !== 'function') return;
+        try {
+          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+            auth: {
+              persistSession: true,
+              autoRefreshToken: true,
+              detectSessionInUrl: true
+            }
+          });
+
+          supabaseClient.auth.getSession().then(({ data }) => {
+            updateAuthUI(data && data.session ? data.session.user : null);
+          });
+
+          supabaseClient.auth.onAuthStateChange((_event, session) => {
+            updateAuthUI(session ? session.user : null);
+          });
+        } catch (err) {
+          setAuthMessage('Authentication service initialization failed.', true);
+        }
+      }
+
+      if (tabAuthOtp && tabAuthPassword) {
+        tabAuthOtp.addEventListener('click', () => {
+          tabAuthOtp.classList.add('is-active');
+          tabAuthOtp.setAttribute('aria-selected', 'true');
+          tabAuthPassword.classList.remove('is-active');
+          tabAuthPassword.setAttribute('aria-selected', 'false');
+          if (authOtpForm) authOtpForm.hidden = false;
+          if (authPasswordForm) authPasswordForm.hidden = true;
+          setAuthMessage('');
+        });
+
+        tabAuthPassword.addEventListener('click', () => {
+          tabAuthPassword.classList.add('is-active');
+          tabAuthPassword.setAttribute('aria-selected', 'true');
+          tabAuthOtp.classList.remove('is-active');
+          tabAuthOtp.setAttribute('aria-selected', 'false');
+          if (authPasswordForm) authPasswordForm.hidden = false;
+          if (authOtpForm) authOtpForm.hidden = true;
+          setAuthMessage('');
+        });
+      }
+
+      if (btnToggleSignup) {
+        btnToggleSignup.addEventListener('click', () => {
+          isSignUpMode = !isSignUpMode;
+          if (authPwNameWrap) authPwNameWrap.hidden = !isSignUpMode;
+          if (authPwNameInput) authPwNameInput.required = isSignUpMode;
+          if (btnAuthPwLabel) btnAuthPwLabel.textContent = isSignUpMode ? 'CREATE MEMBER ACCOUNT' : 'SIGN IN TO TOVENZA';
+          btnToggleSignup.innerHTML = isSignUpMode
+            ? 'ALREADY HAVE AN ACCOUNT? SIGN IN &rarr;'
+            : 'NEW MEMBER? CREATE ACCOUNT &rarr;';
+          setAuthMessage('');
+        });
+      }
+
+      if (authOtpForm) {
+        authOtpForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!supabaseClient) {
+            setAuthMessage('Supabase SDK still loading—please try again in a moment.', true);
+            return;
+          }
+          const email = authOtpEmailInput.value.trim();
+          if (!email) return;
+
+          if (!otpSentToEmail || otpSentToEmail !== email) {
+            setAuthMessage('Sending 6-digit verification code...');
+            const { error } = await supabaseClient.auth.signInWithOtp({
+              email,
+              options: { shouldCreateUser: true }
+            });
+            if (error) {
+              setAuthMessage(error.message, true);
+              return;
+            }
+            otpSentToEmail = email;
+            if (authOtpCodeWrap) authOtpCodeWrap.hidden = false;
+            if (authOtpCodeInput) {
+              authOtpCodeInput.required = true;
+              authOtpCodeInput.focus();
+            }
+            if (btnAuthOtpLabel) btnAuthOtpLabel.textContent = 'VERIFY CODE & SIGN IN';
+            setAuthMessage(`6-digit code sent to ${email}. Check your inbox (or spam folder).`);
+          } else {
+            const token = authOtpCodeInput.value.trim();
+            if (!token) return;
+            setAuthMessage('Verifying code...');
+            const { data, error } = await supabaseClient.auth.verifyOtp({
+              email,
+              token,
+              type: 'email'
+            });
+            if (error) {
+              setAuthMessage(error.message, true);
+              return;
+            }
+            otpSentToEmail = '';
+            if (authOtpCodeWrap) authOtpCodeWrap.hidden = true;
+            if (authOtpCodeInput) {
+              authOtpCodeInput.value = '';
+              authOtpCodeInput.required = false;
+            }
+            if (btnAuthOtpLabel) btnAuthOtpLabel.textContent = 'SEND 6-DIGIT ACCESS CODE';
+            setAuthMessage('');
+            updateAuthUI(data && data.user ? data.user : null);
+          }
+        });
+      }
+
+      if (authPasswordForm) {
+        authPasswordForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!supabaseClient) {
+            setAuthMessage('Supabase SDK still loading—please try again in a moment.', true);
+            return;
+          }
+          const email = authPwEmailInput.value.trim();
+          const password = authPwPasswordInput.value;
+          if (!email || !password) return;
+
+          if (isSignUpMode) {
+            const fullName = authPwNameInput ? authPwNameInput.value.trim() : '';
+            setAuthMessage('Creating your TOVENZA member account...');
+            const { data, error } = await supabaseClient.auth.signUp({
+              email,
+              password,
+              options: {
+                data: { full_name: fullName || email.split('@')[0] }
+              }
+            });
+            if (error) {
+              setAuthMessage(error.message, true);
+              return;
+            }
+            if (data && data.session && data.user) {
+              setAuthMessage('');
+              updateAuthUI(data.user);
+            } else {
+              setAuthMessage(`Confirmation link sent to ${email}. Verify your email to complete sign-in.`);
+            }
+          } else {
+            setAuthMessage('Signing in...');
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) {
+              setAuthMessage(error.message, true);
+              return;
+            }
+            setAuthMessage('');
+            updateAuthUI(data && data.user ? data.user : null);
+          }
+        });
+      }
+
+      if (btnSignOut) {
+        btnSignOut.addEventListener('click', async () => {
+          if (!supabaseClient) return;
+          await supabaseClient.auth.signOut();
+          updateAuthUI(null);
+          setAuthMessage('Signed out safely.');
+        });
+      }
+
       const loginModal = document.getElementById('login-modal');
       const passModal = document.getElementById('pass-modal');
       const passForm = document.getElementById('pass-form');
@@ -2779,11 +3055,24 @@
       });
 
       if (passForm) {
-        passForm.addEventListener('submit', (e) => {
+        passForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const nameVal = document.getElementById('pass-name').value.trim();
+          const emailVal = document.getElementById('pass-email').value.trim();
           const horizonVal = document.getElementById('pass-horizon').value;
-          if (!nameVal) return;
+          if (!nameVal || !emailVal) return;
+
+          if (supabaseClient && currentAuthUser) {
+            try {
+              await supabaseClient.from('consent_history').insert({
+                user_id: currentAuthUser.id,
+                purpose_code: 'marketing_dispatch',
+                consent_granted: true,
+                source_surface: `founding_pass_${horizonVal.toLowerCase().replace(/\s+/g, '_')}`
+              });
+            } catch (_) {}
+          }
+
           passFeedback.textContent = `Pre-registration request recorded for ${nameVal} (${horizonVal}).`;
           passForm.reset();
         });
@@ -2827,6 +3116,7 @@
          ====================================================================== */
       window.addEventListener('load', () => {
         initSharedLiveBackground();
+        initSupabaseAuth();
         renderRoute(getCurrentRoutePath());
         runGlobalEntrance();
         rafId = window.requestAnimationFrame(animateFrame);
